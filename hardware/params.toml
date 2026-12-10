@@ -1,0 +1,159 @@
+# Olivaw Rover: every dimension and constant. Units are in the key names.
+# This file is the single source of truth: the CAD (hardware/cad/build.py), the simulator (sim/),
+# the generated firmware constants (firmware/rover-params) and the diagrams all read it.
+#
+# Nothing here was measured on the real robot: it is not built yet. A value marked [measure] comes
+# from a datasheet, a seller listing or a similar part (the source is in hardware/bom.md) and must
+# be checked with calipers or on the bench before it is trusted.
+
+[robot]
+name = "Olivaw Rover"
+slug = "olivaw-rover"
+car_id = "rover-01"                 # MQTT topics: olivaw/rover-01/...
+ble_name = "OLIVAW-ROVER"
+frame = "x forward, y left, z up, origin on the floor under the centre of the four wheels"
+
+# ---------------------------------------------------------------- drive geometry
+[drive]
+wheel_diameter_mm = 80.0            # printed hub + TPU tyre, unloaded; the calibration replaces it
+wheel_width_mm = 28.0
+wheelbase_mm = 144.0                # front axle to rear axle
+track_mm = 188.0                    # centre of left tyres to centre of right tyres (geometric)
+max_speed_mm_s = 500.0              # roadmap limit for autonomous driving; per-mille 1000 maps to this
+
+# ---------------------------------------------------------------- calibration
+# Written by hand after docs/05-odometry-calibration.md (`uv run rover calibrate` prints these four
+# lines). All 1.0 means: not calibrated yet. Skid steer: track_factor is the effective track over the
+# geometric one and is never 1.0 on a real floor.
+[calibration]
+wheel_scale_left = 1.0
+wheel_scale_right = 1.0
+track_factor = 1.0
+gyro_scale = 1.0
+
+# ---------------------------------------------------------------- motor + encoder (JGA25-370, 12 V)
+[motor]
+count = 4
+rated_voltage_v = 12.0
+no_load_rpm = 128.0                 # [measure] seller table for the 46.8:1 version at 12 V
+gear_ratio = 46.8                   # [measure] seller table; the exact tooth ratio is not confirmed
+encoder_ppr_motor = 11              # [measure] Hall pulses per motor revolution, per channel
+stall_current_a = 1.5               # [measure] seller table at 12 V
+no_load_current_a = 0.05            # [measure] seller table
+stall_torque_kgf_cm = 6.0           # [measure] seller table
+time_constant_s = 0.08              # [measure] mechanical, loaded; from the step test in docs/04
+deadband_permille = 80              # [measure] duty below which the wheel does not turn
+gearbox_diameter_mm = 25.0
+gearbox_length_mm = 21.0            # [measure] seller drawing, 46.8:1
+can_diameter_mm = 24.0              # [measure] seller drawing, +/- 0.5
+can_length_mm = 31.0                # [measure]
+encoder_length_mm = 8.7             # [measure] magnet disc + Hall board behind the can (connector sticks out more)
+shaft_diameter_mm = 4.0
+shaft_flat_mm = 3.5                 # [measure] across the D flat
+shaft_length_mm = 12.1              # [measure] from the gearbox face, boss included
+boss_diameter_mm = 7.0
+boss_height_mm = 2.5
+face_hole_spacing_mm = 17.0         # two M3 threaded holes on the gearbox face
+mass_g = 96.0                       # [measure] seller table
+
+# ---------------------------------------------------------------- sensors
+[imu]
+part = "GY-6500 (MPU-6500)"
+i2c_addr = 0x68
+gyro_fs_code = 1                    # +/- 500 deg/s
+gyro_lsb_per_dps = 65.5             # MPU-6500 product specification, FS_SEL = 1
+dlpf_code = 3                       # 41 Hz gyro bandwidth
+sample_hz = 100
+noise_density_dps_rthz = 0.01       # MPU-6500 product specification
+zero_rate_dps = 5.0                 # MPU-6500 product specification: initial zero-rate output, +/-
+scale_error = 0.03                  # sensitivity tolerance before the spin calibration
+
+[lidar]
+part = "Slamtec RPLIDAR C1"
+baud = 460800
+scan_hz = 10.0
+size_mm = [55.6, 55.6, 41.3]
+scan_plane_above_base_mm = 29.8     # Slamtec C1 datasheet v1.1
+mount_pattern_mm = 43.0             # Slamtec C1 datasheet: four M2.5 holes, screw depth 4 mm at most
+mass_g = 110.0
+
+[camera]
+part = "ORBBEC Astra Pro"
+size_mm = [165.0, 30.0, 40.0]       # width, depth, height [measure] Orbbec Astra family page, body without the foot
+mass_g = 300.0                      # [measure]
+tilt_steps_deg = [0.0, 10.0, 20.0]  # downward tilt positions of the printed cradle
+
+# ---------------------------------------------------------------- control
+[control]
+tick_hz = 50                        # encoder read, speed PI, EKF predict + update
+speed_window_ticks = 4              # wheel speed is the count difference over this many ticks
+closed_loop_time_constant_s = 0.12  # the PI is designed to this (docs/derivations/04)
+pwm_hz = 20000
+watchdog_ms = 500
+slew_permille_per_tick = 60
+max_duty_permille = 1000            # the governor default: 12 V motors on 3S need no cap
+stall_speed_mm_s = 15.0             # below this while commanded above stall_cmd_mm_s counts as stalled
+stall_cmd_mm_s = 80.0
+stall_ms = 600
+overcurrent_ma = 4000               # per side: two motors in parallel stall at about 3 A
+overcurrent_ms = 200
+encoder_mismatch_mm_s = 150.0       # front and rear wheel of one side may not differ by more
+encoder_mismatch_ms = 1000
+imu_fault_duty_cap_permille = 300   # crawl home when the gyro is gone
+
+# ---------------------------------------------------------------- estimator (docs/derivations/02)
+[ekf]
+accel_noise_m_s2 = 1.5              # process: white linear acceleration
+alpha_noise_rad_s2 = 8.0            # process: white angular acceleration
+slip_noise_m_rt_s = 0.004           # process: sideways creep, per sqrt(second)
+gyro_bias_sigma0_rad_s = 0.02       # prior on the gyro bias at boot (about 1 deg/s)
+gyro_bias_walk_rad_s_rt_s = 0.00005 # process: bias random walk
+enc_v_sigma_m_s = 0.01
+enc_w_sigma_rad_s = 0.02            # encoder yaw rate while moving
+enc_w_slip_factor = 0.25            # plus this fraction of |omega|: skid steer lies in turns
+enc_w_rest_sigma_rad_s = 0.001      # encoder yaw rate when no wheel moved for a whole speed window
+gyro_sigma_rad_s = 0.0014           # 0.01 deg/s/rtHz over the 41 Hz filter: 0.08 deg/s rms
+
+# ---------------------------------------------------------------- power
+[power.motor_rail]
+pack = "OVONIC 3S 2200 mAh (in transit)"
+cells = 3
+divider_top_ohm = 100000
+divider_bottom_ohm = 22000
+
+[power.compute_rail]
+pack = "OVONIC 3S 2200 mAh (in transit)"
+cells = 3
+divider_top_ohm = 100000
+divider_bottom_ohm = 22000
+
+[power.sense]
+bts7960_kilis = 8500                # BTS7960 datasheet, typical current-sense ratio
+bts7960_is_resistor_ohm = 10000     # [measure] boards are reported with 10 kOhm ("103") or 1 kOhm: read the marking
+is_effective_ohm = 1000             # what the firmware assumes: add 1.1 kOhm in parallel to a 10 kOhm board
+is_series_ohm = 10000               # between the IS node and the ADC pin: the fault current would exceed 3.3 V
+
+# ---------------------------------------------------------------- pins (ESP32 DevKit V1, 30 pin)
+[pins]
+left_rpwm = 18                      # forward PWM of the left BTS7960 (the car's left IN3)
+left_lpwm = 19
+right_rpwm = 16                     # the car's right IN1
+right_lpwm = 17
+driver_enable = 23                  # R_EN + L_EN of both modules, 10 kOhm pull-down
+i2c_sda = 21
+i2c_scl = 22
+lidar_rx = 27                       # same as the car
+lidar_tx = 25
+status_led = 2
+battery_motor_adc = 34              # same as the car
+battery_compute_adc = 35
+current_left_adc = 36
+current_right_adc = 39
+enc_fl_a = 32
+enc_fl_b = 33
+enc_rl_a = 26
+enc_rl_b = 13
+enc_fr_a = 14
+enc_fr_b = 4
+enc_rr_a = 5
+enc_rr_b = 15

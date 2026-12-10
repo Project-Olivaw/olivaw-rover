@@ -1,0 +1,11 @@
+.DS_Store
+target/
+target-xtensa/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+secrets.toml
+runs/
+*.log

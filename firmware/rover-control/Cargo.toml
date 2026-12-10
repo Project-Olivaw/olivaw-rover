@@ -1,0 +1,19 @@
+[package]
+name = "rover-control"
+description = "Wheel-speed loop: feed-forward plus PI with a reference model and anti-windup"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+
+
+[dev-dependencies]
+serde_json.workspace = true
+rover-params.workspace = true
+
+[lints]
+workspace = true

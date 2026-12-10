@@ -1,0 +1,19 @@
+[package]
+name = "rover-bts7960"
+description = "Two BTS7960 (IBT-2) H-bridge modules behind the Olivaw drive crate's Motors trait"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+embedded-hal.workspace = true
+olivaw-drive.workspace = true
+
+[dev-dependencies]
+
+
+[lints]
+workspace = true

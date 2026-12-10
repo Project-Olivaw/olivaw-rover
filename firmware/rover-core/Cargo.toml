@@ -1,0 +1,25 @@
+[package]
+name = "rover-core"
+description = "The rover's control tick: encoders, estimator, speed loops and the safety contract, without hardware"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+libm.workspace = true
+olivaw-drive.workspace = true
+rover-params.workspace = true
+rover-encoder.workspace = true
+rover-odometry.workspace = true
+rover-ekf.workspace = true
+rover-control.workspace = true
+rover-proto.workspace = true
+
+[dev-dependencies]
+
+
+[lints]
+workspace = true

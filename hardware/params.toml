@@ -99,7 +99,7 @@ overcurrent_ma = 4000               # per side: two motors in parallel stall at 
 overcurrent_ms = 200
 encoder_mismatch_mm_s = 150.0       # front and rear wheel of one side may not differ by more
 encoder_mismatch_ms = 1000
-imu_fault_duty_cap_permille = 300   # crawl home when the gyro is gone
+imu_fault_speed_cap_permille = 300  # crawl home when the gyro is gone: 30 percent of max speed
 
 # ---------------------------------------------------------------- estimator (docs/derivations/02)
 [ekf]

@@ -1,0 +1,72 @@
+# Olivaw Rover firmware: ESP32-WROOM-32D + 2 x BTS7960 + 4 quadrature encoders + MPU-6500 + RPLIDAR C1.
+#
+# Two kinds of crates (the olivaw-fw / lazaro pattern):
+# - host-tested `no_std` libraries, members of this workspace, tested with stable Rust from here;
+# - `rover-board` and the `rover-fw` binary, built only for `xtensa-esp32-none-elf` from inside
+#   `rover-fw/` (it carries `rust-toolchain.toml` and `.cargo/config.toml`).
+#
+# The car's crates are reused by path, not copied: olivaw-fw must sit next to this repository.
+#
+# Host gate:  cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
+# Firmware:   cd rover-fw && . ~/export-esp.sh && cargo build --release
+[workspace]
+resolver = "2"
+members = [
+    "rover-params",
+    "rover-encoder",
+    "rover-odometry",
+    "rover-ekf",
+    "rover-control",
+    "rover-bts7960",
+    "rover-proto",
+    "rover-deskew",
+    "rover-core",
+]
+exclude = ["rover-board", "rover-fw"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/Project-Olivaw/olivaw-rover"
+
+[workspace.dependencies]
+rover-params = { path = "rover-params" }
+rover-encoder = { path = "rover-encoder" }
+rover-odometry = { path = "rover-odometry" }
+rover-ekf = { path = "rover-ekf" }
+rover-control = { path = "rover-control" }
+rover-bts7960 = { path = "rover-bts7960" }
+rover-proto = { path = "rover-proto" }
+rover-deskew = { path = "rover-deskew" }
+rover-core = { path = "rover-core" }
+olivaw-drive = { path = "../../olivaw-fw/olivaw-drive" }
+olivaw-proto = { path = "../../olivaw-fw/olivaw-proto" }
+embedded-hal = "1.0"
+libm = "0.2"
+serde = { version = "1", default-features = false, features = ["derive"] }
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"
+cast_lossless = "allow"
+cast_precision_loss = "allow"
+doc_markdown = "allow"
+many_single_char_names = "allow"
+needless_range_loop = "allow"
+similar_names = "allow"
+manual_midpoint = "allow" # the formulas stay as the derivation pages write them
+
+[profile.dev]
+opt-level = 1

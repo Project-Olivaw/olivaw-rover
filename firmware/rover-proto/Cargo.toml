@@ -1,0 +1,18 @@
+[package]
+name = "rover-proto"
+description = "The rover's wire frames next to olivaw-proto: odometry, health and raw calibration samples"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

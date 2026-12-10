@@ -1,5 +1,6 @@
 //! Constants generated from `hardware/params.toml` by `uv run rover codegen` (sim/). Do not edit.
 #![no_std]
+#![allow(clippy::excessive_precision, clippy::unreadable_literal)]
 
 /// MQTT topics are `olivaw/<CAR_ID>/...`.
 pub const CAR_ID: &str = "rover-01";
@@ -47,8 +48,8 @@ pub const OVERCURRENT_MS: u32 = 200;
 pub const ENCODER_MISMATCH_MM_S: f32 = 150.0;
 /// How long the mismatch must last.
 pub const ENCODER_MISMATCH_MS: u32 = 1000;
-/// Crawl cap without a gyro.
-pub const IMU_FAULT_DUTY_CAP_PERMILLE: u16 = 300;
+/// Speed cap without a gyro.
+pub const IMU_FAULT_SPEED_CAP_PERMILLE: u16 = 300;
 /// Feed-forward, per-mille per mm/s (sim/control.py).
 pub const PI_KFF: f32 = 1.8650969893581486;
 /// Proportional gain, per-mille per mm/s.

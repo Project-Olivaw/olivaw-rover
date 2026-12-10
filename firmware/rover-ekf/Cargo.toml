@@ -1,0 +1,19 @@
+[package]
+name = "rover-ekf"
+description = "Six-state odometry EKF: pose, speed, yaw rate and gyro bias from encoders and gyro z"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+libm.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+rover-params.workspace = true
+
+[lints]
+workspace = true

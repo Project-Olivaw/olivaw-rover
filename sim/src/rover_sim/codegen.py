@@ -46,7 +46,7 @@ def render(p: Params) -> str:
         ("OVERCURRENT_MS", "u32", str(c["overcurrent_ms"]), "How long the current may exceed the limit."),
         ("ENCODER_MISMATCH_MM_S", "f32", _f(c["encoder_mismatch_mm_s"]), "Largest front/rear speed difference of one side."),
         ("ENCODER_MISMATCH_MS", "u32", str(c["encoder_mismatch_ms"]), "How long the mismatch must last."),
-        ("IMU_FAULT_DUTY_CAP_PERMILLE", "u16", str(c["imu_fault_duty_cap_permille"]), "Crawl cap without a gyro."),
+        ("IMU_FAULT_SPEED_CAP_PERMILLE", "u16", str(c["imu_fault_speed_cap_permille"]), "Speed cap without a gyro."),
         ("PI_KFF", "f32", _f(g.kff_permille_per_mm_s), "Feed-forward, per-mille per mm/s (sim/control.py)."),
         ("PI_KP", "f32", _f(g.kp_permille_per_mm_s), "Proportional gain, per-mille per mm/s."),
         ("PI_KI", "f32", _f(g.ki_permille_per_mm), "Integral gain, per-mille per mm."),
@@ -76,7 +76,7 @@ def render(p: Params) -> str:
     ]
     assert crail["divider_top_ohm"] == mrail["divider_top_ohm"] and crail["divider_bottom_ohm"] == mrail["divider_bottom_ohm"]
     out = ["//! Constants generated from `hardware/params.toml` by `uv run rover codegen` (sim/). Do not edit.",
-           "#![no_std]", ""]
+           "#![no_std]", "#![allow(clippy::excessive_precision, clippy::unreadable_literal)]", ""]
     for name, ty, val, doc in rows:
         out += [f"/// {doc}", f"pub const {name}: {ty} = {val};"]
     out += ["", "/// GPIO numbers (ESP32 DevKit V1). `rover-board` asserts its wiring against these.", "pub mod pins {"]

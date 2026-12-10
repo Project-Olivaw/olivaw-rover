@@ -1,0 +1,18 @@
+[package]
+name = "rover-deskew"
+description = "Lidar scan deskew with the estimated twist, in the lidar's wire units"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+libm.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

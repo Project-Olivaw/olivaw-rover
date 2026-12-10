@@ -1,0 +1,19 @@
+[package]
+name = "rover-odometry"
+description = "Skid-steer dead reckoning from wheel travel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+libm.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+rover-params.workspace = true
+
+[lints]
+workspace = true

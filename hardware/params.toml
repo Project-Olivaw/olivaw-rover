@@ -76,6 +76,7 @@ size_mm = [55.6, 55.6, 41.3]
 scan_plane_above_base_mm = 29.8     # Slamtec C1 datasheet v1.1
 mount_pattern_mm = 43.0             # Slamtec C1 datasheet: four M2.5 holes, screw depth 4 mm at most
 mass_g = 110.0
+offset_x_mm = 41.0                  # lidar centre ahead of the robot centre (cad.lidar_x_mm)
 
 [camera]
 part = "ORBBEC Astra Pro"
@@ -157,3 +158,56 @@ enc_fr_a = 14
 enc_fr_b = 4
 enc_rr_a = 5
 enc_rr_b = 15
+
+# ---------------------------------------------------------------- CAD (hardware/cad/build.py)
+# Positions are in the robot frame, millimetres. Bought-part sizes marked [measure] come from the
+# sources in hardware/bom.md and must be checked on the real part before printing.
+[cad]
+motor_face_y_mm = 76.0              # inner side of the mount's face plate, where the gearbox sits
+face_plate_mm = 3.0
+plate_mm = 4.0                      # thickness of both decks
+chassis_z_mm = 54.0                 # underside of the lower deck (1.5 mm above the motors)
+chassis_size_mm = [196.0, 152.0]    # x, y
+deck_gap_mm = 52.0                  # lower deck top to upper deck underside: the BTS7960 is 43 tall
+upper_size_mm = [196.0, 80.0]
+post_xy_mm = [92.0, 34.0]           # the four posts between the decks, at plus and minus
+post_diameter_mm = 12.0
+battery_bay_mm = [110.0, 36.0]      # pack 105 x 33 x 21 plus tolerance [measure]
+battery_y_mm = 58.0                 # centre of each bay, at plus and minus
+jetson_x_mm = -43.0                 # centre of the Jetson on the upper deck
+jetson_standoff_mm = 6.0
+lidar_x_mm = 41.0                   # centre of the lidar: 41 mm ahead of the robot centre
+lidar_platform_z_mm = 156.0         # underside of the tower's platform
+astra_x_mm = 93.0                   # pivot of the camera cradle
+m3_clearance_mm = 3.4
+m25_clearance_mm = 2.9
+m25_pilot_mm = 2.1                  # M2.5 screws cut their own thread in PETG [measure] on a test print
+m3_pilot_mm = 2.5                   # the same for the M3 screws that hold the circuit boards
+insert_hole_mm = 4.6                # owned M3 heat-set inserts: 4.6 x 5.7
+insert_depth_mm = 6.2
+nut_af_mm = 5.7                     # M3 nut across flats plus clearance
+nut_thick_mm = 2.8
+d_bore_clearance_mm = 0.15          # added to the shaft diameter and the flat [measure] with fit_shaft
+tyre_thickness_mm = 5.0
+infill = 0.35                       # share of solid mass a printed part weighs (walls + infill)
+
+[cad.size]                          # bought parts, for the reference bodies
+bts7960_mm = [50.0, 50.0, 43.0]     # [measure] module with heat sink
+bts7960_holes_mm = 40.0             # [measure] square
+bts7960_mass_g = 66.0               # [measure]
+esp32_mm = [51.8, 28.2, 13.0]       # [measure] DevKit V1 with pins
+carrier_mm = [90.0, 34.0, 1.6]      # perfboard cut to size: ESP32, MP1584EN and IMU
+imu_mm = [25.0, 15.0, 3.0]
+mp1584_mm = [22.0, 17.0, 4.0]       # [measure]
+buck5a_mm = [40.6, 20.3, 7.6]       # Pololu D24V90F5 (to buy)
+battery_mm = [105.0, 33.0, 21.0]    # [measure] OVONIC 3S 2200 mAh 50C listing
+battery_mass_g = 175.0              # [measure]
+jetson_mm = [100.0, 80.0, 29.0]     # [measure] carrier with heat sink
+jetson_holes_mm = [86.0, 58.0]      # [measure] forum drawing
+jetson_mass_g = 250.0               # [measure] module + carrier + heat sink
+switch_hole_mm = 20.2               # [measure] round rocker switch (to buy)
+switch_depth_mm = 24.0              # [measure]
+switch_mass_g = 8.0                 # [measure]
+wiring_mass_g = 120.0               # [measure] wires, connectors, fuses, screws: a guess for the mass budget
+esp32_mass_g = 10.0                 # [measure]
+buck5a_mass_g = 5.0                 # [measure]

@@ -1,0 +1,32 @@
+[package]
+name = "rover-board"
+description = "Board support for the Olivaw Rover on an ESP32-WROOM-32D DevKit V1: pin map, BTS7960 PWM, four pulse-counter encoders, ADC, I2C, lidar UART, status LED"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+
+# esp-* crates move together: pinned exactly, bumped as a set (the set lazaro and sesame-fw use).
+[dependencies]
+esp-hal = { version = "=1.2.2", features = ["esp32", "unstable", "log-04"] }
+embassy-sync = "=0.8.0"
+embassy-embedded-hal = { version = "=0.6.0", default-features = false }
+embedded-hal = "1.0"
+static_cell = "2.1.1"
+nb = "1"
+log = "0.4"
+rover-params = { path = "../rover-params" }
+rover-bts7960 = { path = "../rover-bts7960" }
+olivaw-battery = { path = "../../../olivaw-fw/olivaw-battery" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+cast_possible_truncation = "allow"
+doc_markdown = "allow"

@@ -96,9 +96,10 @@ def pi_fixture(p: Params) -> dict:
 
 def deskew_fixture() -> dict:
     cases = []
-    for v, w in ((0.5, 0.0), (0.0, 1.0), (0.4, -0.8), (0.0, 0.0)):
+    for v, w, start in ((0.5, 0.0, 0), (0.0, 1.0, 0), (0.4, -0.8, 0), (0.0, 0.0, 0), (0.4, 0.8, 300 * 64)):
         pts = [(a * 64, d) for a, d in ((0, 8000), (45, 6000), (90, 4000), (180, 12000), (270, 2400), (359, 8000), (120, 0))]
-        cases.append(dict(v_m_s=v, w_rad_s=w, period_s=0.1, points=pts, out=deskew.deskew(pts, v, w, 0.1)))
+        cases.append(dict(v_m_s=v, w_rad_s=w, period_s=0.1, start_q6=start, points=pts,
+                          out=deskew.deskew(pts, v, w, 0.1, start)))
     return dict(cases=cases)
 
 

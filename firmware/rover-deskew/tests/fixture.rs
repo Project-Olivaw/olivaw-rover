@@ -14,6 +14,7 @@ fn points_match_the_reference() {
             v_m_s: case["v_m_s"].as_f64().unwrap() as f32,
             w_rad_s: case["w_rad_s"].as_f64().unwrap() as f32,
             period_s: case["period_s"].as_f64().unwrap() as f32,
+            start_q6: case["start_q6"].as_u64().unwrap() as u16,
         };
         for (p, want) in case["points"]
             .as_array()
@@ -32,7 +33,7 @@ fn points_match_the_reference() {
             n += 1;
         }
     }
-    assert!(n >= 28);
+    assert!(n >= 35);
 }
 
 #[test]
@@ -41,6 +42,7 @@ fn derivation_05_points() {
         v_m_s: 0.5,
         w_rad_s: 0.0,
         period_s: 0.1,
+        start_q6: 0,
     };
     // dead ahead at the start of the rotation, 2 m away: the robot drove 50 mm closer since
     assert_eq!(deskew_point(0, 8000, straight), (0, 7800));
@@ -54,6 +56,7 @@ fn derivation_05_points() {
             v_m_s: 0.0,
             w_rad_s: 1.0,
             period_s: 0.1,
+            start_q6: 0,
         },
     );
     assert_eq!(d, 8000);
@@ -66,6 +69,7 @@ fn no_return_stays_no_return_and_rest_changes_nothing() {
         v_m_s: 0.0,
         w_rad_s: 0.0,
         period_s: 0.1,
+        start_q6: 0,
     };
     assert!(!is_worth_it(still));
     let (mut angles, mut dists) = ([0u16, 5760, 11520], [4000u16, 0, 9000]);
@@ -78,7 +82,8 @@ fn no_return_stays_no_return_and_rest_changes_nothing() {
             Motion {
                 v_m_s: 0.5,
                 w_rad_s: 1.0,
-                period_s: 0.1
+                period_s: 0.1,
+                start_q6: 0,
             }
         ),
         (100, 0)

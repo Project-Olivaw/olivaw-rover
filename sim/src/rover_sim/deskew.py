@@ -13,11 +13,15 @@ F = np.float32
 Q6_PER_REV = 360 * 64
 
 
-def deskew_point(angle_q6: int, dist_q2: int, v_m_s: float, w_rad_s: float, period_s: float) -> tuple[int, int]:
-    """One point measured when the beam was at `angle_q6` of a clockwise rotation that started at 0."""
+def deskew_point(
+    angle_q6: int, dist_q2: int, v_m_s: float, w_rad_s: float, period_s: float, start_q6: int = 0
+) -> tuple[int, int]:
+    """One point measured when the beam was at `angle_q6` of a clockwise rotation that started at
+    `start_q6` (the angle of the first point of the frame)."""
     if dist_q2 == 0:
         return angle_q6, 0
-    age = F(period_s) * (F(1) - F(angle_q6) / F(Q6_PER_REV))       # seconds before the rotation ended
+    swept = (angle_q6 - start_q6) % Q6_PER_REV
+    age = F(period_s) * (F(1) - F(swept) / F(Q6_PER_REV))          # seconds before the rotation ended
     phi = -F(angle_q6) * F(math.pi / (180.0 * 64.0))               # counter-clockwise radians
     r = F(dist_q2) * F(0.00025)
     px, py = r * F(math.cos(phi)), r * F(math.sin(phi))
@@ -33,8 +37,10 @@ def deskew_point(angle_q6: int, dist_q2: int, v_m_s: float, w_rad_s: float, peri
     return a, min(65535, round(float(dist) * 4000.0))
 
 
-def deskew(points: list[tuple[int, int]], v_m_s: float, w_rad_s: float, period_s: float) -> list[tuple[int, int]]:
-    return [deskew_point(a, d, v_m_s, w_rad_s, period_s) for a, d in points]
+def deskew(
+    points: list[tuple[int, int]], v_m_s: float, w_rad_s: float, period_s: float, start_q6: int = 0
+) -> list[tuple[int, int]]:
+    return [deskew_point(a, d, v_m_s, w_rad_s, period_s, start_q6) for a, d in points]
 
 
 def scan_of_room(half_m: float, pose_at, period_s: float, n: int = 360) -> list[tuple[int, int]]:

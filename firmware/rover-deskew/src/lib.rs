@@ -20,16 +20,19 @@ pub struct Motion {
     pub w_rad_s: f32,
     /// Time of one lidar rotation, seconds.
     pub period_s: f32,
+    /// Angle of the first point of the rotation, 1/64 degree: where the sweep began.
+    pub start_q6: u16,
 }
 
-/// One point, measured when the beam was at `angle_q6` of a clockwise rotation that started at 0.
-/// Returns the corrected `(angle_q6, dist_q2)`.
+/// One point, measured when the beam was at `angle_q6` of a clockwise rotation that started at
+/// `m.start_q6`. Returns the corrected `(angle_q6, dist_q2)`.
 #[must_use]
 pub fn deskew_point(angle_q6: u16, dist_q2: u16, m: Motion) -> (u16, u16) {
     if dist_q2 == 0 {
         return (angle_q6, 0);
     }
-    let age = m.period_s * (1.0 - f32::from(angle_q6) / Q6_PER_REV as f32); // seconds before the end
+    let swept = (i32::from(angle_q6) - i32::from(m.start_q6)).rem_euclid(Q6_PER_REV);
+    let age = m.period_s * (1.0 - swept as f32 / Q6_PER_REV as f32); // seconds before the end
     let phi = -f32::from(angle_q6) * RAD_PER_Q6; // counter-clockwise radians
     let r = f32::from(dist_q2) * 0.000_25;
     let (px, py) = (r * libm::cosf(phi), r * libm::sinf(phi));

@@ -1,22 +1,79 @@
 /**
- * The whole video as data. A `slot` is a piece of your footage: it shows a placeholder until
- * footage/<id>.mp4 exists. A `card` is drawn in code (title, chapter, parts, pairs, end, or your own scene).
+ * The whole video as data. A `slot` is a piece of footage: it shows a placeholder until
+ * footage/<id>.mp4 exists. A `card` is drawn in code. Build steps come from the assembly manual
+ * (docs/manual/steps.json), so the video and the manual cannot drift apart.
  *
- * The order that works: hook (the robot doing its thing), title, how it works, parts, the build,
- * first run, end card. Lines to say are one idea each; leave `say` empty when hands are enough.
+ * The robot is not built yet: every slot is a placeholder today. Lines that need a number say
+ * where to read it, because the number has to be measured on the day (STORYBOARD.md, the rule).
  */
-import { Seg, card, slot } from "./kit/types";
+import stepsJson from "../../docs/manual/steps.json";
+import { C } from "./kit/theme";
+import { Seg, Step, card, slot, stepSegments } from "./kit/types";
 
-// With an assembly manual (docs/manual), the build chapters come from its steps instead of being typed here:
-//   import stepsJson from "../../docs/manual/steps.json";
-//   import { Step, stepSegments } from "./kit/types";
-//   const builds = stepSegments(stepsJson as Step[], { shots: { A1: ["what to film", "what to say"] }, chapters: { A: ["Base", "what it is"] } });
-// and `...builds` goes into the list below. See jansen-walker/video/src/timeline.ts.
+/** What to film and what to say for each manual step. Steps not listed are left out of the video. */
+const SHOTS: Record<string, [film: string, say: string]> = {
+  A1: ["Top view: motor between the pads of its mount, two screws in from the outside", "Four drive units, all the same. A motor goes into its mount with two screws."],
+  A2: ["Close-up: stretch the TPU tyre over the orange wheel until it sits between the lips", "A soft tyre on a printed wheel."],
+  A3: ["Nut into the hub, wheel onto the flat of the shaft, tighten the clamp screw", "The wheel clamps on the flat of the shaft. Then three more."],
+  B1: ["Chassis lowered onto the four drive units, cables fed up through the slots, eight screws", "The chassis drops onto the four units. Now it stands on its wheels."],
+  B2: ["Top view: two motor drivers and the ESP32 board screwed to the deck", "Two motor drivers, one per side, and the ESP32 in the middle with the gyro beside it."],
+  B3: ["Robot on its side: one screw from below into each post", ""],
+  B4: ["Batteries strapped in left and right, switches clicked into the rear tabs", "Two batteries on purpose. One for the motors, one for the computer."],
+  C1: ["Jetson onto its standoffs on the upper deck, four small screws", "Upstairs: a Jetson Nano."],
+  C2: ["Tower upside down, lidar screwed on from below", "The laser goes on a tower, so nothing on the robot blocks its view."],
+  C3: ["Tower onto the deck, four screws from below", ""],
+  C4: ["Camera base and cradle; tilt the cradle by hand to show the three positions", "The depth camera sits on a cradle that tilts."],
+  C5: ["Camera strapped in, side view showing it below the lidar's window", ""],
+  D1: ["Upper deck lowered onto the posts, four screws, then a slow turn of the finished robot", "Upper deck on. That is the build."],
+};
+
+/** Trims for step clips once the footage exists: seconds inside the clip. Example: a1: { in: 2, out: 14 }. */
+const TRIMS: Record<string, { in?: number; out?: number; mute?: boolean }> = {};
+
+const CHAPTER: Record<string, [name: string, makes: string]> = {
+  A: ["Drive units", "build it four times"],
+  B: ["Lower deck", "drivers, ESP32, batteries"],
+  C: ["Upper deck", "Jetson, lidar, camera"],
+  D: ["Together", "deck onto the posts, wiring"],
+};
+
+const builds = stepSegments(stepsJson as Step[], {
+  shots: SHOTS,
+  chapters: CHAPTER,
+  trims: TRIMS,
+  after: {
+    D1: [
+      card("wiring", "Together", "pairs", "Two batteries, two rails", "", 14, "The motors can stall and the computer never notices. The full wiring is in the manual.", {
+        pairs: {
+          left: "Motor pack",
+          right: "Compute pack",
+          rows: [["2 x BTS7960", "5 V 9 A converter", C.blue], ["4 motors", "Jetson Nano", C.blue], ["ESP32 + lidar (5 V)", "depth camera (USB)", C.green], ["10 A fuse", "5 A fuse", C.yellow]],
+          note: "One ground joins the two packs · the ESP32 and the Jetson talk over Wi-Fi, no cable",
+        },
+      }),
+    ],
+  },
+});
 
 export const TIMELINE: Seg[] = [
-  slot({ id: "hook", chapter: "Intro", secs: 12, film: "TODO the finished robot doing the thing, your best 12 seconds", say: "TODO the promise of the video in one sentence." }),
-  card("title", "Intro", "title", "TODO", "Full build guide", 5),
-  slot({ id: "build", chapter: "Build", title: "TODO", film: "TODO", say: "TODO" }),
-  slot({ id: "run", chapter: "First run", secs: 14, film: "TODO first power-on", say: "TODO" }),
-  card("end", "First run", "end", "Build your own", "", 10, "Everything is on GitHub. If you build one, show me."),
+  slot({ id: "hook", chapter: "Intro", secs: 12, film: "From a high corner: the rover drives the taped 4 m square and stops on its start mark. Screen inset or cut: two traces, wheels only ending far off, the fused estimate closing", say: "This robot just drove sixteen metres. Its wheels think it ended up over there. It knows it is back here." }),
+  card("title", "Intro", "title", "Olivaw Rover", "A robot that measures its own driving", 5),
+  card("why", "Why", "pairs", "Four wheels have to skid", "", 14, "A four-wheel robot cannot turn without dragging its wheels sideways. So the wheels are good at distance and bad at turning. A gyro is the opposite.", {
+    pairs: {
+      left: "Sensor",
+      right: "Trust it for",
+      rows: [["4 wheel encoders", "distance", C.blue], ["gyro", "turning", C.green], ["both, fused", "where the robot is", C.yellow]],
+      note: "The filter also learns the gyro's drift every time the robot stands still",
+    },
+  }),
+  card("parts", "Parts", "parts", "What you need", "21 printed pieces", 12, "Twenty-one printed pieces, four motors with encoders, two drivers, an ESP32 and a gyro. The lidar, the camera and the Jetson come on top."),
+  slot({ id: "print", chapter: "Parts", title: "Printing", film: "The two fit-test pieces on a motor, then the bed with the chassis", say: "Print two small test pieces first. If the motor fits those, it fits everything." }),
+  ...builds,
+  slot({ id: "bringup", chapter: "First run", title: "Wheels in the air", film: "Robot on a box. Turn a wheel by hand with the console in frame, then all four spinning under power", say: "First run with the wheels in the air. If an encoder is wired backwards, the firmware notices and lets go of the motors." }),
+  slot({ id: "estop", chapter: "First run", title: "It stops by itself", film: "Close the app mid-drive: the wheels stop", say: "And if the phone goes quiet, it stops. That rule was tested before any motor turned." }),
+  slot({ id: "before", chapter: "Calibration", title: "Before calibration", film: "One lap of the square with the on-screen pose drifting off after the first corner", say: "Straight out of the printer, it has no idea how much it turns." }),
+  slot({ id: "calibrate", chapter: "Calibration", title: "Three runs and a tape measure", secs: 14, film: "Quick cuts: a straight run beside a tape measure, ten spins on the spot, laps of the square. Then the screen: the calibration command printing four numbers", say: "A straight line, ten spins and a few laps of the square. One command turns the logs into four numbers." }),
+  slot({ id: "square", chapter: "The square test", title: "The square test", secs: 15, film: "The full lap from the high corner, with both traces drawn live. End on the low shot of the robot on its mark", say: "Same drive, two answers. Read the two closure errors from the screen and say them." }),
+  slot({ id: "map", chapter: "Map", title: "A straighter map", secs: 12, film: "Screen recording of the hub: the map of the room, once with the scan correction off and once on, while the robot turns", say: "And because it knows how it moves during each sweep of the laser, the walls stop bending." }),
+  card("end", "Map", "end", "Build your own", "", 10, "Everything is on GitHub: models, manual, firmware and the maths. Next, it finds its own way."),
 ];

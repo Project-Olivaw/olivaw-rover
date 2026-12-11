@@ -14,7 +14,7 @@ sentence true everywhere: do not write "measured", "works" or "tested on the rob
 - Derive before coding: a change to the odometry, the EKF, the calibration, the PI loop or the
   deskew starts in `docs/derivations/`, with a worked number that a test then asserts.
 - Python (`sim/`) is the reference; the Rust crates must reproduce its fixtures.
-- Firmware: `#![forbid(unsafe_code)]` in library crates, no `unwrap` outside tests, units in names,
+- Firmware: unsafe code is forbidden in library crates by the workspace lints, no `unwrap` outside tests, units in names,
   files around 300 lines. Every safety rule in `docs/safety.md` has a test in
   `firmware/rover-core/tests/safety.rs`; add the test with the rule.
 - Never edit `olivaw-fw`, `lazaro` or any other repository from here. Their crates are path

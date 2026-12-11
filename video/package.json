@@ -1,7 +1,7 @@
 {
-  "name": "TODO-video",
+  "name": "olivaw-rover-video",
   "version": "1.0.0",
-  "description": "The 16:9 YouTube tutorial for TODO (see README.md)",
+  "description": "The 16:9 YouTube tutorial for the Olivaw Rover (see README.md)",
   "private": true,
   "license": "UNLICENSED",
   "dependencies": {

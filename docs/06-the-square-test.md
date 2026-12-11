@@ -32,7 +32,7 @@ driver.
 | Roadmap criterion | Pass |
 | --- | --- |
 | Closure with fusion against encoders only | Ratio under 0.5 |
-| The filter knows its own error | Final position error inside the filter's own 95 percent ellipse on at least 8 of 10 laps |
+| The filter knows its own error | Final pose error inside the filter's own 95 percent region on at least 8 of 10 laps (the command counts them) |
 
 The replay runs at the log's 10 Hz, the robot's filter at 50 Hz. The firmware's own estimate is in
 `olivaw/rover-01/odom`; its last sample of each lap should agree with the replay to a few

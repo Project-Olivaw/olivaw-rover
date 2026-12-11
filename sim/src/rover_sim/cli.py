@@ -77,26 +77,29 @@ def calibrated(p) -> Calibration:
                        p.track_m * c["track_factor"], c["gyro_scale"])
 
 
-def closure_of_logs(p, manifest: Path, cal: Calibration) -> tuple[np.ndarray, np.ndarray]:
+def closure_of_logs(p, manifest: Path, cal: Calibration) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """The square test from recorded laps: closure in metres per lap, encoders only and with the gyro."""
     from . import replay
     man = tomllib.loads(manifest.read_text())
-    enc, ekf = [], []
+    enc, ekf, nees = [], [], []
     for entry in man["square"]["cw"] + man["square"]["ccw"]:
         log = logio.read_jsonl(manifest.parent / entry["file"], tuple(entry.get("end_pose", (0.0, 0.0, 0.0))))
         r, truth = replay.run(p, log, cal), np.array(log.truth)
         enc.append(replay.closure(r.enc, truth))
         ekf.append(replay.closure(r.ekf, truth))
-    return np.array(enc), np.array(ekf)
+        nees.append(r.nees[-1])                 # pose error at the finish against the filter's own covariance
+    return np.array(enc), np.array(ekf), np.array(nees)
 
 
 def cmd_closure(p, args) -> None:
     """docs/06-the-square-test.md: needs the calibration of docs/05 in hardware/params.toml first."""
-    enc, ekf = closure_of_logs(p, Path(args.manifest), calibrated(p))
+    enc, ekf, nees = closure_of_logs(p, Path(args.manifest), calibrated(p))
     print(f"laps: {len(enc)}")
     print(f"closure, encoders only: mean {enc.mean() * 100:.1f} cm, worst {enc.max() * 100:.1f} cm")
     print(f"closure, EKF:           mean {ekf.mean() * 100:.1f} cm, worst {ekf.max() * 100:.1f} cm")
     print(f"ratio EKF / encoders:   {ekf.mean() / enc.mean():.2f}  (roadmap criterion: under 0.50)")
+    inside = int(np.sum(nees < 7.81))          # chi-square, 3 degrees of freedom, 95 percent
+    print(f"final pose inside the filter's 95 percent region: {inside} of {len(nees)} laps (mean NEES {nees.mean():.2f})")
 
 
 def main() -> None:

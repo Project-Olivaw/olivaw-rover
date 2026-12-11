@@ -78,7 +78,8 @@ simulation the loop does that on a motor 20 percent weaker than modelled.
 | Drive, then switch Bluetooth off on the phone | The wheels ramp to zero at once (link lost), drivers released |
 | Drive from the hub's API only, then stop sending | Stop within 0.5 s plus the ramp |
 | Press the emergency stop while driving | The wheels brake (both motor terminals shorted), and no command moves them until Clear |
-| Hold a wheel while driving slowly | Fault `0x01` within about a second, all motors released |
+| Hold both wheels of one side while driving slowly | Fault `0x01` (stall) within about a second, all motors released |
+| Hold one wheel only | Fault `0x04` (the two wheels of a side disagree) after about a second |
 
 These are the tests of `firmware/rover-core/tests/safety.rs`, repeated on hardware. Do not skip them
 because the host tests pass.

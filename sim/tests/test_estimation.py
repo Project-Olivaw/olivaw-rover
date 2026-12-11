@@ -118,5 +118,6 @@ def test_the_square_test_runs_from_recorded_laps(p, report, tmp_path):
         entries[key].append(f'{{ file = "lap{i}.jsonl", end_pose = [{x:.4f}, {y:.4f}, {th:.4f}] }}')
     (tmp_path / "m.toml").write_text(
         f"[square]\nside_m = 4.0\ncw = [{', '.join(entries['cw'])}]\nccw = [{', '.join(entries['ccw'])}]\n")
-    enc, ekf = closure_of_logs(p, tmp_path / "m.toml", report.stages[-1][1])
+    enc, ekf, nees = closure_of_logs(p, tmp_path / "m.toml", report.stages[-1][1])
+    assert len(nees) == 4 and np.all(np.isfinite(nees))
     assert ekf.mean() < 0.5 * enc.mean()

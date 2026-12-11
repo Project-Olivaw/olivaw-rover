@@ -16,13 +16,13 @@ from layout import AXLE_X, HERE, POSTS, P
 
 # name -> (solid in the robot frame, material, rotation to print orientation as (axis, degrees) or None)
 PRINTED = {
-    "chassis": (pr.chassis(), "PETG", ((1, 0, 0), 180)),
+    "chassis": (pr.chassis(), "PETG", None),
     "motor_mount": (pr.motor_mount(), "PETG", ((1, 0, 0), 180)),
     "deck_post": (pr.deck_post(), "PETG", None),
     "deck_upper": (pr.deck_upper(), "PETG", None),
     "lidar_tower": (pr.lidar_tower(), "PETG", ((1, 0, 0), 180)),
     "astra_base": (ps.astra_base(), "PETG", None),
-    "astra_cradle": (ps.astra_cradle(), "PETG", ((1, 0, 0), 180)),
+    "astra_cradle": (ps.astra_cradle(), "PETG", ((0, 1, 0), 90)),
     "wheel": (ps.wheel(), "PLA", ((1, 0, 0), 90)),
     "tyre": (ps.tyre(), "TPU", ((1, 0, 0), 90)),
     "fit_shaft": (ps.fit_shaft(), "PLA", ((1, 0, 0), 90)),
@@ -49,13 +49,19 @@ def placed():
     return out
 
 
-def main():
+def export_parts():
     (HERE / "step").mkdir(exist_ok=True)
     (HERE / "stl").mkdir(exist_ok=True)
     for name, (solid, _, turn) in PRINTED.items():
         cq.exporters.export(solid, str(HERE / "step" / f"{name}.step"))
         flat = solid.rotate((0, 0, 0), turn[0], turn[1]) if turn else solid
         cq.exporters.export(flat, str(HERE / "stl" / f"{name}.stl"), tolerance=0.05, angularTolerance=0.2)
+
+
+def main():
+    check_only = "--check" in sys.argv        # run the checks, write nothing (scripts/verify.sh)
+    if not check_only:
+        export_parts()
     asm = cq.Assembly(name=P["robot"]["slug"])
     solids = []
     for part, inst, loc in placed():
@@ -64,10 +70,15 @@ def main():
     bought = refs.bought()
     for inst, (solid, _) in bought.items():
         asm.add(solid, name=inst)
-    asm.save(str(HERE / f"{P['robot']['slug']}-assembly.step"))
     report, problems = checks.run(PRINTED, COUNT, solids, bought)
-    (HERE / "CAD_REPORT.md").write_text("\n".join(report) + "\n")
-    print("\n".join(report[-14:]))
+    text = "\n".join(report) + "\n"
+    if check_only:
+        if (HERE / "CAD_REPORT.md").read_text() != text:
+            problems.append("CAD_REPORT.md is stale: run hardware/cad/cad.sh")
+    else:
+        asm.export(str(HERE / f"{P['robot']['slug']}-assembly.step"))
+        (HERE / "CAD_REPORT.md").write_text(text)
+    print("\n".join(report[-7:]))
     if problems:
         sys.exit("CAD checks failed:\n" + "\n".join(problems))
 

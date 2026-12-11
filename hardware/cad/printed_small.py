@@ -8,7 +8,7 @@ from shapes import box, cut, cyl, union
 RIM_R = WHEEL_R - TYRE_T
 HUB_R = 9.0
 HUB_LEN = 12.0
-SCREW_Y = 6.2            # along the axle from the wheel's inner face: on the flat of the shaft
+SCREW_Y = 3.3            # along the axle from the wheel's inner face: on the flat of the shaft
 WHEEL_Y0 = WHEEL_Y - WHEEL_W / 2
 WEB = 3.0                # the disc that joins hub and rim, on the motor side
 
@@ -42,7 +42,9 @@ def wheel():
             for y in (y0, y0 + WHEEL_W - 1.5)]
     hub = cyl(2 * HUB_R, HUB_LEN, (0, y0, 0), "y")
     body = cut(union([rim, hub, *lips]), hub_cuts(y0))
-    holes = [cyl(12.0, 6, (20 * math.cos(a), y0 - 1, 20 * math.sin(a)), "y") for a in (i * math.pi / 3 for i in range(6))]
+    holes = [cyl(12.0, 6, (20 * math.cos(a), y0 - 1, 20 * math.sin(a)), "y")
+             for a in (math.pi / 6 + i * math.pi / 3 for i in range(6))]
+    holes.append(box(-3.4, 3.4, y0 - 1, y0 + WEB + 1, HUB_R - 1, 24))        # room for the clamp screw's head in the disc
     holes.append(cyl(6.5, WHEEL_R, (0, y0 + SCREW_Y, HUB_R + 6)))   # screwdriver through the rim, under the tyre
     return cut(body, holes).translate((AXLE_X, 0, AXLE_Z))
 
@@ -100,5 +102,7 @@ def fit_face():
     """Print this first: the mount's face alone. The gearbox boss and both M3 screws must line up."""
     plate = box(-MOUNT_W / 2, MOUNT_W / 2, 0, FACE_T, -12, 12)
     cuts = [cyl(M["boss_diameter_mm"] + 0.6, FACE_T + 2, (0, -1, 0), "y")]
-    cuts += [cyl(M3, FACE_T + 2, (s * M["face_hole_spacing_mm"] / 2, -1, 0), "y") for s in (1, -1)]
+    for s in (1, -1):
+        hx = s * M["face_hole_spacing_mm"] / 2
+        cuts += [cyl(M3, FACE_T + 2, (hx, -1, 0), "y"), cyl(HEAD_D, HEAD_H + 1, (hx, FACE_T - HEAD_H, 0), "y")]
     return cut(plate, cuts)

@@ -62,9 +62,10 @@ def bought():
     lidar = lidar.union(cyl(L[0] - 4, L[2] - 20, (LIDAR_X, 0, LIDAR_Z + 20)))
     out["ref_lidar_1"] = (lidar, P["lidar"]["mass_g"])
     out["ref_astra_1"] = (astra(0.0), P["camera"]["mass_g"])
-    for i, (x, y) in enumerate(SWITCH_XY, 1):
-        sw = cyl(S["switch_hole_mm"] - 0.4, S["switch_depth_mm"], (x, y, UP_Z1 - S["switch_depth_mm"]))
-        sw = sw.union(cyl(S["switch_hole_mm"] + 3, 2.0, (x, y, UP_Z1)))
+    for i, sy in enumerate((1, -1), 1):                  # motor rail left, compute rail right, like the packs
+        x0 = -CH_X / 2
+        sw = cyl(S["switch_hole_mm"] - 0.4, S["switch_depth_mm"], (x0, sy * SWITCH_Y, SWITCH_Z), "x")
+        sw = sw.union(cyl(S["switch_hole_mm"] + 3, 2.0, (x0 - 2.0, sy * SWITCH_Y, SWITCH_Z), "x"))
         out[f"ref_switch_{i}"] = (sw, S["switch_mass_g"])
     return out
 

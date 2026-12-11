@@ -67,7 +67,7 @@ def umbmark(cw: np.ndarray, ccw: np.ndarray, side_m: float) -> Umbmark:
 def correct(cal: Calibration, u: Umbmark, side_m: float) -> Calibration:
     """Step 3: fold the UMBmark result into the parameters."""
     k = u.leg_drift_rad * cal.track_eff_m / side_m
-    ed = -k + math.sqrt(k * k + 1.0)                      # residual right / left ratio
+    ed = (1.0 - k / 2.0) / (1.0 + k / 2.0)                # right / left ratio that makes a leg straight
     return replace(
         cal,
         m_per_count_left=cal.m_per_count_left * 2.0 / (1.0 + ed),

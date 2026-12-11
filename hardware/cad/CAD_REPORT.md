@@ -9,23 +9,23 @@ are from seller pages and data sheets; print `fit_shaft` and `fit_face` before a
 
 | Part | Count | Size (mm) | Volume (cm3) | Mass each, estimate (g) | Material |
 | --- | --- | --- | --- | --- | --- |
-| chassis | 1 | 196.0 x 152.0 x 17.0 | 123.3 | 55 | PETG |
-| motor_mount | 4 | 46.0 x 25.0 x 30.0 | 9.9 | 4 | PETG |
+| chassis | 1 | 196.0 x 152.0 x 34.0 | 123.7 | 55 | PETG |
+| motor_mount | 4 | 46.0 x 27.0 x 30.0 | 12.4 | 6 | PETG |
 | deck_post | 4 | 12.0 x 12.0 x 52.0 | 5.7 | 3 | PETG |
-| deck_upper | 1 | 196.0 x 80.0 x 14.0 | 62.2 | 28 | PETG |
+| deck_upper | 1 | 196.0 x 80.0 x 10.0 | 64.5 | 29 | PETG |
 | lidar_tower | 1 | 66.0 x 66.0 x 45.0 | 29.8 | 13 | PETG |
 | astra_base | 1 | 18.0 x 56.0 x 20.0 | 8.5 | 4 | PETG |
 | astra_cradle | 1 | 34.0 x 71.0 x 22.0 | 11.2 | 5 | PETG |
-| wheel | 4 | 73.0 x 28.0 x 73.0 | 33.1 | 14 | PLA |
+| wheel | 4 | 73.0 x 28.0 x 73.0 | 32.8 | 14 | PLA |
 | tyre | 4 | 80.0 x 25.0 x 80.0 | 29.5 | 36 | TPU |
 | fit_shaft | test piece | 18.0 x 12.0 x 18.0 | 2.7 | 1 | PLA |
-| fit_face | test piece | 46.0 x 3.0 x 24.0 | 3.1 | 1 | PETG |
+| fit_face | test piece | 46.0 x 5.0 x 24.0 | 5.1 | 2 | PETG |
 
 ## Mass and balance (estimates)
 
 - Printed parts weigh 35% of solid (walls and infill); TPU tyres are solid.
-- Total mass: **2026 g** (120 g of it is a guess for wires and screws).
-- Centre of mass: x = 11.5, y = -0.1, z = 90.5 mm (x forward, y left, z up from the floor).
+- Total mass: **2031 g** (120 g of it is a guess for wires and screws).
+- Centre of mass: x = 10.5, y = -0.1, z = 90.2 mm (x forward, y left, z up from the floor).
 - Static tip-over angle: 46 deg sideways, 34 deg forwards or backwards.
 - Ground clearance: 24.0 mm (under the motor mounts).
 - Sum of the four stall forces at the tyres: 59 N against a weight of 19.9 N,
@@ -37,7 +37,7 @@ are from seller pages and data sheets; print `fit_shaft` and `fit_face` before a
 
 ## Checks
 
-- No two bodies intersect (56 pairs with overlapping bounding boxes tested, printed and bought).
+- No two bodies intersect (48 pairs with overlapping bounding boxes tested, printed and bought).
 - Every printed part fits the 200 x 200 mm bed.
 - Nothing reaches within 4 mm of the lidar scan plane, at any camera tilt: 360 degree view.
 - Centre of mass inside the middle of the wheel rectangle; tip-over angles above 30 deg.

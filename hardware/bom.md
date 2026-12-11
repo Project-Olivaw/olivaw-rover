@@ -1,25 +1,130 @@
 # Bill of materials
 
+State on 11 December 2026: **designed and simulated, not built**. Nothing below has been measured
+by us. Every size or electrical value marked `[measure]` comes from a seller page, a forum or a data
+sheet for a similar part; the source is in the last table. Measure it when the part is on the table,
+correct `hardware/params.toml`, and rerun `scripts/verify.sh`.
+
 ## Owned
 
 | Part | Qty | Notes |
 | --- | --- | --- |
-| TODO | | |
+| ESP32-WROOM-32D DevKit V1, 30 pins | 1 | Motors, encoders, IMU, lidar, both battery voltages |
+| Slamtec RPLIDAR C1 | 1 | 5 V, 460800 baud, on the ESP32 as on the car |
+| NVIDIA Jetson Nano developer kit | 1 | Carrier revision and hole pattern `[measure]` |
+| GY-6500 (MPU-6500) | 1 | Gyro z for the odometry; the GY-91 is the spare |
+| 3S LiPo 3300 mAh, XT60 | 1 | Spare pack. The battery bays are sized for the 2200 mAh packs; whether this one fits is `[measure]` |
+| 5 V buck converter | 1 | Spare |
+| M2 to M5 screw kits, M3 heat-set inserts | | See "Fasteners". M2.5 in the kit: `[measure]` |
+| Filament: PETG black, PLA+ orange, TPU 95A black | | |
+
+## In transit
+
+| Part | Qty | Arrives | Notes |
+| --- | --- | --- | --- |
+| JGA25-370 12 V gear motor with Hall encoder, about 130 rpm | 4 | 7 December 2026 | Ratio 46.8:1 and 11 pulses per turn `[measure]` |
+| BTS7960 43 A driver module (IBT-2) | 2 | 7 December 2026 | One per side, two motors in parallel on each |
+| JST PH 2.0 connector sets | | 7 December 2026 | The motors' 6-pin cables |
+| ORBBEC Astra Pro | 1 | 3 December 2026 | Colour as a USB camera; depth needs a driver that does not exist yet (`jetson/README.md`) |
+| OVONIC 3S LiPo 2200 mAh, XT60 | 2 | 3 December 2026 | One per rail |
+| MP1584EN buck module, set to 5 V | 5 | 3 December 2026 | One feeds the ESP32 and the lidar; four spare |
+
+## To buy
+
+| Part | Qty | Why |
+| --- | --- | --- |
+| 5 V converter, 5 A or more continuous. Chosen: Pololu D24V90F5 (item 2866), 5 V 9 A | 1 | **The MP1584EN cannot feed the Jetson.** The Jetson's barrel jack is specified for 5 V 4 A; bench tests of the MP1584EN module show about 2 A continuous and thermal shutdown at 3 A. A 5 A module would work with no margin; the 9 A one stays cool. Its output tolerance still has to be checked: the Jetson wants at least 4.75 V at its jack `[measure]` under load |
+| DC barrel plug 5.5 x 2.1 mm, centre positive, with 18 AWG lead | 1 | From the converter to the Jetson's J25 jack |
+| Jumper for the Jetson's J48 | 1 | Selects the barrel jack; some kits ship without it `[measure]` |
+| Round rocker switch for a 20 mm panel hole, 10 A at 12 V DC or more | 2 | One per rail, in the two tabs at the back of the chassis |
+| Inline blade-fuse holder with 10 A fuse (motor rail) and 5 A fuse (compute rail) | 1 + 1 | Within 10 cm of each pack. The motor rail stalls at about 6 A; the compute rail draws up to 2.2 A |
+| XT60 female pigtail, 14 AWG | 2 | Pack side of each rail |
+| Electrolytic capacitor 1000 uF 25 V | 1 | Across the motor rail at the drivers |
+| Resistors 100 kOhm and 22 kOhm, 1 percent | 2 + 2 | Two battery dividers (one pair is on the car already) |
+| Resistors 10 kOhm (3) and 1.1 kOhm (2) | 3 + 2 | Enable pull-down, two current-sense series resistors; 1.1 kOhm only if the drivers carry a 10 kOhm sense resistor `[measure]` |
+| Perfboard 90 x 34 mm or larger, 2.54 mm female headers | 1 | Carrier for the ESP32, the MP1584EN and the IMU |
+| Hook-and-loop strap, 20 mm wide, about 25 cm | 3 | Two batteries, the camera |
+| LiPo cell alarm (balance-plug buzzer) | 2 | The compute rail has no cut-off of its own |
+| M2.5 x 6 and M2.5 x 8 screws | 4 + 4 | Lidar and Jetson, if the owned kits have no M2.5 `[measure]` |
+| microSD card, 32 GB UHS-1 or larger | 1 | Jetson system image, if none is owned |
+| USB Wi-Fi adapter or M.2 Wi-Fi card for the Jetson | 1 | The developer kit has no Wi-Fi; needed unless it is on Ethernet `[measure]` which kit revision |
+
+No prices are listed: none were checked.
 
 ## To print
 
 | Part | Qty | Material | Notes |
 | --- | --- | --- | --- |
-| TODO | | | |
+| `fit_shaft` | 1 | PLA+ | **First.** Proves the D bore and the clamp screw |
+| `fit_face` | 1 | PETG | **First.** Proves the motor face holes |
+| `chassis` | 1 | PETG | 196 x 152 mm, flat side down |
+| `motor_mount` | 4 | PETG | Pads down |
+| `deck_post` | 4 | PETG | Standing |
+| `deck_upper` | 1 | PETG | Flat side down |
+| `lidar_tower` | 1 | PETG | Platform down |
+| `astra_base` | 1 | PETG | As drawn |
+| `astra_cradle` | 1 | PETG | On its front lip |
+| `wheel` | 4 | PLA+ | Disc down |
+| `tyre` | 4 | TPU 95A | On its side |
 
-## To buy
-
-| Part | Qty | Approx. USD | Notes |
-| --- | --- | --- | --- |
-| TODO | | | |
+Sizes, volumes and estimated masses: [`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). Files: `cad/stl/`.
 
 ## Fasteners
 
 | Fastener | Qty | Where |
 | --- | --- | --- |
-| TODO | | |
+| M3 x 6 | 8 | Motors to mounts. The gearbox threads are 4.5 mm deep `[measure]` |
+| M3 x 8 | 42 | Chassis to mounts 8, wheel clamps 4, posts 8, tower 4, camera base 2, cradle 4, boards 12 (self-tapping in printed bosses) |
+| M3 nut | 4 | Wheel hubs |
+| M3 heat-set insert, 4.6 x 5.7 mm | 26 | Mounts 8, posts 8, tower 4, camera base 2, cradle 4 |
+| M2.5 x 6 | 4 | Lidar. Its threads are 4 mm deep |
+| M2.5 x 8 | 4 | Jetson, self-tapping in printed standoffs |
+
+## Power budget
+
+Worked from data-sheet and seller values; measure the real currents during bring-up (`docs/04`).
+Pack: 3S 2200 mAh, 11.1 V nominal, 80 percent of the capacity used (1.76 Ah).
+
+### Motor rail (left pack)
+
+| Load | Current from the pack | Basis |
+| --- | --- | --- |
+| Four motors cruising | 1.4 A | 0.35 A each at the seller's best-efficiency point `[measure]` |
+| Four motors stalled | 6.0 A | 1.5 A each, seller `[measure]` |
+| ESP32 with Wi-Fi and BLE | about 0.07 A | 0.15 A at 5 V average, converter at 85 percent |
+| RPLIDAR C1 | 0.12 A (0.42 A for the start) | 0.23 A typical, 0.8 A start at 5 V (data sheet) |
+| Encoders, IMU, driver logic | under 0.02 A | From the ESP32's 3.3 V regulator |
+| **Cruising total** | **about 1.6 A** | **About 65 minutes** |
+| **Worst case** | **about 6.2 A** | Under the 10 A fuse; the firmware releases the motors after 0.2 s above 4 A per side |
+
+The MP1584EN carries 0.15 + 0.26 A at 5 V in normal use and about 1 A when the lidar starts: inside
+its 2 A.
+
+### Compute rail (right pack)
+
+| Load | Power at 5 V | Basis |
+| --- | --- | --- |
+| Jetson Nano, 10 W mode, with peripherals | up to 20 W (4 A) | Barrel-jack rating in NVIDIA's user guide; typical use is lower |
+| Astra Pro, through the Jetson's USB | under 2.4 W | Orbbec's product page; included in the 20 W |
+| **Worst case from the pack** | **2.0 A at 11.1 V, 2.2 A at 10 V** | Converter at 90 percent `[measure]` |
+| **Typical, 10 W at the Jetson** | **about 1.0 A** | **About 1 hour 45 minutes**; about 50 minutes at the worst case |
+
+The two rails share only the ground. A motor stall cannot pull the Jetson's supply down, which was
+the car's weak point with one pack.
+
+## Sources for the bought parts
+
+| Part | Source of the numbers used |
+| --- | --- |
+| JGA25-370 | Seller table: <https://rcdrone.top/products/jga25-370-dc-gear-motor-with-encoder>; drawing of the JGA25-371: <https://people.ece.ubc.ca/~eng-services/files/courses/elec391-data_sheets/MOT4-info.pdf>. Which encoder wire is A or B: not found |
+| BTS7960 | Infineon data sheet: <https://www.infineon.com/dgdl/Infineon-BTS7960-DS-v01_01-en.pdf?fileId=db3a304412b407950112b43945006d5d>; module guide: <https://cdn.hackaday.io/files/1936598285506656/BTS7960%20Motor%20Driver.pdf>; sense resistor report: <https://forum.arduino.cc/t/bts7960-btn7960n-ibt-2-motor-drive-module/1142926> |
+| RPLIDAR C1 | Slamtec data sheet v1.1: <https://cdn.shopify.com/s/files/1/0058/3145/8904/files/SLAMTEC_rplidar_datasheet_C1_v1.1_en.pdf> |
+| Astra Pro | <https://www.orbbec.com/products/structured-light-camera/astra-series/> and <https://astra-wiki.readthedocs.io/en/latest/about.html> |
+| Jetson Nano | User guide: <https://developer.download.nvidia.com/embedded/L4T/r32-3-1_Release_v1.0/Jetson_Nano_Developer_Kit_User_Guide.pdf>; hole pattern: <https://forums.developer.nvidia.com/t/jetson-nano-dev-kit-mounting-holes/239242> |
+| MP1584EN module | Bench tests: <https://sparks.gogo.co.nz/assets/_site_/downloads/MP1584_Buck_Module.pdf> |
+| Pololu D24V90F5 | <https://www.pololu.com/product/2866> |
+| ESP32 pins | <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html> |
+| OVONIC 3S 2200 mAh | <https://www.ovonicshop.com/products/ovonic-11-1v-2200mah-50c-3s-lipo-battery-xt60-pack> |
+| MPU-6500 | Product specification rev 1.3 (mirror): <https://cdn.eicom.ru/media/PDF/8196992.pdf> |
+
+These links were opened on 10 December 2026.

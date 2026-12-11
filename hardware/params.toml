@@ -163,8 +163,9 @@ enc_rr_b = 15
 # Positions are in the robot frame, millimetres. Bought-part sizes marked [measure] come from the
 # sources in hardware/bom.md and must be checked on the real part before printing.
 [cad]
-motor_face_y_mm = 76.0              # inner side of the mount's face plate, where the gearbox sits
-face_plate_mm = 3.0
+motor_face_y_mm = 74.0              # inner side of the mount's face plate, where the gearbox sits
+face_plate_mm = 5.0                 # thick enough to sink the motor screw heads: the wheel runs 1 mm away
+head_bore_mm = [6.2, 3.2]           # counterbore for an M3 head, diameter and depth (fits socket and button heads)
 plate_mm = 4.0                      # thickness of both decks
 chassis_z_mm = 54.0                 # underside of the lower deck (1.5 mm above the motors)
 chassis_size_mm = [196.0, 152.0]    # x, y
@@ -205,7 +206,7 @@ battery_mass_g = 175.0              # [measure]
 jetson_mm = [100.0, 80.0, 29.0]     # [measure] carrier with heat sink
 jetson_holes_mm = [86.0, 58.0]      # [measure] forum drawing
 jetson_mass_g = 250.0               # [measure] module + carrier + heat sink
-switch_hole_mm = 20.2               # [measure] round rocker switch (to buy)
+switch_hole_mm = 20.2               # [measure] round rocker switch (to buy), in a tab at the rear of the lower deck
 switch_depth_mm = 24.0              # [measure]
 switch_mass_g = 8.0                 # [measure]
 wiring_mass_g = 120.0               # [measure] wires, connectors, fuses, screws: a guess for the mass budget

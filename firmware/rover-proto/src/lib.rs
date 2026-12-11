@@ -20,7 +20,7 @@ pub const HEALTH_CHARACTERISTIC_UUID: &str = "12345678-1234-5678-1234-56789abcde
 pub const TOPIC_ODOM: &str = "odom";
 /// MQTT topic segment for [`HealthFrame`] as JSON.
 pub const TOPIC_HEALTH: &str = "health";
-/// MQTT topic segment for [`RawSample`] as JSON, published only while calibration logging is on.
+/// MQTT topic segment for [`RawSample`] as JSON, at the same 10 Hz as the odometry.
 pub const TOPIC_ODOM_RAW: &str = "odom_raw";
 /// Version byte of both binary frames.
 pub const FRAME_VERSION: u8 = 1;

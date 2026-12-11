@@ -1,5 +1,5 @@
 //! Snapshots the shared state into the car's `Telemetry` frame at 5 Hz and logs a one-line summary
-//! every 5 s.
+//! every 5 s, plus the four wheel speeds once a second while any wheel turns.
 
 use embassy_time::{Duration, Ticker};
 
@@ -35,6 +35,10 @@ pub async fn run() {
                 t.wifi,
                 t.mqtt
             );
+        }
+        if tick.is_multiple_of(config::WHEEL_LOG_EVERY_TICKS) && health.wheel_mm_s != [0; 4] {
+            // Bring-up reads this line: docs/04-encoder-and-motor-bring-up.md.
+            log::info!("wheels fl rl fr rr {:?} mm/s", health.wheel_mm_s);
         }
     }
 }

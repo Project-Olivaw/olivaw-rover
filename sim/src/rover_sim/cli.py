@@ -70,12 +70,42 @@ def cmd_calibrate(p, args) -> None:
     _print_cal(p, cal)
 
 
+def calibrated(p) -> Calibration:
+    """The calibration written in hardware/params.toml (all ones until the robot is calibrated)."""
+    c = p.calibration
+    return Calibration(p.m_per_count * c["wheel_scale_left"], p.m_per_count * c["wheel_scale_right"],
+                       p.track_m * c["track_factor"], c["gyro_scale"])
+
+
+def closure_of_logs(p, manifest: Path, cal: Calibration) -> tuple[np.ndarray, np.ndarray]:
+    """The square test from recorded laps: closure in metres per lap, encoders only and with the gyro."""
+    from . import replay
+    man = tomllib.loads(manifest.read_text())
+    enc, ekf = [], []
+    for entry in man["square"]["cw"] + man["square"]["ccw"]:
+        log = logio.read_jsonl(manifest.parent / entry["file"], tuple(entry.get("end_pose", (0.0, 0.0, 0.0))))
+        r, truth = replay.run(p, log, cal), np.array(log.truth)
+        enc.append(replay.closure(r.enc, truth))
+        ekf.append(replay.closure(r.ekf, truth))
+    return np.array(enc), np.array(ekf)
+
+
+def cmd_closure(p, args) -> None:
+    """docs/06-the-square-test.md: needs the calibration of docs/05 in hardware/params.toml first."""
+    enc, ekf = closure_of_logs(p, Path(args.manifest), calibrated(p))
+    print(f"laps: {len(enc)}")
+    print(f"closure, encoders only: mean {enc.mean() * 100:.1f} cm, worst {enc.max() * 100:.1f} cm")
+    print(f"closure, EKF:           mean {ekf.mean() * 100:.1f} cm, worst {ekf.max() * 100:.1f} cm")
+    print(f"ratio EKF / encoders:   {ekf.mean() / enc.mean():.2f}  (roadmap criterion: under 0.50)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="rover", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("codegen", "fixtures", "umbmark", "square", "pi", "plots"):
         sub.add_parser(name)
     sub.add_parser("calibrate").add_argument("manifest")
+    sub.add_parser("closure").add_argument("manifest")
     args = ap.parse_args()
     p = params.load()
     if args.cmd == "codegen":
@@ -86,7 +116,8 @@ def main() -> None:
         from . import plots
         print(" ".join(plots.all_plots(p)))
     else:
-        {"umbmark": cmd_umbmark, "square": cmd_square, "pi": cmd_pi, "calibrate": cmd_calibrate}[args.cmd](p, args)
+        run = {"umbmark": cmd_umbmark, "square": cmd_square, "pi": cmd_pi, "calibrate": cmd_calibrate, "closure": cmd_closure}
+        run[args.cmd](p, args)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ uv run rover square      # closure error and NEES, encoders only against the EKF
 uv run rover pi          # wheel-speed loop: gains and step response
 uv run rover plots       # docs/images/*.png
 uv run rover calibrate runs/manifest.toml    # the same calibration from logs of the real robot
+uv run rover closure runs/manifest.toml      # the square test from the same logs: encoders only against the EKF
 ```
 
 | File | What it holds |

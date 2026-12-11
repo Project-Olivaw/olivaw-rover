@@ -45,6 +45,8 @@ pub const ODOM_EVERY_TICKS: u32 = 5;
 pub const TELEMETRY_PERIOD_MS: u64 = 200;
 /// Battery Level (0x2A19) notify period and the log line, in telemetry ticks (5 s).
 pub const BATTERY_LEVEL_EVERY_TICKS: u32 = 25;
+/// Wheel-speed log line while any wheel turns, in telemetry ticks (1 s).
+pub const WHEEL_LOG_EVERY_TICKS: u32 = 5;
 /// RSSI read period, in telemetry ticks (1 s).
 pub const RSSI_EVERY_TICKS: u32 = 5;
 /// Odometry notifications over BLE: every n-th 10 Hz sample (5 Hz).

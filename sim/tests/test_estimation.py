@@ -104,3 +104,19 @@ def test_calibration_from_recorded_logs(p, tmp_path):
     cal = calibration.from_spin(logio.read_jsonl(tmp_path / "t.jsonl"), cal, 20 * math.pi)
     assert abs(cal.track_eff_m / full.track_eff_m - 1) < 0.003
     assert abs(cal.gyro_scale / full.gyro_scale - 1) < 0.003
+
+
+def test_the_square_test_runs_from_recorded_laps(p, report, tmp_path):
+    """docs/06: `rover closure` on 10 Hz logs gives the same verdict as the full-rate experiment."""
+    from rover_sim.cli import closure_of_logs
+    truth, entries = Truth(), {"cw": [], "ccw": []}
+    for i in range(4):
+        key = "ccw" if i % 2 == 0 else "cw"
+        log = drive(p, truth, square(4.0, ccw=key == "ccw"), 300 + i)
+        logio.write_jsonl(log, tmp_path / f"lap{i}.jsonl")
+        x, y, th = log.truth[-1]
+        entries[key].append(f'{{ file = "lap{i}.jsonl", end_pose = [{x:.4f}, {y:.4f}, {th:.4f}] }}')
+    (tmp_path / "m.toml").write_text(
+        f"[square]\nside_m = 4.0\ncw = [{', '.join(entries['cw'])}]\nccw = [{', '.join(entries['ccw'])}]\n")
+    enc, ekf = closure_of_logs(p, tmp_path / "m.toml", report.stages[-1][1])
+    assert ekf.mean() < 0.5 * enc.mean()

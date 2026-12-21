@@ -24,8 +24,8 @@ are from seller pages and data sheets; print `fit_shaft` and `fit_face` before a
 ## Mass and balance (estimates)
 
 - Printed parts weigh 35% of solid (walls and infill); TPU tyres are solid.
-- Total mass: **2031 g** (120 g of it is a guess for wires and screws).
-- Centre of mass: x = 10.5, y = -0.1, z = 90.2 mm (x forward, y left, z up from the floor).
+- Total mass: **2032 g** (120 g of it is a guess for wires and screws).
+- Centre of mass: x = 11.3, y = -0.9, z = 88.8 mm (x forward, y left, z up from the floor).
 - Static tip-over angle: 46 deg sideways, 34 deg forwards or backwards.
 - Ground clearance: 24.0 mm (under the motor mounts).
 - Sum of the four stall forces at the tyres: 59 N against a weight of 19.9 N,
@@ -33,11 +33,23 @@ are from seller pages and data sheets; print `fit_shaft` and `fit_face` before a
 
 ## Lidar view
 
-- Scan plane at z = 188.8 mm. Highest other thing: camera at 20 deg at z = 181.1 mm.
+- Scan plane at z = 188.8 mm. Highest other thing: camera at 20 deg at z = 171.7 mm.
+
+## Bought parts against the mounts
+
+Bought parts are the makerkit library's models (`olivaw_parts`). Where a model disagrees with a mount
+this project designed, the mount was kept:
+
+- BTS7960: the library module stands on its heat sink with the board on top, so its four corner holes are 30 mm above the deck's 5 mm bosses. The bosses and the 40 mm pattern are kept; M3 x 8 screws through the board cannot reach them. Needs 30 mm standoffs or longer bosses, decided with the module on the table `[measure]`.
+- Jetson Nano: the library puts the 86 x 58 mm hole pattern 4 mm off the board's centre in y `[measure]`. The standoffs are kept, so the board overhangs the upper deck's right edge by about 4 mm. Its I/O edge faces the right side (a 100 x 80 board along the deck cannot point its connectors backwards).
+- Astra Pro: the library head is 30 mm tall `[measure]`; params.toml says 40 mm for the body without the foot. The camera sits on the same cradle floor; the lidar-view check uses the library head.
+- GY-6500: the old reference box stood the IMU upright; the firmware (GYRO_Z_SIGN = +1) and the manual say it lies flat, chip up. It is drawn flat on an 11 mm header stack at the front end of the carrier `[measure]`.
+- MP1584EN: drawn flat on the carrier; the old box floated it 2 mm up on its pins.
+- Power switches: the design uses round rocker switches in 20.2 mm holes; the library has only the rectangular KCD1 class, so the switches stay plain cylinders.
 
 ## Checks
 
-- No two bodies intersect (48 pairs with overlapping bounding boxes tested, printed and bought).
+- No two bodies intersect (51 pairs with overlapping bounding boxes tested, printed and bought).
 - Every printed part fits the 200 x 200 mm bed.
 - Nothing reaches within 4 mm of the lidar scan plane, at any camera tilt: 360 degree view.
 - Centre of mass inside the middle of the wheel rectangle; tip-over angles above 30 deg.

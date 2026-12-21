@@ -1,9 +1,9 @@
 """The robot's CAD, in code. Reads ../params.toml and writes the assembly STEP, one STEP and one
 STL per printed part, and CAD_REPORT.md. Run ./cad.sh.
 
-Every component gets a name the manual can select: chassis_1, wheel_fl ... Bought parts are simple
-reference bodies named with a prefix (ref_, pcb_, bat_). Screws and inserts are not modelled: the
-manual draws them.
+Every component gets a name the manual can select: chassis_1, wheel_fl ... Bought parts are the
+makerkit library's detailed models (refs.py), named with a prefix (ref_, pcb_, bat_); each reaches the
+manual as `<name>/<finish>`. Screws and inserts are not modelled: the manual draws them.
 """
 import sys
 
@@ -68,8 +68,8 @@ def main():
         asm.add(PRINTED[part][0], name=inst, loc=loc)
         solids.append((inst, PRINTED[part][0].val().located(loc), part))
     bought = refs.bought()
-    for inst, (solid, _) in bought.items():
-        asm.add(solid, name=inst)
+    for inst, b in bought.items():
+        b.add_to(asm, inst)
     report, problems = checks.run(PRINTED, COUNT, solids, bought)
     text = "\n".join(report) + "\n"
     if check_only:

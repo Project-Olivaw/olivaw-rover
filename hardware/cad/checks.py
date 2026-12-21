@@ -34,7 +34,7 @@ def run(printed, count, solids, bought):
     report += rows
 
     pairs = 0
-    everything = [(n, s) for n, s, _ in solids] + [(n, wp.val()) for n, (wp, _) in bought.items()]
+    everything = [(n, s) for n, s, _ in solids] + [(n, b.shape) for n, b in bought.items()]
     boxes = {n: s.BoundingBox() for n, s in everything}
     for i, (a, sa) in enumerate(everything):
         for b, sb in everything[i + 1:]:
@@ -56,14 +56,14 @@ def run(printed, count, solids, bought):
         if top > SCAN_Z - SCAN_MARGIN_MM:
             problems.append(f"{n} reaches z = {top:.1f}, into the lidar scan plane at {SCAN_Z:.1f}")
     for deg in P["camera"]["tilt_steps_deg"]:
-        top = refs.astra(deg).val().BoundingBox().zmax
+        top = refs.astra(deg).shape.BoundingBox().zmax
         lidar_top.append((top, f"camera at {deg:.0f} deg"))
         if top > SCAN_Z - SCAN_MARGIN_MM:
             problems.append(f"camera tilted {deg:.0f} deg reaches z = {top:.1f}, into the scan plane")
     highest = max(lidar_top)
 
     total, mx, my, mz = 0.0, 0.0, 0.0, 0.0
-    items = [(n, s, mass_each[part]) for n, s, part in solids] + [(n, wp.val(), m) for n, (wp, m) in bought.items()]
+    items = [(n, s, mass_each[part]) for n, s, part in solids] + [(n, b.shape, b.mass_g) for n, b in bought.items()]
     for _, s, m in items:
         c = s.Center()
         total, mx, my, mz = total + m, mx + m * c.x, my + m * c.y, mz + m * c.z
@@ -94,6 +94,9 @@ def run(printed, count, solids, bought):
                "  from the seller's stall torque `[measure]`.",
                "", "## Lidar view", "",
                f"- Scan plane at z = {SCAN_Z:.1f} mm. Highest other thing: {highest[1]} at z = {highest[0]:.1f} mm.",
+               "", "## Bought parts against the mounts", "",
+               "Bought parts are the makerkit library's models (`olivaw_parts`). Where a model disagrees with a mount",
+               "this project designed, the mount was kept:", ""] + [f"- {m}" for m in refs.MISMATCHES] + [
                "", "## Checks", ""]
     if problems:
         report += [f"- PROBLEM: {p}" for p in problems]

@@ -20,7 +20,7 @@ export const PROJECT: Project = {
   parts: {
     items: [
       ["part-chassis", "1", "chassis"], ["part-mount", "4", "motor mounts"], ["part-wheel", "4", "wheels"], ["part-tyre", "4", "TPU tyres"],
-      ["part-motor", "4", "encoder motors"], ["part-bts", "2", "BTS7960 drivers"], ["part-lidar", "1", "RPLIDAR C1"], ["part-jetson", "1", "Jetson Nano"],
+      ["part-motor", "4", "encoder motors"], ["part-bts", "2", "BTS7960 drivers"], ["part-lidar", "1", "RPLIDAR C1"], ["part-jetson", "1", "Jetson (to buy)"],
     ],
     footer: "plus an ESP32, an IMU, an Astra Pro camera, two 3S packs and two 5 V converters · full list in the manual",
   },

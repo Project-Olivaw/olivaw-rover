@@ -1,3 +1,8 @@
+<a href="https://github.com/Project-Olivaw"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/olivaw-lockup-project-dark.png">
+  <img src="docs/brand/olivaw-lockup-project-light.png" alt="Project Olivaw" width="300">
+</picture></a>
+
 # Olivaw Rover
 
 > A four-wheel skid-steer robot that knows how far it has driven: four encoders and a gyro fused in
@@ -6,7 +11,7 @@
 
 ![Olivaw Rover, drawn from the CAD](docs/manual/img/hero.png)
 
-Part of [Project Olivaw](https://github.com/Project-Olivaw) (roadmap project P2).
+Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)), roadmap project P2.
 
 **Status: designed and simulated. Not built yet.** The CAD passes its checks and has never been
 printed. The firmware compiles for the ESP32, its 46 host tests pass, and it has never been
@@ -28,8 +33,12 @@ parts are from seller pages and are marked `[measure]`.
 **[Assembly manual](docs/manual/README.md)** ([PDF](docs/manual/olivaw-rover-assembly-manual.pdf)):
 every step with a picture, written before the first build. **[Tutorial video](video/README.md)**:
 a draft with placeholders where footage will go. Start with the
-[overview](docs/00-overview.md) and the [parts](docs/01-parts.md): one converter has to be bought
-before the Jetson can run.
+[overview](docs/00-overview.md) and the [parts](docs/01-parts.md). Owned now: the ESP32, the
+four motors, both drivers, the lidar, the depth camera and the IMU; the two 3S packs are on the way.
+**Still to buy:** the Jetson itself (planned: an Orin Nano Super, whose holes and power input are
+not the Nano's drawn here `[measure]`), its 5 V 9 A converter, and the small parts in
+[`hardware/bom.md`](hardware/bom.md): switches, fuses, a capacitor, resistors, straps, M3 screws
+and inserts, standoffs for the drivers.
 
 ## Where things are
 

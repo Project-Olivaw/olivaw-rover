@@ -27,10 +27,10 @@ Chapters
 1:27 Lower deck
 2:11 Upper deck
 3:05 Together
-3:33 First run
-3:53 Calibration
-4:17 The square test
-4:32 Map
+3:31 First run
+4:01 Calibration
+4:25 The square test
+4:40 Map
 
 Juan Manuel Young Hoyos · Project Olivaw
 ```

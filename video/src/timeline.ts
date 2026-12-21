@@ -43,14 +43,7 @@ const builds = stepSegments(stepsJson as Step[], {
   trims: TRIMS,
   after: {
     D1: [
-      card("wiring", "Together", "pairs", "Two batteries, two rails", "", 14, "The motors can stall and the computer never notices. The full wiring is in the manual.", {
-        pairs: {
-          left: "Motor pack",
-          right: "Compute pack",
-          rows: [["2 x BTS7960", "5 V 9 A converter", C.blue], ["4 motors", "Jetson Nano", C.blue], ["ESP32 + lidar (5 V)", "depth camera (USB)", C.green], ["10 A fuse", "5 A fuse", C.yellow]],
-          note: "One ground joins the two packs · the ESP32 and the Jetson talk over Wi-Fi, no cable",
-        },
-      }),
+      card("wiring", "Together", "figure", "Two packs, two rails", "", 0, "The motor pack feeds the drivers, the compute pack feeds the Jetson, and they share one ground. A motor can stall and the computer never notices.", { figure: "power" }),
     ],
   },
 });
@@ -69,11 +62,13 @@ export const TIMELINE: Seg[] = [
   card("parts", "Parts", "parts", "What you need", "21 printed pieces", 12, "Twenty-one printed pieces, four motors with encoders, two drivers, an ESP32 and a gyro. The lidar, the camera and the Jetson come on top."),
   slot({ id: "print", chapter: "Parts", title: "Printing", film: "The two fit-test pieces on a motor, then the bed with the chassis", say: "Print two small test pieces first. If the motor fits those, it fits everything." }),
   ...builds,
+  card("encoder", "First run", "figure", "Counting wheel turns", "", 0, "Each motor has two Hall sensors a quarter of a cycle apart. The ESP32 counts every change of both: about two thousand per wheel turn, an eighth of a millimetre of tyre each. Which one changes first is the direction.", { figure: "encoder" }),
   slot({ id: "bringup", chapter: "First run", title: "Wheels in the air", film: "Robot on a box. Turn a wheel by hand with the console in frame, then all four spinning under power", say: "First run with the wheels in the air. If an encoder is wired backwards, the firmware notices and lets go of the motors." }),
   slot({ id: "estop", chapter: "First run", title: "It stops by itself", film: "Close the app mid-drive: the wheels stop", say: "And if the phone goes quiet, it stops. That rule was tested before any motor turned." }),
   slot({ id: "before", chapter: "Calibration", title: "Before calibration", film: "One lap of the square with the on-screen pose drifting off after the first corner", say: "Straight out of the printer, it has no idea how much it turns." }),
   slot({ id: "calibrate", chapter: "Calibration", title: "Three runs and a tape measure", secs: 14, film: "Quick cuts: a straight run beside a tape measure, ten spins on the spot, laps of the square. Then the screen: the calibration command printing four numbers", say: "A straight line, ten spins and a few laps of the square. One command turns the logs into four numbers." }),
   slot({ id: "square", chapter: "The square test", title: "The square test", secs: 15, film: "The full lap from the high corner, with both traces drawn live. End on the low shot of the robot on its mark", say: "Same drive, two answers. Read the two closure errors from the screen and say them." }),
+  card("lidar", "Map", "figure", "A scan becomes a map", "", 0, "The lidar turns ten times a second and measures the nearest surface in every direction. One turn of points is one slice of the map.", { figure: "lidar" }),
   slot({ id: "map", chapter: "Map", title: "A straighter map", secs: 12, film: "Screen recording of the hub: the map of the room, once with the scan correction off and once on, while the robot turns", say: "And because it knows how it moves during each sweep of the laser, the walls stop bending." }),
   card("end", "Map", "end", "Build your own", "", 10, "Everything is on GitHub: models, manual, firmware and the maths. Next, it finds its own way."),
 ];

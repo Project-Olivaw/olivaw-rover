@@ -32,11 +32,15 @@ BLOCKS = [
     ("img", "hero-side", 0.8),
 
     ("h", "Parts"),
-    ("p", "Printed parts. Chassis, decks, posts, mounts, tower and camera parts in **PETG**; wheels in **PLA+**; tyres in "
-          "**TPU 95A**. 0.2 mm layers, 4 walls, 30 % gyroid (tyres: 3 walls, 15 %). No part needs supports in the "
-          "orientation of the files in [`hardware/cad/stl`](../../hardware/cad/stl). Every part fits a 200 x 200 mm bed."),
+    ("p", "Printed parts, by spool. **White PETG** (the Rapid PETG, still on its way; black PETG prints the same parts): "
+          "chassis, upper deck and lidar tower. **Black PETG**: posts, motor mounts, camera base and cradle, `fit_face`. "
+          "**Orange PLA+**: wheels and `fit_shaft`. **Black TPU 95A**: tyres. 0.2 mm layers, 4 walls, 30 % gyroid "
+          "(tyres: 3 walls, 15 %). No part needs supports in the orientation of the files in "
+          "[`hardware/cad/stl`](../../hardware/cad/stl). Every part fits a 200 x 200 mm bed."),
     ("parts", [(1, "chassis"), (4, "mount"), (4, "post"), (1, "upper"), (1, "tower"), (1, "abase"), (1, "cradle"), (4, "wheel"), (4, "tyre")]),
-    ("p", "Bought parts. The full list, with what is owned and what is still to buy, is in [`hardware/bom.md`](../../hardware/bom.md)."),
+    ("p", "Bought parts. The full list, with what is owned and what is still to buy, is in [`hardware/bom.md`](../../hardware/bom.md). "
+          "The Jetson is not owned yet: the plan is a Jetson Orin Nano Super, whose hole pattern and power input differ from the "
+          "Nano drawn here `[measure]`."),
     ("parts", [(4, "motor"), (2, "bts"), (1, "carrier"), (2, "battery"), (1, "buck"), (1, "jetson"), (1, "lidar"), (1, "astra"), (2, "switch")]),
     ("table", ["Hardware", "Count", "Where"], [
         ["M3 x 6", "8", "motors to their mounts (the gearbox holes are 4.5 mm deep: nothing longer)"],
@@ -46,7 +50,9 @@ BLOCKS = [
         ["M2.5 x 6", "4", "lidar (its holes are 4 mm deep: nothing longer)"],
         ["M2.5 x 8", "4", "Jetson into the printed standoffs"],
         ["Hook-and-loop strap, 20 mm", "3", "two batteries, one camera"]]),
-    ("p", "Tools: 2 mm and 2.5 mm hex keys, soldering iron (inserts and wiring), multimeter, side cutters, tape measure."),
+    ("p", "Tools: Fanttik T1 Max soldering iron (inserts and wiring) with lead-free Sn99.3Cu0.7 solder, 0.8 mm (it melts "
+          "at 227 °C: tip at about 350 °C), AstroAI multimeter, VCELINK wire stripper, HiLetgo logic analyser (encoder "
+          "channels), 2 mm and 2.5 mm hex keys, side cutters, tape measure."),
 
     ("h", "Fit tests"),
     ("p", "Two small prints prove the two fits everything hangs on. They take 15 minutes and save a wheel or a mount."),
@@ -68,6 +74,9 @@ BLOCKS = [
         ["Build the carrier board and the two dividers", "[02 Power and wiring](../02-power-and-wiring.md)", "the multimeter shows 5.0 V after the small converter and under 3.3 V on both divider taps"],
         ["Flash the firmware", "[03 Flash](../03-flash.md)", "the console prints `ble: advertising as OLIVAW-ROVER` and no `imu: not found` line"],
         ["Turn each wheel by hand, then run each side", "[04 Encoder and motor bring-up](../04-encoder-and-motor-bring-up.md)", "all four counts go up when rolling forward and each side follows a speed command"]]),
+    ("p", "What turning a wheel by hand does: each motor's Hall encoder gives two channels a quarter of a cycle apart, the "
+          "ESP32 counts every edge of both, and one count is 0.122 mm of tyre. The logic analyser shows the same two channels."),
+    ("img", "fig-encoder", 0.72),
     ("warn", "LiPo packs. Fuse each pack within 10 cm of its plug, and never leave a pack charging alone. The firmware refuses to drive below 9.9 V on the motor pack; nothing protects the pack from the "
              "Jetson, so the health frame's compute-battery warning is the only alarm. Add a cell alarm to each balance plug."),
 ]

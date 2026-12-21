@@ -42,7 +42,7 @@ Yellow cylinders are heat-set inserts, light grey discs are washers.
 
 ## Parts
 
-Printed parts. Chassis, decks, posts, mounts, tower and camera parts in **PETG**; wheels in **PLA+**; tyres in **TPU 95A**. 0.2 mm layers, 4 walls, 30 % gyroid (tyres: 3 walls, 15 %). No part needs supports in the orientation of the files in [`hardware/cad/stl`](../../hardware/cad/stl). Every part fits a 200 x 200 mm bed.
+Printed parts, by spool. **White PETG** (the Rapid PETG, still on its way; black PETG prints the same parts): chassis, upper deck and lidar tower. **Black PETG**: posts, motor mounts, camera base and cradle, `fit_face`. **Orange PLA+**: wheels and `fit_shaft`. **Black TPU 95A**: tyres. 0.2 mm layers, 4 walls, 30 % gyroid (tyres: 3 walls, 15 %). No part needs supports in the orientation of the files in [`hardware/cad/stl`](../../hardware/cad/stl). Every part fits a 200 x 200 mm bed.
 
 | <img src="img/part-chassis.png" width="150"> | <img src="img/part-mount.png" width="150"> | <img src="img/part-post.png" width="150"> | <img src="img/part-upper.png" width="150"> |
 | :---: | :---: | :---: | :---: |
@@ -57,7 +57,7 @@ Printed parts. Chassis, decks, posts, mounts, tower and camera parts in **PETG**
 | **4 x** tyre (TPU) |
 
 
-Bought parts. The full list, with what is owned and what is still to buy, is in [`hardware/bom.md`](../../hardware/bom.md).
+Bought parts. The full list, with what is owned and what is still to buy, is in [`hardware/bom.md`](../../hardware/bom.md). The Jetson is not owned yet: the plan is a Jetson Orin Nano Super, whose hole pattern and power input differ from the Nano drawn here `[measure]`.
 
 | <img src="img/part-motor.png" width="150"> | <img src="img/part-bts.png" width="150"> | <img src="img/part-carrier.png" width="150"> | <img src="img/part-battery.png" width="150"> |
 | :---: | :---: | :---: | :---: |
@@ -82,7 +82,7 @@ Bought parts. The full list, with what is owned and what is still to buy, is in 
 | M2.5 x 8 | 4 | Jetson into the printed standoffs |
 | Hook-and-loop strap, 20 mm | 3 | two batteries, one camera |
 
-Tools: 2 mm and 2.5 mm hex keys, soldering iron (inserts and wiring), multimeter, side cutters, tape measure.
+Tools: Fanttik T1 Max soldering iron (inserts and wiring) with lead-free Sn99.3Cu0.7 solder, 0.8 mm (it melts at 227 °C: tip at about 350 °C), AstroAI multimeter, VCELINK wire stripper, HiLetgo logic analyser (encoder channels), 2 mm and 2.5 mm hex keys, side cutters, tape measure.
 
 ## Fit tests
 
@@ -108,6 +108,10 @@ Two small prints prove the two fits everything hangs on. They take 15 minutes an
 | Build the carrier board and the two dividers | [02 Power and wiring](../02-power-and-wiring.md) | the multimeter shows 5.0 V after the small converter and under 3.3 V on both divider taps |
 | Flash the firmware | [03 Flash](../03-flash.md) | the console prints `ble: advertising as OLIVAW-ROVER` and no `imu: not found` line |
 | Turn each wheel by hand, then run each side | [04 Encoder and motor bring-up](../04-encoder-and-motor-bring-up.md) | all four counts go up when rolling forward and each side follows a speed command |
+
+What turning a wheel by hand does: each motor's Hall encoder gives two channels a quarter of a cycle apart, the ESP32 counts every edge of both, and one count is 0.122 mm of tyre. The logic analyser shows the same two channels.
+
+<p align="center"><img src="img/fig-encoder.png" width="72%"></p>
 
 > **Warning.** LiPo packs. Fuse each pack within 10 cm of its plug, and never leave a pack charging alone. The firmware refuses to drive below 9.9 V on the motor pack; nothing protects the pack from the Jetson, so the health frame's compute-battery warning is the only alarm. Add a cell alarm to each balance plug.
 
@@ -157,7 +161,7 @@ Stand the four units on the table, wheels out. Lower the chassis onto the pads: 
 
 <p align="center"><img src="img/b2.png" width="640"></p>
 
-The two BTS7960 modules stand on the bosses at the front and at the back, power terminals towards the nearest end. The carrier board (ESP32, small 5 V converter, IMU) goes in the middle, USB socket towards the back. The screws cut their own thread in the bosses: stop when the board is held, do not strip them. The IMU must lie flat and must not move: the robot measures its turning with it.
+The two BTS7960 modules stand on the bosses at the front and at the back, power terminals towards the nearest end. The carrier board (ESP32, small 5 V converter, IMU) goes in the middle, USB socket towards the back. The screws cut their own thread in the bosses: stop when the board is held, do not strip them. The IMU must lie flat and must not move: the robot measures its turning with it. `[measure]`: a BTS7960 module stands on its heat sink, so its holes are about 30 mm above the bosses and an M3 x 8 cannot reach; use standoffs, decided with the module on the table.
 
 ### B3  Four posts
 
@@ -183,7 +187,7 @@ Each pack lies on its three rails between the end stops and is held by a strap t
 
 <p align="center"><img src="img/c1.png" width="640"></p>
 
-The deck's two rails face up. The Jetson sits at the back, its connectors pointing backwards. Four M2.5 x 8 cut their own thread in the printed standoffs. `[measure]`: the hole pattern (86 x 58 mm) is from a forum drawing; check it on your carrier board before printing the deck.
+The deck's two rails face up. The Jetson sits at the back, its connector edge facing the right side. Four M2.5 x 8 cut their own thread in the printed standoffs. `[measure]`: the hole pattern (86 x 58 mm) is from a forum drawing; check it on your carrier board before printing the deck.
 
 ### C2  Lidar onto the tower
 
@@ -229,7 +233,9 @@ Lower the upper deck onto the four posts, camera at the front. Four M3 x 8 from 
 
 **D2  Wiring.** Follow the two diagrams. Power first, with the packs unplugged, then the signals. The full procedure with what to measure at each stage is in [02 Power and wiring](../02-power-and-wiring.md).
 
-<p align="center"><img src="img/wiring-power.png" width="95%"></p>
+Power: two packs, two rails, one ground. The picture shows one rail of each kind on the bench; the small converter for the ESP32 and the lidar, the dividers and the other three motors are in the full diagram, [`hardware/schematics/01-power.png`](../../hardware/schematics/01-power.png).
+
+<p align="center"><img src="img/fig-power.png" width="95%"></p>
 
 <p align="center"><img src="img/wiring-signals.png" width="95%"></p>
 
@@ -253,6 +259,10 @@ Wheels off the ground for the first three lines. Every value in the right column
 | the board resets when the motors start | the 1000 uF capacitor at the drivers is missing, or the small converter is set below 5 V |
 | no boot messages with the rear right wheel in one position | the rear right encoder holds GPIO15 low at reset: harmless, turn the wheel a little (see the pin map) |
 | the robot turns less than the app asks | normal for skid steer before calibration: guide 05 |
+
+With the motor switch on, the lidar (fed by the small converter on that rail) turns about ten times a second, and its returns become the map:
+
+<p align="center"><img src="img/fig-lidar.png" width="80%"></p>
 
 Next: [05 Odometry calibration](../05-odometry-calibration.md) and [06 The square test](../06-the-square-test.md). What the simulator predicts for them:
 

@@ -54,7 +54,7 @@
    "12 x M3 x 8"
   ],
   "img": "b2",
-  "text": "The two BTS7960 modules stand on the bosses at the front and at the back, power terminals towards the nearest end. The carrier board (ESP32, small 5 V converter, IMU) goes in the middle, USB socket towards the back. The screws cut their own thread in the bosses: stop when the board is held, do not strip them. The IMU must lie flat and must not move: the robot measures its turning with it."
+  "text": "The two BTS7960 modules stand on the bosses at the front and at the back, power terminals towards the nearest end. The carrier board (ESP32, small 5 V converter, IMU) goes in the middle, USB socket towards the back. The screws cut their own thread in the bosses: stop when the board is held, do not strip them. The IMU must lie flat and must not move: the robot measures its turning with it. `[measure]`: a BTS7960 module stands on its heat sink, so its holes are about 30 mm above the bosses and an M3 x 8 cannot reach; use standoffs, decided with the module on the table."
  },
  {
   "id": "B3",
@@ -89,7 +89,7 @@
    "4 x M2.5 x 8 screw"
   ],
   "img": "c1",
-  "text": "The deck's two rails face up. The Jetson sits at the back, its connectors pointing backwards. Four M2.5 x 8 cut their own thread in the printed standoffs. `[measure]`: the hole pattern (86 x 58 mm) is from a forum drawing; check it on your carrier board before printing the deck."
+  "text": "The deck's two rails face up. The Jetson sits at the back, its connector edge facing the right side. Four M2.5 x 8 cut their own thread in the printed standoffs. `[measure]`: the hole pattern (86 x 58 mm) is from a forum drawing; check it on your carrier board before printing the deck."
  },
  {
   "id": "C2",

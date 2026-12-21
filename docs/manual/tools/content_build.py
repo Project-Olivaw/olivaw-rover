@@ -26,7 +26,9 @@ BLOCKS = [
      "The two BTS7960 modules stand on the bosses at the front and at the back, power terminals towards the nearest end. "
      "The carrier board (ESP32, small 5 V converter, IMU) goes in the middle, USB socket towards the back. "
      "The screws cut their own thread in the bosses: stop when the board is held, do not strip them. "
-     "The IMU must lie flat and must not move: the robot measures its turning with it.", 7.5),
+     "The IMU must lie flat and must not move: the robot measures its turning with it. `[measure]`: a BTS7960 module stands "
+     "on its heat sink, so its holes are about 30 mm above the bosses and an M3 x 8 cannot reach; use standoffs, decided with "
+     "the module on the table.", 7.5),
     ("step", "B3", "Four posts", "", [(4, "post"), (4, "M3x8")], "b3",
      "One M3 x 8 from below into each post. Right when: the posts stand straight and do not turn.", 7.0),
     ("step", "B4", "Batteries, converter, switches", "", [(2, "battery"), (1, "buck"), (2, "switch")], "b4",
@@ -36,7 +38,7 @@ BLOCKS = [
 
     ("h", "C  Upper deck"),
     ("step", "C1", "Jetson onto its standoffs", "", [(1, "upper"), (1, "jetson"), (4, "m25x8")], "c1",
-     "The deck's two rails face up. The Jetson sits at the back, its connectors pointing backwards. Four M2.5 x 8 cut their own thread "
+     "The deck's two rails face up. The Jetson sits at the back, its connector edge facing the right side. Four M2.5 x 8 cut their own thread "
      "in the printed standoffs. `[measure]`: the hole pattern (86 x 58 mm) is from a forum drawing; check it on your carrier board before printing the deck.", 7.0),
     ("step", "C2", "Lidar onto the tower", "", [(1, "tower"), (1, "lidar"), (4, "m25x6")], "c2",
      "Four M2.5 x 6 from below, through the platform into the lidar. Not longer: the lidar's threads are 4 mm deep. "
@@ -57,7 +59,10 @@ BLOCKS = [
      "Right when: nothing on the lower deck touches the upper one (the drivers come close: 4 mm).", 9.0),
     ("p", "**D2  Wiring.** Follow the two diagrams. Power first, with the packs unplugged, then the signals. "
           "The full procedure with what to measure at each stage is in [02 Power and wiring](../02-power-and-wiring.md)."),
-    ("img", "wiring-power", 0.95),
+    ("p", "Power: two packs, two rails, one ground. The picture shows one rail of each kind on the bench; the small "
+          "converter for the ESP32 and the lidar, the dividers and the other three motors are in the full diagram, "
+          "[`hardware/schematics/01-power.png`](../../hardware/schematics/01-power.png)."),
+    ("img", "fig-power", 0.95),
     ("img", "wiring-signals", 0.95),
     ("warn", "Before the first pack goes in: both switches off, the multimeter on continuity between the two terminals of each "
              "XT60 lead (it must **not** beep), and the Jetson's barrel plug measured at 5.0 to 5.2 V with the Jetson unplugged."),
@@ -75,6 +80,9 @@ BLOCKS = [
         ["the board resets when the motors start", "the 1000 uF capacitor at the drivers is missing, or the small converter is set below 5 V"],
         ["no boot messages with the rear right wheel in one position", "the rear right encoder holds GPIO15 low at reset: harmless, turn the wheel a little (see the pin map)"],
         ["the robot turns less than the app asks", "normal for skid steer before calibration: guide 05"]]),
+    ("p", "With the motor switch on, the lidar (fed by the small converter on that rail) turns about ten times a second, "
+          "and its returns become the map:"),
+    ("img", "fig-lidar", 0.8),
     ("p", "Next: [05 Odometry calibration](../05-odometry-calibration.md) and [06 The square test](../06-the-square-test.md). "
           "What the simulator predicts for them:"),
     ("imgs", [("sim-umbmark", "Calibration, simulated"), ("sim-square-test", "Square test, simulated")], 2),

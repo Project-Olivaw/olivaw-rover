@@ -24,14 +24,14 @@ FACTS = [("Pieces", "21 printed, 4 motors, 6 boards, 2 batteries, lidar, camera"
 CONTENT_MODULES = ["content", "content_build"]
 SHOT_MODULES = ["shots", "shots_build"]
 
-# part-name prefix -> colour, first match wins. Printed PETG is drawn grey so edges stay visible.
+# part-name prefix -> colour, first match wins. Printed parts in the brand colours of their spools
+# (white body, orange wheels as the one accent, black brackets, black TPU tyres). Bought parts from the
+# CAD parts library take their real finishes; only the two plain bodies left need a colour here.
 COLORS = [
-    ("chassis", "#5b6673"), ("deck_upper", "#6d7885"), ("deck_post", "#3b4652"), ("motor_mount", "#3b4652"),
-    ("lidar_tower", "#4a5560"), ("astra_base", "#3b4652"), ("astra_cradle", "#4a5560"),
-    ("wheel", "#f28c28"), ("tyre", "#2b3340"), ("test_", "#f28c28"),
-    ("ref_motor", "#aab3bb"), ("ref_lidar", "#4a8fe0"), ("ref_astra", "#8d99a6"), ("ref_switch", "#d7263d"),
-    ("pcb_bts", "#7a52c7"), ("pcb_carrier", "#c9a66b"), ("pcb_esp32", "#2b3340"), ("pcb_mp1584", "#3a7ca5"),
-    ("pcb_imu", "#7a52c7"), ("pcb_buck5a", "#2e9e4f"), ("pcb_jetson", "#2e9e4f"), ("bat_", "#e9cf6a"),
+    ("chassis", "print_white"), ("deck_upper", "print_white"), ("lidar_tower", "print_white"),
+    ("deck_post", "print_black"), ("motor_mount", "print_black"), ("astra_base", "print_black"), ("astra_cradle", "print_black"),
+    ("wheel", "print_orange"), ("tyre", "tpu_black"), ("test_fit_shaft", "print_orange"), ("test_fit_face", "print_black"),
+    ("ref_switch", "plastic_black"), ("pcb_carrier", "mask_green"), ("blk_", "plastic_black"),
     ("m25_", "#2e9e4f"),
 ]
 

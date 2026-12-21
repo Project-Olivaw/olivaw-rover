@@ -9,9 +9,9 @@ VIEW = (1, -1.3, 0.8)        # from the front right, a little above
 BELOW = (1, -1.2, -0.7)      # from the front right, from below
 
 DRIVE = "motor_mount_* ref_motor_* wheel_* tyre_* scr6_motor_* scr8_wheel_* nut_wheel_* ins_mount_*"
-LOWER = ("chassis_1 scr8_mount_* pcb_bts* pcb_carrier_1 pcb_esp32_1 pcb_mp1584_1 pcb_imu_1 pcb_buck5a_1 bat_* "
+LOWER = ("chassis_1 scr8_mount_* pcb_bts* pcb_carrier_1 pcb_esp32_1/* pcb_mp1584_1/* pcb_imu_1/* blk_imu_header_1 pcb_buck5a_1/* bat_* "
          "scr8_bts_* scr8_carrier_* deck_post_* scr8_post_b_* ins_post_* ref_switch_*")
-UPPER = ("deck_upper_1 pcb_jetson_1 m25_* lidar_tower_1 ref_lidar_1 scr8_tower_* ins_tower_* astra_* ref_astra_1 "
+UPPER = ("deck_upper_1 pcb_jetson_1/* m25_* lidar_tower_1 ref_lidar_1/* scr8_tower_* ins_tower_* astra_* ref_astra_1/* "
          "scr8_abase_* ins_abase_* scr8_cradle_* ins_cradle_*")
 ROBOT = " ".join((DRIVE, LOWER, UPPER, "scr8_post_t_*"))
 
@@ -20,10 +20,10 @@ THUMBS = [   # picture name, patterns, view
     ("part-upper", "deck_upper_1", VIEW), ("part-tower", "lidar_tower_1", VIEW), ("part-abase", "astra_base_1", (-1, -1.3, 0.8)),
     ("part-cradle", "astra_cradle_1", (-1, -1.3, 0.8)), ("part-wheel", "wheel_fl", (0.6, 1.3, 0.5)), ("part-tyre", "tyre_fl", (0.6, 1.3, 0.5)),
     ("part-fit-shaft", "test_fit_shaft", (0.8, -1, 0.9)), ("part-fit-face", "test_fit_face", (0.8, -1, 0.9)),
-    ("part-motor", "ref_motor_fl", (-1, 1.3, 0.6)), ("part-bts", "pcb_bts7960_1", VIEW),
-    ("part-carrier", "pcb_carrier_1 pcb_esp32_1 pcb_mp1584_1 pcb_imu_1", VIEW), ("part-battery", "bat_motor_1", VIEW),
-    ("part-buck", "pcb_buck5a_1", VIEW), ("part-jetson", "pcb_jetson_1", VIEW), ("part-lidar", "ref_lidar_1", VIEW),
-    ("part-astra", "ref_astra_1", VIEW), ("part-switch", "ref_switch_1", (-1, -1.3, 0.6)), ("part-m25", "m25_jetson_1", (1, -1, 0.3)),
+    ("part-motor", "ref_motor_fl/*", (-1, 1.3, 0.6)), ("part-bts", "pcb_bts7960_1/*", VIEW),
+    ("part-carrier", "pcb_carrier_1 pcb_esp32_1/* pcb_mp1584_1/* pcb_imu_1/* blk_imu_header_1", VIEW), ("part-battery", "bat_motor_1/*", VIEW),
+    ("part-buck", "pcb_buck5a_1/*", VIEW), ("part-jetson", "pcb_jetson_1/*", VIEW), ("part-lidar", "ref_lidar_1/*", VIEW),
+    ("part-astra", "ref_astra_1/*", VIEW), ("part-switch", "ref_switch_1", (-1, -1.3, 0.6)), ("part-m25", "m25_jetson_1", (1, -1, 0.3)),
     ("part-nut", "nut_wheel_fl", VIEW), ("insert", "ins_post_b_1", (1, -1, 0.5)),
 ]
 

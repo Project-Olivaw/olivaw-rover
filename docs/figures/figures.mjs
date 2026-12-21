@@ -5,5 +5,5 @@ export default {
   manual: "../manual/img",
   // Clips land here when the project has a video; sync-footage.sh also copies them from out/video.
   video: "../../video/public/figures",
-  figures: ["figs/wiring.mjs"],
+  figures: ["figs/power.mjs", "figs/encoder.mjs", "figs/lidar.mjs"],
 };

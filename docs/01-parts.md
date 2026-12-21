@@ -5,10 +5,15 @@ and the power budget of both rails. This page is what to do when the parts are o
 
 ## Buy before anything else
 
-One part decides whether the Jetson runs at all: a **5 V converter rated 5 A or more**. The five
-MP1584EN modules on the way are good for about 2 A continuous, and the Jetson's barrel jack wants up
-to 4 A. The design uses a Pololu D24V90F5 (5 V, 9 A). The rest of the to-buy list is small parts:
-switches, fuses, a capacitor, resistors, straps.
+The Jetson is not owned. The plan is a Jetson Orin Nano Super (2027-Q1); its hole pattern and power
+input are not the Nano's that the CAD and the power budget were drawn for `[measure]`, so check
+both before buying anything for it.
+
+For a Jetson Nano, one part decides whether it runs at all: a **5 V converter rated 5 A or more**.
+The five MP1584EN modules owned are good for about 2 A continuous, and the Jetson's barrel jack
+wants up to 4 A. The design uses a Pololu D24V90F5 (5 V, 9 A). The rest of the to-buy list is small
+parts: switches, fuses, a capacitor, resistors, straps, M3 screws and inserts, and standoffs for
+the two drivers.
 
 ## Measure when it arrives
 

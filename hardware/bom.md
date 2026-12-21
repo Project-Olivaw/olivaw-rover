@@ -1,38 +1,45 @@
 # Bill of materials
 
-State on 11 December 2026: **designed and simulated, not built**. Nothing below has been measured
+State on 20 December 2026: **designed and simulated, not built**. Nothing below has been measured
 by us. Every size or electrical value marked `[measure]` comes from a seller page, a forum or a data
 sheet for a similar part; the source is in the last table. Measure it when the part is on the table,
 correct `hardware/params.toml`, and rerun `scripts/verify.sh`.
 
 ## Owned
 
+Checked against the project's hardware pool on 20 December 2026.
+
 | Part | Qty | Notes |
 | --- | --- | --- |
 | ESP32-WROOM-32D DevKit V1, 30 pins | 1 | Motors, encoders, IMU, lidar, both battery voltages |
+| JGA25-370 12 V gear motor with Hall encoder, about 130 rpm | 4 | Ratio 46.8:1 and 11 pulses per turn `[measure]` |
+| BTS7960 43 A driver module (IBT-2) | 2 | One per side, two motors in parallel on each |
 | Slamtec RPLIDAR C1 | 1 | 5 V, 460800 baud, on the ESP32 as on the car |
-| NVIDIA Jetson Nano developer kit | 1 | Carrier revision and hole pattern `[measure]` |
+| ORBBEC Astra Pro | 1 | Colour as a USB camera; depth needs a driver that does not exist yet (`jetson/README.md`) |
 | GY-6500 (MPU-6500) | 1 | Gyro z for the odometry; the GY-91 is the spare |
+| MP1584EN buck module, fixed at 5 V | 5 | One feeds the ESP32 and the lidar; four spare |
+| JST PH 2.0 2-pin sets with 100 mm leads | 20 | Batteries and sensors. The motors' cables are 6-way: whether they plug into anything owned is `[measure]` |
 | 3S LiPo 3300 mAh, XT60 | 1 | Spare pack. The battery bays are sized for the 2200 mAh packs; whether this one fits is `[measure]` |
 | 5 V buck converter | 1 | Spare |
-| M2 to M5 screw kits, M3 heat-set inserts | | See "Fasteners". M2.5 in the kit: `[measure]` |
-| Filament: PETG black, PLA+ orange, TPU 95A black | | |
+| Filament: PETG black 2 kg, PLA+ orange 1 kg, TPU 95A black 1 kg | | See "To print" |
+| Tools: Fanttik T1 Max iron, lead-free Sn99.3Cu0.7 0.8 mm solder, AstroAI multimeter, VCELINK stripper, HiLetgo logic analyser | | The solder melts at 227 °C (the listing says 217): tip at about 350 °C |
 
 ## In transit
 
 | Part | Qty | Arrives | Notes |
 | --- | --- | --- | --- |
-| JGA25-370 12 V gear motor with Hall encoder, about 130 rpm | 4 | 7 December 2026 | Ratio 46.8:1 and 11 pulses per turn `[measure]` |
-| BTS7960 43 A driver module (IBT-2) | 2 | 7 December 2026 | One per side, two motors in parallel on each |
-| JST PH 2.0 connector sets | | 7 December 2026 | The motors' 6-pin cables |
-| ORBBEC Astra Pro | 1 | 3 December 2026 | Colour as a USB camera; depth needs a driver that does not exist yet (`jetson/README.md`) |
-| OVONIC 3S LiPo 2200 mAh, XT60 | 2 | 3 December 2026 | One per rail |
-| MP1584EN buck module, set to 5 V | 5 | 3 December 2026 | One feeds the ESP32 and the lidar; four spare |
+| OVONIC 3S LiPo 2200 mAh 95C, XT60 | 2 | no date | One per rail. They are LiHV (3.8 V per cell nominal); charged as plain LiPo they stop at 12.6 V, inside the firmware's limits. Store them at about 11.4 V |
+| ELEGOO Rapid PETG white | 4 kg | 29 December 2026 | Chassis, upper deck, lidar tower |
+| ELEGOO PLA+ orange | 1 kg | 21 to 23 December 2026 | Wheels (the owned spool is enough for four) |
+| Taiss M2 to M5 countersunk screw kit, black | 1 | 30 December 2026 | Countersunk heads: check them against the counterbored holes before using them |
 
 ## To buy
 
 | Part | Qty | Why |
 | --- | --- | --- |
+| Jetson developer kit. Planned: Jetson Orin Nano Super, 2027-Q1 | 1 | **Not owned.** The CAD, the manual and the power budget are drawn for the Jetson Nano (100 x 80 mm, 5 V barrel jack). The Orin Nano Super's hole pattern and power input are not the Nano's `[measure]`: check the deck's standoffs and whether the 5 V converter below is still the right part before buying either |
+| M3 socket-head screws (M3 x 6, M3 x 8), M3 nuts, M3 heat-set inserts 4.6 x 5.7 mm | see "Fasteners" | Not in the hardware pool; buy unless a drawer has them |
+| M3 standoffs for the two BTS7960, about 30 mm | 8 | The module stands on its heat sink, so its holes are about 30 mm above the deck's bosses `[measure]` (`cad/CAD_REPORT.md`) |
 | 5 V converter, 5 A or more continuous. Chosen: Pololu D24V90F5 (item 2866), 5 V 9 A | 1 | **The MP1584EN cannot feed the Jetson.** The Jetson's barrel jack is specified for 5 V 4 A; bench tests of the MP1584EN module show about 2 A continuous and thermal shutdown at 3 A. A 5 A module would work with no margin; the 9 A one stays cool. Its output tolerance still has to be checked: the Jetson wants at least 4.75 V at its jack `[measure]` under load |
 | DC barrel plug 5.5 x 2.1 mm, centre positive, with 18 AWG lead | 1 | From the converter to the Jetson's J25 jack |
 | Jumper for the Jetson's J48 | 1 | Selects the barrel jack; some kits ship without it `[measure]` |
@@ -45,7 +52,7 @@ correct `hardware/params.toml`, and rerun `scripts/verify.sh`.
 | Perfboard 90 x 34 mm or larger, 2.54 mm female headers | 1 | Carrier for the ESP32, the MP1584EN and the IMU |
 | Hook-and-loop strap, 20 mm wide, about 25 cm | 3 | Two batteries, the camera |
 | LiPo cell alarm (balance-plug buzzer) | 2 | The compute rail has no cut-off of its own |
-| M2.5 x 6 and M2.5 x 8 screws | 4 + 4 | Lidar and Jetson, if the owned kits have no M2.5 `[measure]` |
+| M2.5 x 6 and M2.5 x 8 screws, socket or pan head | 4 + 4 | Lidar and Jetson. The countersunk kit in transit has M2.5, but countersunk heads need countersunk holes `[measure]` |
 | microSD card, 32 GB UHS-1 or larger | 1 | Jetson system image, if none is owned |
 | USB Wi-Fi adapter or M.2 Wi-Fi card for the Jetson | 1 | The developer kit has no Wi-Fi; needed unless it is on Ethernet `[measure]` which kit revision |
 
@@ -53,19 +60,22 @@ No prices are listed: none were checked.
 
 ## To print
 
-| Part | Qty | Material | Notes |
+Spools from the hardware pool. Colours follow the Olivaw brand: white body, orange on the outside,
+black for the brackets that hide inside.
+
+| Part | Qty | Spool | Notes |
 | --- | --- | --- | --- |
-| `fit_shaft` | 1 | PLA+ | **First.** Proves the D bore and the clamp screw |
-| `fit_face` | 1 | PETG | **First.** Proves the motor face holes |
-| `chassis` | 1 | PETG | 196 x 152 mm, flat side down |
-| `motor_mount` | 4 | PETG | Pads down |
-| `deck_post` | 4 | PETG | Standing |
-| `deck_upper` | 1 | PETG | Flat side down |
-| `lidar_tower` | 1 | PETG | Platform down |
-| `astra_base` | 1 | PETG | As drawn |
-| `astra_cradle` | 1 | PETG | On its front lip |
-| `wheel` | 4 | PLA+ | Disc down |
-| `tyre` | 4 | TPU 95A | On its side |
+| `fit_shaft` | 1 | PLA+ orange | **First.** Proves the D bore and the clamp screw |
+| `fit_face` | 1 | PETG black | **First.** Proves the motor face holes |
+| `chassis` | 1 | Rapid PETG white (in transit; PETG black prints the same part) | 196 x 152 mm, flat side down |
+| `motor_mount` | 4 | PETG black | Pads down |
+| `deck_post` | 4 | PETG black | Standing |
+| `deck_upper` | 1 | Rapid PETG white | Flat side down |
+| `lidar_tower` | 1 | Rapid PETG white | Platform down |
+| `astra_base` | 1 | PETG black | As drawn |
+| `astra_cradle` | 1 | PETG black | On its front lip |
+| `wheel` | 4 | PLA+ orange | Disc down |
+| `tyre` | 4 | TPU 95A black | On its side |
 
 Sizes, volumes and estimated masses: [`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). Files: `cad/stl/`.
 

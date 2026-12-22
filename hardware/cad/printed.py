@@ -25,6 +25,8 @@ def chassis():
         cuts.append(cyl(M3_PILOT, BOSS_H + PLATE - 1, (bx, by, CH_Z0 + 1)))
     for wx, wy in WIRE_SLOTS:
         cuts.append(box(wx - 8, wx + 8, wy - 6, wy + 6, CH_Z0 - 1, CH_Z1 + 1))
+    for x, y in NOSE_SCREWS:                                     # shell: the TPU nose
+        cuts.append(cyl(M3, PLATE + 2, (x, y, CH_Z0 - 1)))
     for sy in (1, -1):                                           # a tab per power switch at the rear edge
         adds.append(box(-CH_X / 2, -CH_X / 2 + SWITCH_TAB, sy * SWITCH_Y - 13, sy * SWITCH_Y + 13, CH_Z1, SWITCH_Z + 15))
         cuts.append(cyl(S["switch_hole_mm"], SWITCH_TAB + 2, (-CH_X / 2 - 1, sy * SWITCH_Y, SWITCH_Z), "x"))
@@ -74,6 +76,12 @@ def deck_upper():
         adds.append(cyl(7.0, JET_STANDOFF, (x, y, UP_Z1)))
         cuts.append(cyl(M25_PILOT, JET_STANDOFF + PLATE - 1, (x, y, UP_Z0 + 1)))
     cuts.append(box(JET_X - 12, JET_X + 12, -8, 8, UP_Z0 - 1, UP_Z1 + 1))           # cables up to the Jetson
+    for x, y in SPINE_BOSSES:                                    # shell: the spines' front feet
+        adds.append(cyl(SHELL_BOSS_D, SHELL_BOSS_H, (x, y, UP_Z1)))
+        cuts.append(cyl(INS_D, INS_L, (x, y, UP_Z1 + SHELL_BOSS_H - INS_L)))
+    for y in BULK_BLOCKS:                                        # shell: the bulkhead's two upper screws
+        adds.append(box(BULK_BLOCK_X0, -92.0, y - 5, y + 5, UP_Z0, UP_Z1 + SHELL_BOSS_H))
+        cuts.append(cyl(INS_D, INS_L, (BULK_BLOCK_X0, y, UP_Z0 + 4.0), "x"))
     cuts.append(box(LIDAR_X - 6, LIDAR_X + 6, -9, 9, UP_Z0 - 1, UP_Z1 + 1))            # lidar cable, under the tower
     return cut(union([plate, *adds]), cuts)
 

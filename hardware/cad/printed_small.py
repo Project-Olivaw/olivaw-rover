@@ -11,6 +11,8 @@ HUB_LEN = 12.0
 SCREW_Y = 3.3            # along the axle from the wheel's inner face: on the flat of the shaft
 WHEEL_Y0 = WHEEL_Y - WHEEL_W / 2
 WEB = 3.0                # the disc that joins hub and rim, on the motor side
+CAP_SCREW_R = 33.0       # three M2 pilot holes in the outer face for the shell's hub cap (on the rim band)
+CAP_SCREW_DEG = (90.0, 210.0, 330.0)   # in the cap's frame: x along the robot's x, y down (shell/wheel.py)
 
 
 def d_bore(length, y0):
@@ -46,6 +48,9 @@ def wheel():
              for a in (math.pi / 6 + i * math.pi / 3 for i in range(6))]
     holes.append(box(-3.4, 3.4, y0 - 1, y0 + WEB + 1, HUB_R - 1, 24))        # room for the clamp screw's head in the disc
     holes.append(cyl(6.5, WHEEL_R, (0, y0 + SCREW_Y, HUB_R + 6)))   # screwdriver through the rim, under the tyre
+    for a in CAP_SCREW_DEG:                                       # hub cap pilots: harmless on the bare robot
+        r = math.radians(a)
+        holes.append(cyl(1.6, 6.0, (CAP_SCREW_R * math.cos(r), y0 + WHEEL_W - 6.0, -CAP_SCREW_R * math.sin(r)), "y"))
     return cut(body, holes).translate((AXLE_X, 0, AXLE_Z))
 
 

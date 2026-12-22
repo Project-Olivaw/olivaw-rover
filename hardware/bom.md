@@ -32,6 +32,8 @@ Checked against the project's hardware pool on 20 December 2026.
 | ELEGOO Rapid PETG white | 4 kg | 29 December 2026 | Chassis, upper deck, lidar tower |
 | ELEGOO PLA+ orange | 1 kg | 21 to 23 December 2026 | Wheels (the owned spool is enough for four) |
 | Taiss M2 to M5 countersunk screw kit, black | 1 | 30 December 2026 | Countersunk heads: check them against the counterbored holes before using them |
+| ELEGOO PLA+ white | 2 kg | 21 December 2026 | The Pathfinder shell's covers, hatches and plates |
+| ELEGOO PLA matte yellow | 1 kg | 21 to 23 December 2026 | The shell's beacon and lamp lenses |
 
 ## To buy
 
@@ -79,6 +81,33 @@ black for the brackets that hide inside.
 
 Sizes, volumes and estimated masses: [`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). Files: `cad/stl/`.
 
+### The Pathfinder shell (optional; after the bare robot is up)
+
+The shell is a variant (`[shell] fitted` in `params.toml`, false by default): print it after
+bring-up, as `docs/design/2026-12-redesign.md` and chapter E of the manual describe. Files:
+`cad/stl/shell/`, each STL lying as it prints. No part needs supports (checked on the geometry, not
+sliced yet). 0.2 mm layers.
+
+| Part | Qty | Spool | Notes |
+| --- | --- | --- | --- |
+| `hub_cap` | 4 | PLA+ orange | Back face down |
+| `nose` | 1 | TPU 95A black | Underside down, 3 walls, 10 % gyroid |
+| `glacis_l`, `glacis_r` | 1 + 1 | PLA+ white | Outer face down |
+| `side_rail_l`, `side_rail_r` | 1 + 1 | Rapid PETG white | On the blade's outer face; 200 mm long, the longest part |
+| `hatch_l`, `hatch_r` | 1 + 1 | PLA+ white | Outer face down. Print one hatch and one rail first and try the latch |
+| `name_plate` | 2 | PLA+ white, then PLA+ orange | Face up. **Pause at 2.0 mm** (before layer 11), swap to orange for the letters |
+| `model_plate` | 1 | PLA+ white, then PLA+ orange | Face up, pause at 2.0 mm as above |
+| `spine_l`, `spine_r` | 1 + 1 | Rapid PETG white | Outer face down |
+| `step_1`, `step_2`, `step_3`, `crown` | 1 each | PLA+ white | Top face down |
+| `bulkhead` | 1 | Rapid PETG white | Back face down |
+| `mast` | 1 | PETG black | Lying on its flat |
+| `mast_tip` | 1 | PLA matte yellow | Top down |
+| `light_bar` (optional) | 1 | PETG black | Top face down |
+| `lens` (optional) | 4 | PLA matte yellow | Front face down; press into the light bar |
+
+About 263 g of filament for the shell and 28 g of screws: 291 g, 14 % of the robot
+([`cad/CAD_REPORT.md`](cad/CAD_REPORT.md)).
+
 ## Fasteners
 
 | Fastener | Qty | Where |
@@ -89,6 +118,22 @@ Sizes, volumes and estimated masses: [`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). F
 | M3 heat-set insert, 4.6 x 5.7 mm | 26 | Mounts 8, posts 8, tower 4, camera base 2, cradle 4 |
 | M2.5 x 6 | 4 | Lidar. Its threads are 4 mm deep |
 | M2.5 x 8 | 4 | Jetson, self-tapping in printed standoffs |
+
+### Shell fasteners (only with the shell)
+
+From the hardware pool's M3 button-head kit (with washers), M3 insert kit and the Taiss M2
+countersunk kit. Which lengths the kits hold is `[measure]`; the M2 pilot holes (1.6 mm) want a test
+print first.
+
+| Fastener | Qty | Where |
+| --- | --- | --- |
+| M3 x 8 button head | 16 | Spines' feet 2, bulkhead 6, steps 6, crown 2 (4 without the light bar) |
+| M3 x 12 button head | 2 | Nose, from the top of the chassis into nuts |
+| M3 x 14 button head | 2 | Light bar and crown together (optional) |
+| M3 x 20 button head | 2 | Front posts' top screws: deck, glacis flange and side rail; they replace two of the M3 x 8 |
+| M3 nut | 2 | Nose |
+| M3 heat-set insert, 4.6 x 5.7 mm | 18 | Upper deck 4 (spines' feet, bulkhead), spines 12, side rails 2 |
+| M2 x 6 countersunk | 18 | Hub caps 12, name and model plates 6 |
 
 ## Power budget
 

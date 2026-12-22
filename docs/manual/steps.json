@@ -144,5 +144,144 @@
   ],
   "img": "d1",
   "text": "Lower the upper deck onto the four posts, camera at the front. Four M3 x 8 from above. Right when: nothing on the lower deck touches the upper one (the drivers come close: 4 mm)."
+ },
+ {
+  "id": "E1",
+  "title": "Hub caps",
+  "tag": "x 4",
+  "need": [
+   "1 x hub cap",
+   "3 x M2 x 6 countersunk"
+  ],
+  "img": "e1",
+  "text": "Hold the cap on the wheel's outer face with its three holes over the three small holes in the rim band. Three M2 x 6 countersunk cut their thread in the wheel. Right when: the cap sits flat and the wheel turns without touching anything."
+ },
+ {
+  "id": "E2",
+  "title": "Nose",
+  "tag": "",
+  "need": [
+   "1 x nose (TPU)",
+   "2 x M3 nut",
+   "2 x M3 x 12"
+  ],
+  "img": "e2",
+  "text": "Push an M3 nut into each hex pocket under the nose's tongue. Slide the tongue under the front of the chassis and put two M3 x 12 down through the chassis into the nuts. Right when: the nose sits square and does not move."
+ },
+ {
+  "id": "E3",
+  "title": "Glacis",
+  "tag": "",
+  "need": [
+   "2 x glacis half",
+   "2 x glacis stripe"
+  ],
+  "img": "e3",
+  "text": "Glue the orange stripes on the glacis halves first, on the bench (cyanoacrylate, the strip's long edges parallel to the half's top and seam edges; together they make a chevron pointing up). Take out the top screws of the **two front posts**. Stand each half with its bottom edge in the groove on top of the nose and its flange on the upper deck over the post's hole. The two halves meet on the centre line."
+ },
+ {
+  "id": "E4",
+  "title": "Voice: buzzer and amplifier (optional)",
+  "tag": "",
+  "need": [
+   "1 x passive buzzer",
+   "1 x PAM8403 board"
+  ],
+  "img": "e4",
+  "text": "Only for the droid voice; skip E4 and E5 without it. Push a pin through the seven grille holes low on the right of the bulkhead, from the inside: they are closed by a skin on the back. Press the buzzer into the ring behind them, face first. Stick the PAM8403 board with foam tape under the upper deck, over the 5 V converter. Sizes `[measure]`; the wiring comes with the voice kit."
+ },
+ {
+  "id": "E5",
+  "title": "Voice: speaker pod (optional)",
+  "tag": "",
+  "need": [
+   "1 x voice pod",
+   "1 x 1020 speaker",
+   "2 x M3 insert",
+   "2 x M3 x 20"
+  ],
+  "img": "e5",
+  "text": "Two inserts into the pod's bosses, from below. Glue the speaker between the two rails inside the pod, its face on the port. Its wire goes out through the small hole in the inner wall (in a braided sleeve, with a loop into the spine's window); glue the hole shut, the box must be sealed. A strip of foam tape on the pod's rim. Drill the right rail's two holes through the thin skin at the shoulder (3.4 mm) and put two M3 x 20 up through the rail's rear block into the pod. Do this before the rail goes on."
+ },
+ {
+  "id": "E6",
+  "title": "Side rails",
+  "tag": "",
+  "need": [
+   "2 x side rail",
+   "2 x M3 x 20"
+  ],
+  "img": "e6",
+  "text": "Each rail comes from its side: the name blade over the wheels, the front boss on top of the glacis flange. One M3 x 20 through boss, flange and deck into the post. The back end is held by the bulkhead in E8. Right when: a spinning tyre does not touch the blade."
+ },
+ {
+  "id": "E7",
+  "title": "Spines",
+  "tag": "",
+  "need": [
+   "2 x spine",
+   "2 x M3 x 8"
+  ],
+  "img": "e7",
+  "text": "The spine with the four gills goes on the **left**, the one with the window on the right: the Jetson's connectors face right, and with the Orin Nano Super their room is `[measure]`. Each foot sits on its boss beside the lidar tower; one M3 x 8 from above."
+ },
+ {
+  "id": "E8",
+  "title": "Bulkhead",
+  "tag": "",
+  "need": [
+   "1 x bulkhead",
+   "4 x hazard chevron",
+   "6 x M3 x 8"
+  ],
+  "img": "e8",
+  "text": "Press the four yellow chevrons into their pockets beside the switch holes, points up (a drop of glue). The two lips hook under the back edge of the chassis and the switches come through the round holes. Six M3 x 8 from behind: two into the upper deck, two into the spines, two into the side rails."
+ },
+ {
+  "id": "E9",
+  "title": "Steps and crown",
+  "tag": "",
+  "need": [
+   "3 x carapace step",
+   "1 x crown",
+   "8 x M3 x 8"
+  ],
+  "img": "e9",
+  "text": "From the back: step 3, step 2, step 1, an M3 x 8 on each side of each. Then the crown round the lidar, open to the front; leave its front pair of screws out if the light bar goes on. The gaps between the steps are the Jetson's air intake: keep them open."
+ },
+ {
+  "id": "E10",
+  "title": "Light bar (optional)",
+  "tag": "",
+  "need": [
+   "1 x light bar",
+   "4 x lens",
+   "2 x M3 x 16"
+  ],
+  "img": "e10",
+  "text": "Press the four yellow lenses into the pockets in the bar's front. The bar's feet stand on the crown over its front screw holes; two M3 x 16 through bar and crown into the spines. Right when: the bar is under the lidar's window and the camera tilts to 20 degrees without touching it."
+ },
+ {
+  "id": "E11",
+  "title": "Mast and plates",
+  "tag": "",
+  "need": [
+   "1 x mast and beacon",
+   "2 x name plate",
+   "1 x model plate",
+   "6 x M2 x 6 countersunk"
+  ],
+  "img": "e11",
+  "text": "The beacon goes on the mast's top (a drop of glue), the mast into the socket on the left rear shoulder. The name plates on the two blades, the model plate on the bulkhead: two M2 x 6 countersunk each."
+ },
+ {
+  "id": "E12",
+  "title": "Battery hatches",
+  "tag": "",
+  "need": [
+   "2 x battery hatch"
+  ],
+  "img": "e12",
+  "text": "Tongue first, under the rear shoulder, then press the front down until the leaf clicks under the front shoulder. To open: a fingertip in the notch pushes the leaf back; lift. A pack comes out lifted, slid about 15 mm back and 10 mm out, then over the shoulder (pack size `[measure]`)."
  }
 ]

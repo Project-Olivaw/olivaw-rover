@@ -23,8 +23,9 @@ In every picture the \textbf{coloured} parts are the ones you add in that step. 
 are drawn here at real size: hold a screw against the page.
 
 \vspace{4pt}\begin{tabular}{@{}l@{\enskip}l@{\hspace{2.2em}}l@{\enskip}l@{}}
-    \screwpic{6}{Scr6} & M3\,×\,6 & \insertpic & insert \\[3pt]
-    \screwpic{8}{Scr8} & M3\,×\,8 & & \\[3pt]
+    \screwpic{6}{Scr6} & M3\,×\,6 & \screwpic{16}{Scr16} & M3\,×\,16 \\[3pt]
+    \screwpic{8}{Scr8} & M3\,×\,8 & \screwpic{20}{Scr20} & M3\,×\,20 \\[3pt]
+    \screwpic{12}{Scr12} & M3\,×\,12 & \insertpic & insert \\[3pt]
 \end{tabular}\end{nota}
 
 \begin{nota}\textbf{Green} screws in the pictures are M2.5 (lidar and Jetson). Yellow cylinders are heat-set inserts.\end{nota}
@@ -199,3 +200,85 @@ Next: \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/05-odomet
 \begin{center}
 \begin{minipage}[b]{0.480\linewidth}\centering\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{sim-umbmark}\par\vspace{2pt}{\small\bfseries Calibration, simulated}\end{minipage}\hfill\begin{minipage}[b]{0.480\linewidth}\centering\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{sim-square-test}\par\vspace{2pt}{\small\bfseries Square test, simulated}\end{minipage}
 \end{center}
+
+\section{E  The Pathfinder shell (optional)}
+
+A white body with a wedge nose, a carapace over the Jetson, a crown round the lidar and orange hub caps. It bolts onto the finished robot; nothing of A to D changes. \textbf{Build and bring up the bare robot first} and identify its motors (\href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/04-encoder-and-motor-bring-up.md}{04 Encoder and motor bring-up}), then fit the shell. The design, its checks and what is still open: \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/design/2026-12-redesign.md}{\code{docs/design/2026-12-redesign.md}}.
+
+\begin{center}\includegraphics[width=0.78\linewidth]{hero-shell}\end{center}
+
+The printed parts are in \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/hardware/cad/stl/shell}{\code{hardware/cad/stl/shell}}: each file lies as it prints, no part needs supports, 0.2 mm layers. \textbf{White PLA+}: glacis halves, hatches, steps, crown, name and model plates. \textbf{White Rapid PETG}: side rails, spines, bulkhead. \textbf{Orange PLA+}: hub caps, glacis stripes and the letters. \textbf{Black TPU 95A}: the nose (3 walls, 10 \% gyroid) and the mast, a flexible whip. \textbf{Black PETG}: light bar, voice pod. \textbf{Yellow matte PLA}: beacon, lenses and the hazard chevrons. Two options: the light bar with its lenses, and the voice pod for a droid voice.
+
+\begin{center}
+\partcell{4}{part-shell-cap}{hub cap}\partcell{1}{part-shell-nose}{nose (TPU)}\partcell{2}{part-shell-glacis}{glacis half}\partcell{2}{part-shell-rail}{side rail}\par\vspace{4pt}
+\partcell{2}{part-shell-hatch}{battery hatch}\partcell{2}{part-shell-spine}{spine}\partcell{3}{part-shell-step}{carapace step}\partcell{1}{part-shell-crown}{crown}\par\vspace{4pt}
+\partcell{1}{part-shell-bulkhead}{bulkhead}\partcell{1}{part-shell-mast}{mast and beacon}\partcell{2}{part-shell-name}{name plate}\partcell{1}{part-shell-model}{model plate}\par\vspace{4pt}
+\partcell{2}{part-shell-stripe}{glacis stripe}\partcell{4}{part-shell-hazard}{hazard chevron}\partcell{1}{part-shell-bar}{light bar}\partcell{4}{part-shell-lens}{lens}\par\vspace{4pt}
+\partcell{1}{part-shell-pod}{voice pod}
+\end{center}
+
+\begin{aviso}\textbf{The lettered plates change colour.} Slice the name and model plates with a pause \textbf{at 2.0 mm} (before layer 11 with 0.2 mm layers). Print the plate in white, swap to orange at the pause, print the last three layers: the letters stand 0.6 mm proud in orange.\end{aviso}
+
+{\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\thd{Hardware} & \thd{Count} & \thd{Where} \\ \midrule
+M3\,×\,8 & 16 & 2 spine feet, 6 bulkhead, 6 steps, 2 crown (4 without the light bar) \\
+M3\,×\,12 & 2 & nose, from the top of the chassis \\
+M3\,×\,16 & 2 & light bar and crown together (light bar only) \\
+M3\,×\,20 & 2 + 2 & front posts: deck, glacis and side rail, in place of two M3\,×\,8; 2 more for the voice pod \\
+M3 nut & 2 & nose \\
+M3 heat-set insert & 18 + 2 & 4 upper deck, 12 spines, 2 side rails; 2 more in the voice pod \\
+M2\,×\,6 countersunk & 18 & 12 hub caps, 6 plates. Which lengths the kits hold is \code{[measure]} \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Inserts first.} Upper deck: one into each boss beside the lidar tower (from the top) and one into each of the two blocks at the back (from behind). Spines: five on the top edge of each (steps and crown) and one in the back edge. Side rails: one in each rear block, from behind. PETG takes the iron at about 230 °C.
+
+\begin{center}\includegraphics[width=0.62\linewidth]{e0}\end{center}
+
+\buildstep{E1}{Hub caps}{×\,4}{\need{1}{\thumb{part-shell-cap}}{hub cap}
+\need{3}{\thumb{part-m2}}{M2\,×\,6 countersunk}}{e1}{Hold the cap on the wheel's outer face with its three holes over the three small holes in the rim band. Three M2\,×\,6 countersunk cut their thread in the wheel. Right when: the cap sits flat and the wheel turns without touching anything.}{6.5cm}
+
+\buildstep{E2}{Nose}{}{\need{1}{\thumb{part-shell-nose}}{nose (TPU)}
+\need{2}{\thumb{part-nut}}{M3 nut}
+\need{2}{\screwpic{12}{Scr12}}{M3\,×\,12}}{e2}{Push an M3 nut into each hex pocket under the nose's tongue. Slide the tongue under the front of the chassis and put two M3\,×\,12 down through the chassis into the nuts. Right when: the nose sits square and does not move.}{7.0cm}
+
+\buildstep{E3}{Glacis}{}{\need{2}{\thumb{part-shell-glacis}}{glacis half}
+\need{2}{\thumb{part-shell-stripe}}{glacis stripe}}{e3}{Glue the orange stripes on the glacis halves first, on the bench (cyanoacrylate, the strip's long edges parallel to the half's top and seam edges; together they make a chevron pointing up). Take out the top screws of the \textbf{two front posts}. Stand each half with its bottom edge in the groove on top of the nose and its flange on the upper deck over the post's hole. The two halves meet on the centre line.}{7.0cm}
+
+\buildstep{E4}{Voice: buzzer and amplifier (optional)}{}{\need{1}{\thumb{part-buzzer}}{passive buzzer}
+\need{1}{\thumb{part-pam}}{PAM8403 board}}{e4}{Only for the droid voice; skip E4 and E5 without it. Push a pin through the seven grille holes low on the right of the bulkhead, from the inside: they are closed by a skin on the back. Press the buzzer into the ring behind them, face first. Stick the PAM8403 board with foam tape under the upper deck, over the 5 V converter. Sizes \code{[measure]}; the wiring comes with the voice kit.}{7.0cm}
+
+\buildstep{E5}{Voice: speaker pod (optional)}{}{\need{1}{\thumb{part-shell-pod}}{voice pod}
+\need{1}{\thumb{part-speaker}}{1020 speaker}
+\need{2}{\insertpic}{M3 insert}
+\need{2}{\screwpic{20}{Scr20}}{M3\,×\,20}}{e5}{Two inserts into the pod's bosses, from below. Glue the speaker between the two rails inside the pod, its face on the port. Its wire goes out through the small hole in the inner wall (in a braided sleeve, with a loop into the spine's window); glue the hole shut, the box must be sealed. A strip of foam tape on the pod's rim. Drill the right rail's two holes through the thin skin at the shoulder (3.4 mm) and put two M3\,×\,20 up through the rail's rear block into the pod. Do this before the rail goes on.}{7.5cm}
+
+\buildstep{E6}{Side rails}{}{\need{2}{\thumb{part-shell-rail}}{side rail}
+\need{2}{\screwpic{20}{Scr20}}{M3\,×\,20}}{e6}{Each rail comes from its side: the name blade over the wheels, the front boss on top of the glacis flange. One M3\,×\,20 through boss, flange and deck into the post. The back end is held by the bulkhead in E8. Right when: a spinning tyre does not touch the blade.}{7.5cm}
+
+\buildstep{E7}{Spines}{}{\need{2}{\thumb{part-shell-spine}}{spine}
+\need{2}{\screwpic{8}{Scr8}}{M3\,×\,8}}{e7}{The spine with the four gills goes on the \textbf{left}, the one with the window on the right: the Jetson's connectors face right, and with the Orin Nano Super their room is \code{[measure]}. Each foot sits on its boss beside the lidar tower; one M3\,×\,8 from above.}{7.5cm}
+
+\buildstep{E8}{Bulkhead}{}{\need{1}{\thumb{part-shell-bulkhead}}{bulkhead}
+\need{4}{\thumb{part-shell-hazard}}{hazard chevron}
+\need{6}{\screwpic{8}{Scr8}}{M3\,×\,8}}{e8}{Press the four yellow chevrons into their pockets beside the switch holes, points up (a drop of glue). The two lips hook under the back edge of the chassis and the switches come through the round holes. Six M3\,×\,8 from behind: two into the upper deck, two into the spines, two into the side rails.}{7.5cm}
+
+\buildstep{E9}{Steps and crown}{}{\need{3}{\thumb{part-shell-step}}{carapace step}
+\need{1}{\thumb{part-shell-crown}}{crown}
+\need{8}{\screwpic{8}{Scr8}}{M3\,×\,8}}{e9}{From the back: step 3, step 2, step 1, an M3\,×\,8 on each side of each. Then the crown round the lidar, open to the front; leave its front pair of screws out if the light bar goes on. The gaps between the steps are the Jetson's air intake: keep them open.}{7.5cm}
+
+\buildstep{E10}{Light bar (optional)}{}{\need{1}{\thumb{part-shell-bar}}{light bar}
+\need{4}{\thumb{part-shell-lens}}{lens}
+\need{2}{\screwpic{16}{Scr16}}{M3\,×\,16}}{e10}{Press the four yellow lenses into the pockets in the bar's front. The bar's feet stand on the crown over its front screw holes; two M3\,×\,16 through bar and crown into the spines. Right when: the bar is under the lidar's window and the camera tilts to 20 degrees without touching it.}{7.0cm}
+
+\buildstep{E11}{Mast and plates}{}{\need{1}{\thumb{part-shell-mast}}{mast and beacon}
+\need{2}{\thumb{part-shell-name}}{name plate}
+\need{1}{\thumb{part-shell-model}}{model plate}
+\need{6}{\thumb{part-m2}}{M2\,×\,6 countersunk}}{e11}{The beacon goes on the mast's top (a drop of glue), the mast into the socket on the left rear shoulder. The name plates on the two blades, the model plate on the bulkhead: two M2\,×\,6 countersunk each.}{7.5cm}
+
+\buildstep{E12}{Battery hatches}{}{\need{2}{\thumb{part-shell-hatch}}{battery hatch}}{e12}{Tongue first, under the rear shoulder, then press the front down until the leaf clicks under the front shoulder. To open: a fingertip in the notch pushes the leaf back; lift. A pack comes out lifted, slid about 15 mm back and 10 mm out, then over the shoulder (pack size \code{[measure]}).}{7.0cm}
+
+\begin{nota}The battery plugs stay reachable in the open well beside the camera: no need to lift a hatch to unplug a pack.\end{nota}
+
+\textbf{Then tell the software.} Set \code{fitted = true} under \code{[shell]} in \code{hardware/params.toml} and regenerate: \code{cd sim \&\& uv run rover codegen \&\& uv run rover fixtures}, then \code{hardware/cad/cad.sh}, then \code{scripts/verify.sh}. Nothing in the firmware depends on the shell; the CAD report then gives the mass and balance with it. The shell adds 278 g, or 300 g with both options (14 to 15 \% of the robot): \textbf{run the motor step test of doc 04 again} before trusting the speed loop's gains.

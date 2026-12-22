@@ -9,8 +9,10 @@ sentence true everywhere: do not write "measured", "works" or "tested on the rob
   `cd sim && uv run rover codegen && uv run rover fixtures`, then `hardware/cad/cad.sh`, then
   `scripts/verify.sh`.
 - `firmware/rover-params/src/lib.rs`, `fixtures/*.json`, `hardware/schematics/pin-map.md`,
-  `hardware/cad/CAD_REPORT.md`, `docs/manual/README.md` and `docs/manual/steps.json` are generated.
-  Do not edit them.
+  `hardware/cad/CAD_REPORT.md`, `hardware/cad/shell-fasteners.json`, `docs/manual/README.md` and
+  `docs/manual/steps.json` are generated. Do not edit them.
+- The Pathfinder shell (`hardware/cad/shell/`) is a variant: `[shell] fitted` in `params.toml`,
+  false by default. The bare frame must stay buildable without it.
 - Derive before coding: a change to the odometry, the EKF, the calibration, the PI loop or the
   deskew starts in `docs/derivations/`, with a worked number that a test then asserts.
 - Python (`sim/`) is the reference; the Rust crates must reproduce its fixtures.

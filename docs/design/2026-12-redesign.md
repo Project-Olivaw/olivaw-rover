@@ -467,8 +467,14 @@ All in `hardware/cad/CAD_REPORT.md`, run by `cad.sh` and `scripts/verify.sh`:
 
 ## Files
 
-- Stage B: `hardware/cad/shell/` (the parts, their checks and the report), built by
-  `hardware/cad/cad.sh`; `pathfinder/make.py`, `render.py`, `build.sh` draw the pictures above.
+- Stage B: `hardware/cad/shell/` (the parts, their checks and the report; `livery.py` the stripes,
+  stencils, honeycombs and chevrons; `voice.py` the droid voice), built by `hardware/cad/cad.sh`;
+  `pathfinder/make.py`, `render.py`, `build.sh` draw the pictures above. Manual chapter E:
+  `docs/manual/tools/content_shell.py`, `shots_shell.py`, `shell_parts.py`.
+- Video: not re-rendered. The E steps are not in `video/src/timeline.ts`'s shot list, so the video
+  leaves them out. Cards to change when it is next cut: "title" and the thumbnail (`PROJECT.hero`,
+  today the bare robot; `hero-shell` is drawn), "parts" ("21 printed pieces": the shell adds 35,
+  optional), and an E chapter with shots for E1 to E12 if the shell is filmed.
 - `concepts/base.py`: the mechanism, imported from `hardware/cad`, lifted for A.
 - `concepts/geo.py`: plates, prisms, wheels, hub caps, lettering (glyph outlines cleaned with
   shapely: OCCT cannot extrude Saira's R as the font draws it).

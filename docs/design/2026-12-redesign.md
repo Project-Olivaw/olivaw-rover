@@ -1,9 +1,18 @@
-# Olivaw Rover redesign, stage A: three shell concepts
+# Olivaw Rover redesign: the Pathfinder shell
 
-December 2026. **Stage A: concepts to choose from, nothing detailed yet.** The robot is still
-designed and simulated, not built. No printable part, STL, parameter or generated file was changed:
-the concepts are massing models built in `docs/design/concepts/` around the mechanism the CAD
-already has (`hardware/cad`, imported, not copied).
+December 2026. The robot is still designed and simulated, not built.
+
+- **Stage A** (below, kept as it was written): three shell concepts to choose from, as massing
+  models in `docs/design/concepts/` around the mechanism the CAD already has.
+- **Stage B** ([jump](#stage-b-the-pathfinder-detailed)): the owner chose A, the Pathfinder wedge,
+  on today's 80 mm wheels. It is now 21 printable parts in `hardware/cad/shell/`, checked on the CAD
+  by `hardware/cad/cad.sh`, a variant the bare robot does not need.
+
+![The Pathfinder shell on today's robot](img/pathfinder-front.png)
+
+## Stage A: three shell concepts
+
+Stage A changed no printable part, STL, parameter or generated file.
 
 The brief: the rover should look like a real rover, cool and sci-fi, not a brick on four wheels.
 The reference is Doug Chiang's explorer sketch (roadmap `sk-rover-explorador`): a low wedge hull
@@ -253,9 +262,147 @@ shadow and 49 mm of height for a look.
    under its steps and 7.7 mm under the tail plate's lowest point over today's Jetson model; stage B
    needs the real number.
 
+## Stage B: the Pathfinder, detailed
+
+### What the owner decided
+
+1. Concept A, the Pathfinder wedge, **on today's 80 mm wheels**: `wheel_diameter_mm` and
+   `chassis_z_mm` stay as they are, so nothing in the firmware, the fixtures, the derivations or the
+   odometry changes. The speed finding stays open (below).
+2. Lettering **raised 0.6 mm and printed in orange** after a pause.
+3. Battery hatches on **printed latches**, no magnets.
+4. The Jetson Orin Nano Super's height and fan are unknown: keep **at least 15 mm over today's
+   Jetson model everywhere** (the concept's tail plate was 7.7 mm over it) and mark the fit `[measure]`.
+5. C's light bar over the camera, with yellow matte lenses, only if it passes every check. It does;
+   it stays optional.
+
+![Front](img/pathfinder-front.png)
+![Side](img/pathfinder-side.png)
+![Top](img/pathfinder-top.png)
+![Rear: the model plate, the switches, the grille](img/pathfinder-rear.png)
+![Camera at 20 degrees: its view and the scan plane, both clear](img/pathfinder-pose.png)
+
+### The parts
+
+21 designs, 28 printed pieces (23 without the light bar and its lenses), all in
+`hardware/cad/shell/` and written by `cad.sh` to `hardware/cad/step/shell/` and
+`hardware/cad/stl/shell/` (each STL lies as it prints). The print list, spools, orientations and
+masses are in `hardware/cad/CAD_REPORT.md` and `hardware/bom.md`; the assembly steps are chapter E
+of the manual.
+
+| Part | Spool | How it holds |
+| --- | --- | --- |
+| hub cap x4: an orange rim, six spokes, a hex boss | orange PLA+ | three M2 x 6 countersunk into pilot holes in today's wheel |
+| nose | black TPU 95A | a tongue under the chassis, two M3 x 12 into nuts |
+| glacis, left and right | white PLA+ | its bottom edge in the nose's groove, its flange on a front post |
+| side rail, left and right: the name blade, the end shoulders | white Rapid PETG | the front post's top screw (now M3 x 20), the bulkhead |
+| battery hatch, left and right | white PLA+ | a tongue at the back, a snap leaf at the front |
+| name plate x2, model plate | white PLA+, orange from the pause | two M2 x 6 countersunk each |
+| spine, left (gills) and right (connector window) | white Rapid PETG | a foot on an upper-deck boss, the bulkhead |
+| step 1 to 3, crown | white PLA+ | two M3 x 8 each into inserts in the spines |
+| bulkhead | white Rapid PETG | lips under the chassis, six M3 x 8 into inserts |
+| mast, beacon | black PETG, yellow matte PLA | a socket in the left rail |
+| light bar, four lenses (optional) | black PETG, yellow matte PLA | the crown's two front screws (M3 x 14) |
+
+Walls are 2.4 mm where a part carries load (rails, spines, glacis, bulkhead) and 2.0 mm for the
+covers (steps, crown, hatches). Panel lines are 1.2 mm V grooves (45 degree flanks print face down
+without support), the bulkhead's and the spines' outer edges are chamfered 0.8 mm, the plates have cut
+corners. Fasteners: 22 M3 button heads (two of them, M3 x 20, replace the front posts' M3 x 8),
+18 M3 heat-set inserts, 2 M3 nuts and 18 M2 countersunk, all from the owned kits; 4 of the inserts
+go into the frame's new bosses.
+
+**The frame changes, all harmless on the bare robot.** Two M3 holes in the chassis for the nose,
+two insert bosses on the upper deck for the spines' feet, two rear blocks on the upper deck with
+inserts for the bulkhead, three M2 pilot holes in each wheel's outer face. The frame is printed once
+and serves both variants.
+
+**The lettering.** "OLIVAW ROVER" (capitals 7.0 mm) and "PROJECT OLIVAW | P2" (capitals 6.0 mm), both
+in Saira Expanded ExtraBold, raised 0.6 mm on plates 2.0 mm thick that print face up. With 0.2 mm
+layers, **pause at 2.0 mm** (before layer 11), swap to orange, print the last three layers. The
+glyph outlines go through Lázaro's `glyphs.py` (copied, unchanged; it cleans Saira's R, which OCCT
+cannot extrude as the font draws it). No stroke is under 0.8 mm: every glyph survives 0.4 mm off
+each side (`shell/checks.py`).
+
+### The variant and the order
+
+`[shell] fitted` in `hardware/params.toml` is **false** by default (roadmap rule 7: the bare frame
+stays buildable and is the default). The order:
+
+1. Build the bare robot, bring it up (docs 02 to 04) and identify the motors (the step test of
+   doc 04 measures the time constant the PI gains come from).
+2. Print and fit the shell (manual chapter E), set `fitted = true`, regenerate:
+   `cd sim && uv run rover codegen && uv run rover fixtures`, then `hardware/cad/cad.sh`, then
+   `scripts/verify.sh`. Nothing in the firmware or the fixtures depends on the shell; `cad.sh`
+   puts the shell into the assembly STEP (the manual's and the README's pictures follow it).
+3. Identify again with the shell on: it adds 291 g (14 % of the robot), and the motors' time
+   constant `[measure]` may move with it.
+
+### What changed from the concept
+
+- **The wheels stay 80 mm.** Nothing is lifted: the IMU stays, the tower is not shortened, no
+  derivation number moves. The hub caps screw to today's wheel (three M2 pilot holes on its rim
+  band at a 33 mm radius) instead of clipping to a new rim, and they open up between six spokes
+  (6.5 g each).
+- **The name rail is a side rail** with a name blade over the wheels, the end shoulders, a ledge
+  for the hatch and the mounts. The name is a separate plate with raised letters (the concept
+  debossed them), screwed to the blade.
+- **Four magnet hatches became two latched hatches**, one per battery, recessed 2.4 mm in the
+  shoulder line. The opening runs from x = -70 to 80 mm so a pack comes out: the check lifts it
+  26 mm, slides it 15 mm back and 9.5 mm out, then over the shoulder (pack size `[measure]`).
+- **The glacis is split** at its ridge into two halves that print face down, a 0.2 mm seam on the
+  centre line.
+- **No pylons, no magnets, no tail plate.** The spines bolt to the deck and the bulkhead; the
+  steps and the crown bolt to the spines. Step 3 runs back to the bulkhead.
+- **The spines lean in 2 mm, not 4.** Leaning 4 mm put the right spine within 15 mm over the
+  Jetson's edge (the board sits 4 mm right of centre). The right spine has one connector window
+  instead of gills: the Jetson's connectors face right.
+- **The light bar from C** is on, optional, under the scan plane by 5.2 mm.
+- **Mass, not looks, drove three changes:** the bulkhead is 2.4 mm instead of 3, the nose is hollow
+  from the top (under the glacis, where it does not show; a hollow from below would need supports
+  in TPU), and the covers are 2.0 mm.
+
+### Checks, on the real parts
+
+All in `hardware/cad/CAD_REPORT.md`, run by `cad.sh` and `scripts/verify.sh`:
+
+| Check | Result |
+| --- | --- |
+| Interference (frame, bought parts, other shell parts; camera at 0, 10, 20 degrees) | none over 1 mm3 |
+| Closest shell part to a spinning tyre | bulkhead, 4.5 mm (at least 4) |
+| Lidar scan plane, z = 188.8 mm | clear; highest part the light bar at 183.6 mm, then the beacon at 183.5 |
+| Camera view, 66.1 x 49.5 degrees `[measure]`, at 0, 10, 20 degrees | clear |
+| Bed | every part as it prints; the longest is a side rail, 200 mm |
+| Supports | none: the biggest face looking down steeper than 44 degrees is 27 mm2, a screw seat |
+| Jetson headroom over today's model | 15.2 mm at the closest point (a step boss on the right spine); the steps' undersides 17.4 to 29.4 mm |
+| Jetson air | in 1468 mm2 (the two gaps between the steps), out 6510 mm2 (gills, connector window, bulkhead slots); a 40 mm fan is 1257 |
+| Battery removal | both packs come out with the hatch off |
+| Letters | capitals 7.0 and 6.0 mm, strokes 0.8 mm or more |
+| Mass | 263 g printed, 28 g of screws and inserts: 291 g, 14.3 % of the bare robot's 2033 g (budget 15 %); 13.9 % without the light bar |
+| Balance with the shell | 2324 g, centre of mass z = 92.0 mm (88.8 bare), tip-over 45 / 34 degrees |
+| Drive, 11.1 V | turning on the spot 26 % of stall (22 % bare), a 15 degree ramp 12 % |
+
+### Open points
+
+1. **Speed.** On a nominal 3S pack (11.1 V) the 80 mm wheels cruise at about 490 mm/s, 2.1 %
+   under the 500 mm/s the firmware maps full scale to (`drive.max_speed_mm_s`). The firmware's
+   scale is not changed. Measure the top speed on the bench (doc 04) before deciding between
+   lowering `max_speed_mm_s`, living with a saturated top end, or the 96 mm wheels of stage A.
+2. **The Orin Nano Super** `[measure]`: its height, its fan and where the fan blows. The shell keeps
+   15.2 mm over today's Jetson model and a connector window on the right.
+3. **Screw lengths** in the owned kits `[measure]`, M3 x 14 and M3 x 20 above all; the M2 pilot
+   size (1.6 mm) wants a test print in PLA+ and PETG.
+4. **The hatch latch** (a 3 mm leaf, 1.5 mm nose): print one hatch and one rail first and try it.
+5. **Orange caps on orange wheels.** Today's wheels print in orange PLA+, so the caps read as part
+   of the wheel; black wheels would set them off. A spool choice, not a design change.
+6. **Not sliced.** The supports check is geometric; slice each part before printing.
+
 ## Not verified
 
-- Massing models only: no bosses, inserts, ribs, fillets or screws yet. Masses are volume times
+- Stage B: nothing printed or weighed. Masses come from volume, density and a share of solid
+  (`shell/parts.py`); screw masses from steel and brass. The fits (latch, pilot holes, insert
+  bosses, the glacis groove) have not been tried. The pack sizes, the camera's view and the
+  Jetson's height are published or assumed values.
+- Stage A: massing models only: no bosses, inserts, ribs, fillets or screws yet. Masses are volume times
   density times an assumed share of solid; the real parts get weighed.
 - The camera's field of view, the C1's angular resolution, the turning friction (0.8), the Jetson
   fan's size and the motor table are published or assumed values, all `[measure]`.
@@ -265,6 +412,8 @@ shadow and 49 mm of height for a look.
 
 ## Files
 
+- Stage B: `hardware/cad/shell/` (the parts, their checks and the report), built by
+  `hardware/cad/cad.sh`; `pathfinder/make.py`, `render.py`, `build.sh` draw the pictures above.
 - `concepts/base.py`: the mechanism, imported from `hardware/cad`, lifted for A.
 - `concepts/geo.py`: plates, prisms, wheels, hub caps, lettering (glyph outlines cleaned with
   shapely: OCCT cannot extrude Saira's R as the font draws it).

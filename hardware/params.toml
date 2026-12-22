@@ -212,3 +212,20 @@ switch_mass_g = 8.0                 # [measure]
 wiring_mass_g = 120.0               # [measure] wires, connectors, fuses, screws: a guess for the mass budget
 esp32_mass_g = 10.0                 # [measure]
 buck5a_mass_g = 5.0                 # [measure]
+
+# ---------------------------------------------------------------- shell (hardware/cad/shell)
+# The Pathfinder shell (docs/design/2026-12-redesign.md) is a variant: the bare frame is the default
+# and is built, brought up and identified first (roadmap rule 7). Set fitted = true only on a robot
+# that wears the shell, then rerun the CAD so CAD_REPORT.md gives the mass, centre of mass and
+# tip-over of what is on the floor, and identify again (docs/04, 05, 06).
+[shell]
+fitted = false
+wall_mm = 2.4                       # shell plates that carry load: spines, rails, glacis, bulkhead
+cover_mm = 2.0                      # covers that carry nothing: steps, crown, hatches
+lettering_mm = 0.6                  # raised letters: three 0.2 mm layers, swapped to orange at the pause
+tyre_gap_min_mm = 4.0               # shell to the envelope a spinning tyre sweeps (sk-rover-explorador)
+jetson_headroom_mm = 15.0           # over today's Jetson model, everywhere: the Orin Nano Super's height and fan are [measure]
+mass_budget_share = 0.15            # the whole shell against the bare robot
+step_top_z_mm = [180.4, 174.4, 168.4]   # top faces of the three carapace steps, front to rear
+shoulder_in_mm = [51.0, 120.5]      # (y, z) of the shoulder line's inner edge, left side
+shoulder_out_mm = [92.0, 107.0]     # (y, z) of its outer edge, on top of the name blade

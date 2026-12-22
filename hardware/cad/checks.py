@@ -106,4 +106,5 @@ def run(printed, count, solids, bought):
                    f"- Nothing reaches within {SCAN_MARGIN_MM:.0f} mm of the lidar scan plane, at any camera tilt: 360 degree view.",
                    "- Centre of mass inside the middle of the wheel rectangle; tip-over angles above 30 deg.",
                    "- Ground clearance above 20 mm."]
-    return report, problems
+    balance = dict(items=items, wiring_g=wiring, wiring_z=CH_Z0 + 20, total=total, com=(cx, cy, cz))
+    return report, problems, balance

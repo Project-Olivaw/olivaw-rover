@@ -1,0 +1,1022 @@
+[
+ {
+  "name": "m3_nose_1",
+  "kind": "m3",
+  "length": 12,
+  "seat": [
+   93.0,
+   47.0,
+   58.0
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "nose",
+  "optional": false
+ },
+ {
+  "name": "nut_nose_1",
+  "kind": "nut",
+  "length": 0,
+  "seat": [
+   93.0,
+   47.0,
+   46.2
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "nose",
+  "optional": false
+ },
+ {
+  "name": "m3_nose_2",
+  "kind": "m3",
+  "length": 12,
+  "seat": [
+   93.0,
+   -47.0,
+   58.0
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "nose",
+  "optional": false
+ },
+ {
+  "name": "nut_nose_2",
+  "kind": "nut",
+  "length": 0,
+  "seat": [
+   93.0,
+   -47.0,
+   46.2
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "nose",
+  "optional": false
+ },
+ {
+  "name": "m3_post_1",
+  "kind": "m3",
+  "length": 20,
+  "seat": [
+   92.0,
+   34.0,
+   124.5
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "rails",
+  "optional": false
+ },
+ {
+  "name": "m3_post_2",
+  "kind": "m3",
+  "length": 20,
+  "seat": [
+   92.0,
+   -34.0,
+   124.5
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "rails",
+  "optional": false
+ },
+ {
+  "name": "m3_spine_foot_1",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   45.0,
+   35.0,
+   121.0
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "ins_spine_foot_1",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   45.0,
+   35.0,
+   118.0
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "frame",
+  "optional": false
+ },
+ {
+  "name": "m3_spine_foot_2",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   45.0,
+   -35.0,
+   121.0
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "ins_spine_foot_2",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   45.0,
+   -35.0,
+   118.0
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "frame",
+  "optional": false
+ },
+ {
+  "name": "m3_bulkhead_1",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -103.4,
+   16.0,
+   114.0
+  ],
+  "out": [
+   -1,
+   0,
+   0
+  ],
+  "step": "bulkhead",
+  "optional": false
+ },
+ {
+  "name": "ins_bulkhead_1",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -101.0,
+   16.0,
+   114.0
+  ],
+  "out": [
+   1,
+   0,
+   0
+  ],
+  "step": "frame",
+  "optional": false
+ },
+ {
+  "name": "m3_bulkhead_2",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -103.4,
+   -16.0,
+   114.0
+  ],
+  "out": [
+   -1,
+   0,
+   0
+  ],
+  "step": "bulkhead",
+  "optional": false
+ },
+ {
+  "name": "ins_bulkhead_2",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -101.0,
+   -16.0,
+   114.0
+  ],
+  "out": [
+   1,
+   0,
+   0
+  ],
+  "step": "frame",
+  "optional": false
+ },
+ {
+  "name": "m3_bulkhead_3",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -103.4,
+   70.0,
+   106.0
+  ],
+  "out": [
+   -1,
+   0,
+   0
+  ],
+  "step": "bulkhead",
+  "optional": false
+ },
+ {
+  "name": "ins_bulkhead_3",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -101.0,
+   70.0,
+   106.0
+  ],
+  "out": [
+   1,
+   0,
+   0
+  ],
+  "step": "rails",
+  "optional": false
+ },
+ {
+  "name": "m3_bulkhead_4",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -103.4,
+   -70.0,
+   106.0
+  ],
+  "out": [
+   -1,
+   0,
+   0
+  ],
+  "step": "bulkhead",
+  "optional": false
+ },
+ {
+  "name": "ins_bulkhead_4",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -101.0,
+   -70.0,
+   106.0
+  ],
+  "out": [
+   1,
+   0,
+   0
+  ],
+  "step": "rails",
+  "optional": false
+ },
+ {
+  "name": "m3_bulkhead_5",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -103.4,
+   42.5,
+   145.0
+  ],
+  "out": [
+   -1,
+   0,
+   0
+  ],
+  "step": "bulkhead",
+  "optional": false
+ },
+ {
+  "name": "ins_bulkhead_5",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -101.0,
+   42.5,
+   145.0
+  ],
+  "out": [
+   1,
+   0,
+   0
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_bulkhead_6",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -103.4,
+   -42.5,
+   145.0
+  ],
+  "out": [
+   -1,
+   0,
+   0
+  ],
+  "step": "bulkhead",
+  "optional": false
+ },
+ {
+  "name": "ins_bulkhead_6",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -101.0,
+   -42.5,
+   145.0
+  ],
+  "out": [
+   1,
+   0,
+   0
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_step_1_1",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -14.0,
+   41.5,
+   180.4
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "steps",
+  "optional": false
+ },
+ {
+  "name": "ins_step_1_1",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -14.0,
+   41.5,
+   178.4
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_step_1_2",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -14.0,
+   -41.5,
+   180.4
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "steps",
+  "optional": false
+ },
+ {
+  "name": "ins_step_1_2",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -14.0,
+   -41.5,
+   178.4
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_step_2_1",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -47.0,
+   41.5,
+   174.4
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "steps",
+  "optional": false
+ },
+ {
+  "name": "ins_step_2_1",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -47.0,
+   41.5,
+   172.4
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_step_2_2",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -47.0,
+   -41.5,
+   174.4
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "steps",
+  "optional": false
+ },
+ {
+  "name": "ins_step_2_2",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -47.0,
+   -41.5,
+   172.4
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_step_3_1",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -97.0,
+   41.5,
+   168.4
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "steps",
+  "optional": false
+ },
+ {
+  "name": "ins_step_3_1",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -97.0,
+   41.5,
+   166.4
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_step_3_2",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   -97.0,
+   -41.5,
+   168.4
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "steps",
+  "optional": false
+ },
+ {
+  "name": "ins_step_3_2",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -97.0,
+   -41.5,
+   166.4
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_crown_1_1",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   20.0,
+   41.5,
+   174.0
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "crown",
+  "optional": false
+ },
+ {
+  "name": "ins_crown_1_1",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   20.0,
+   41.5,
+   172.0
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_crown_1_2",
+  "kind": "m3",
+  "length": 8,
+  "seat": [
+   20.0,
+   -41.5,
+   174.0
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "crown",
+  "optional": false
+ },
+ {
+  "name": "ins_crown_1_2",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   20.0,
+   -41.5,
+   172.0
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_crown_2_1",
+  "kind": "m3",
+  "length": 14,
+  "seat": [
+   56.0,
+   41.5,
+   180.6
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "light_bar",
+  "optional": false
+ },
+ {
+  "name": "ins_crown_2_1",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   56.0,
+   41.5,
+   172.0
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m3_crown_2_2",
+  "kind": "m3",
+  "length": 14,
+  "seat": [
+   56.0,
+   -41.5,
+   180.6
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "light_bar",
+  "optional": false
+ },
+ {
+  "name": "ins_crown_2_2",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   56.0,
+   -41.5,
+   172.0
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "spines",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_fl_1",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   72.0,
+   110.6,
+   7.0
+  ],
+  "out": [
+   0,
+   1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_rl_1",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -72.0,
+   110.6,
+   7.0
+  ],
+  "out": [
+   0,
+   1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_fr_1",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   72.0,
+   -110.6,
+   7.0
+  ],
+  "out": [
+   0,
+   -1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_rr_1",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -72.0,
+   -110.6,
+   7.0
+  ],
+  "out": [
+   0,
+   -1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_fl_2",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   43.42,
+   110.6,
+   56.5
+  ],
+  "out": [
+   0,
+   1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_rl_2",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -100.58,
+   110.6,
+   56.5
+  ],
+  "out": [
+   0,
+   1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_fr_2",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   100.58,
+   -110.6,
+   56.5
+  ],
+  "out": [
+   0,
+   -1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_rr_2",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -43.42,
+   -110.6,
+   56.5
+  ],
+  "out": [
+   0,
+   -1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_fl_3",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   100.58,
+   110.6,
+   56.5
+  ],
+  "out": [
+   0,
+   1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_rl_3",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -43.42,
+   110.6,
+   56.5
+  ],
+  "out": [
+   0,
+   1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_fr_3",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   43.42,
+   -110.6,
+   56.5
+  ],
+  "out": [
+   0,
+   -1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_cap_rr_3",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -100.58,
+   -110.6,
+   56.5
+  ],
+  "out": [
+   0,
+   -1,
+   0
+  ],
+  "step": "caps",
+  "optional": false
+ },
+ {
+  "name": "m2_name_l_1",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   49.9,
+   94.0,
+   99.5
+  ],
+  "out": [
+   0,
+   1,
+   0
+  ],
+  "step": "plates",
+  "optional": false
+ },
+ {
+  "name": "m2_name_l_2",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -49.9,
+   94.0,
+   99.5
+  ],
+  "out": [
+   0,
+   1,
+   0
+  ],
+  "step": "plates",
+  "optional": false
+ },
+ {
+  "name": "m2_name_r_1",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -49.9,
+   -94.0,
+   99.5
+  ],
+  "out": [
+   0,
+   -1,
+   0
+  ],
+  "step": "plates",
+  "optional": false
+ },
+ {
+  "name": "m2_name_r_2",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   49.9,
+   -94.0,
+   99.5
+  ],
+  "out": [
+   0,
+   -1,
+   0
+  ],
+  "step": "plates",
+  "optional": false
+ },
+ {
+  "name": "m2_model_1",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -105.4,
+   57.16,
+   101.0
+  ],
+  "out": [
+   -1,
+   0,
+   0
+  ],
+  "step": "plates",
+  "optional": false
+ },
+ {
+  "name": "m2_model_2",
+  "kind": "m2cs",
+  "length": 6,
+  "seat": [
+   -105.4,
+   -57.16,
+   101.0
+  ],
+  "out": [
+   -1,
+   0,
+   0
+  ],
+  "step": "plates",
+  "optional": false
+ }
+]

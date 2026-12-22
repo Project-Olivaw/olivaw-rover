@@ -1,5 +1,6 @@
 """The robot's CAD, in code. Reads ../params.toml and writes the assembly STEP, one STEP and one
-STL per printed part, and CAD_REPORT.md. Run ./cad.sh.
+STL per printed part, the Pathfinder shell (shell/, its own STEP and STL folders and assembly) and
+CAD_REPORT.md. Run ./cad.sh.
 
 Every component gets a name the manual can select: chassis_1, wheel_fl ... Bought parts are the
 makerkit library's detailed models (refs.py), named with a prefix (ref_, pcb_, bat_); each reaches the
@@ -59,6 +60,9 @@ def export_parts():
 
 
 def main():
+    from shell import checks as shell_checks     # here, so tools that only need PRINTED skip fonttools
+    from shell import export as shell_export
+    from shell import report as shell_report
     check_only = "--check" in sys.argv        # run the checks, write nothing (scripts/verify.sh)
     if not check_only:
         export_parts()
@@ -70,15 +74,21 @@ def main():
     bought = refs.bought()
     for inst, b in bought.items():
         b.add_to(asm, inst)
-    report, problems = checks.run(PRINTED, COUNT, solids, bought)
+    report, problems, balance = checks.run(PRINTED, COUNT, solids, bought)
+    res, shell_problems = shell_checks.run(solids, bought, balance, PRINTED["astra_cradle"][0].val())
+    report += shell_report.lines(res, shell_report.with_shell(balance, res), shell_problems)
+    problems += shell_problems
+    if P["shell"]["fitted"]:                   # the variant switch: the assembly carries the shell
+        shell_export.add_to(asm)
     text = "\n".join(report) + "\n"
     if check_only:
         if (HERE / "CAD_REPORT.md").read_text() != text:
             problems.append("CAD_REPORT.md is stale: run hardware/cad/cad.sh")
     else:
         asm.export(str(HERE / f"{P['robot']['slug']}-assembly.step"))
+        shell_export.write(HERE, P["robot"]["slug"])
         (HERE / "CAD_REPORT.md").write_text(text)
-    print("\n".join(report[-7:]))
+    print("\n".join(report[-14:]))
     if problems:
         sys.exit("CAD checks failed:\n" + "\n".join(problems))
 

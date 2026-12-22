@@ -12,6 +12,7 @@ from shell.geom import BULK_X0, BULK_X1, MAST_XY, SH_IN, SH_OUT, box, cut, fuse,
 from shell.marks import MODEL_ZC, model_plate
 from shell.sides import RAIL_SCREW
 from shell.top import REAR_SCREW
+from shell.voice import buzzer_grille, buzzer_ring
 
 THICK = BULK_X1 - BULK_X0
 TOP_Z = 166.0
@@ -38,8 +39,8 @@ def bulkhead():
     plate = cq.Solid.extrudeLinear(cq.Face.makeFromWires(w), cq.Vector(THICK, 0, 0))
     plate = cq.Workplane().add(plate).faces("<X").edges().chamfer(0.8).val()     # the back face's edges
     lips = [box(BULK_X1 - 0.01, -92.0, y0, y1, CH_Z0 - 4.0, CH_Z0 - 0.2) for y0, y1 in LIPS]
-    body = fuse([plate, *lips])
-    cuts = []
+    body = fuse([plate, *lips, buzzer_ring()])
+    cuts = buzzer_grille()                                     # knock-outs: a 0.4 mm skin on the back face
     for s in (1, -1):
         cuts.append(cq.Solid.makeCylinder(SWITCH_HOLE / 2, 10.0, cq.Vector(BULK_X0 - 1, s * SWITCH_Y, SWITCH_Z), cq.Vector(1, 0, 0)))
     for z in SLOTS:

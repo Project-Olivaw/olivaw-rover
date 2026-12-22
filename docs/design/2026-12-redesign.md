@@ -284,7 +284,8 @@ shadow and 49 mm of height for a look.
 
 ### The parts
 
-21 designs, 28 printed pieces (23 without the light bar and its lenses), all in
+22 designs, 29 printed pieces (23 without the two options: the light bar with its lenses, and the
+voice pod), all in
 `hardware/cad/shell/` and written by `cad.sh` to `hardware/cad/step/shell/` and
 `hardware/cad/stl/shell/` (each STL lies as it prints). The print list, spools, orientations and
 masses are in `hardware/cad/CAD_REPORT.md` and `hardware/bom.md`; the assembly steps are chapter E
@@ -302,14 +303,15 @@ of the manual.
 | step 1 to 3, crown | white PLA+ | two M3 x 8 each into inserts in the spines |
 | bulkhead | white Rapid PETG | lips under the chassis, six M3 x 8 into inserts |
 | mast, beacon | black PETG, yellow matte PLA | a socket in the left rail |
-| light bar, four lenses (optional) | black PETG, yellow matte PLA | the crown's two front screws (M3 x 14) |
+| light bar, four lenses (optional) | black PETG, yellow matte PLA | the crown's two front screws (M3 x 16) |
+| voice pod (optional): the speaker's sealed back cavity | black PETG | two M3 x 20 up through the right rail's rear block into inserts |
 
 Walls are 2.4 mm where a part carries load (rails, spines, glacis, bulkhead) and 2.0 mm for the
 covers (steps, crown, hatches). Panel lines are 1.2 mm V grooves (45 degree flanks print face down
 without support), the bulkhead's and the spines' outer edges are chamfered 0.8 mm, the plates have cut
 corners. Fasteners: 22 M3 button heads (two of them, M3 x 20, replace the front posts' M3 x 8),
 18 M3 heat-set inserts, 2 M3 nuts and 18 M2 countersunk, all from the owned kits; 4 of the inserts
-go into the frame's new bosses.
+go into the frame's new bosses. The voice pod adds two M3 x 20 and two inserts.
 
 **The frame changes, all harmless on the bare robot.** Two M3 holes in the chassis for the nose,
 two insert bosses on the upper deck for the spines' feet, two rear blocks on the upper deck with
@@ -334,8 +336,33 @@ stays buildable and is the default). The order:
    `cd sim && uv run rover codegen && uv run rover fixtures`, then `hardware/cad/cad.sh`, then
    `scripts/verify.sh`. Nothing in the firmware or the fixtures depends on the shell; `cad.sh`
    puts the shell into the assembly STEP (the manual's and the README's pictures follow it).
-3. Identify again with the shell on: it adds 291 g (14 % of the robot), and the motors' time
+3. Identify again with the shell on: it adds 282 to 304 g (14 to 15 % of the robot), and the motors' time
    constant `[measure]` may move with it.
+
+### The droid voice (reserved, optional)
+
+Added on 21 December at the owner's request, while the `olivaw-voice` kit is built elsewhere.
+Nothing depends on it, and the plain shell stays complete without it (`hardware/cad/shell/voice.py`):
+
+- **Buzzer.** A ring on the bulkhead's inner face, low on the right beside the power switch
+  (y = -54, z = 97 mm), holds a passive buzzer about 12 mm round `[measure]`, or the buzzer of a
+  KY-006 board (about 18.5 x 15 mm `[measure]`; the board fits behind the ring, above the chassis).
+  It sounds out through seven 2 mm holes that are a **knock-out**: they stop 0.4 mm short of the
+  back face (the first two layers), so a bulkhead without a buzzer shows no holes. Push a pin through.
+- **Speaker pod**, a separate optional part in black PETG on the right rear shoulder, opposite the
+  mast. A sealed box with 1.6 mm walls (4 perimeters), its open bottom sealed on the shoulder with
+  0.5 mm foam tape `[measure]`: **16.2 cm3** of back cavity behind a 1 W 8 ohm "1020" micro speaker
+  `[measure]`, which fires sideways through a 5.5 mm port. Two M3 x 20 come up through the right
+  rail's rear block into inserts in the pod's two bosses (fit the pod before the rail goes on).
+  Without the pod those two holes are closed by 0.6 mm at the shoulder (knock-outs: drill them with
+  3.4 mm). The bosses hang from the walls as 45 degree corbels, so the pod prints top down without
+  supports. The speaker's wire goes through a 3 mm hole in the inner wall (glue it shut) into the
+  right spine's connector window.
+- **Amplifier.** A Mini PAM8403 board (about 22 x 18 mm `[measure]`) on foam tape under the upper
+  deck, over the 5 V converter, 27 mm or more from the motor drivers and the motor wire slots.
+- **Checked** like every other part: no interference (the three bought voice parts are drawn as
+  blocks and checked against the frame and the shell), the cavity between 15 and 20 cm3, the bed,
+  overhangs, one piece, and the mass, below.
 
 ### What changed from the concept
 
@@ -372,13 +399,14 @@ All in `hardware/cad/CAD_REPORT.md`, run by `cad.sh` and `scripts/verify.sh`:
 | Lidar scan plane, z = 188.8 mm | clear; highest part the light bar at 183.6 mm, then the beacon at 183.5 |
 | Camera view, 66.1 x 49.5 degrees `[measure]`, at 0, 10, 20 degrees | clear |
 | Bed | every part as it prints; the longest is a side rail, 200 mm |
-| Supports | none: the biggest face looking down steeper than 44 degrees is 27 mm2, a screw seat |
+| Supports | none: the biggest face looking down steeper than 44 degrees is 28 mm2 (the voice pod's port; a round 5.5 mm hole) |
 | Jetson headroom over today's model | 15.2 mm at the closest point (a step boss on the right spine); the steps' undersides 17.4 to 29.4 mm |
 | Jetson air | in 1468 mm2 (the two gaps between the steps), out 6510 mm2 (gills, connector window, bulkhead slots); a 40 mm fan is 1257 |
 | Battery removal | both packs come out with the hatch off |
 | Letters | capitals 7.0 and 6.0 mm, strokes 0.8 mm or more |
-| Mass | 263 g printed, 28 g of screws and inserts: 291 g, 14.3 % of the bare robot's 2033 g (budget 15 %); 13.9 % without the light bar |
-| Balance with the shell | 2324 g, centre of mass z = 92.0 mm (88.8 bare), tip-over 45 / 34 degrees |
+| Mass | with both options 272 g printed, 32 g of screws and inserts: 304 g, 15.0 % of the bare robot's 2033 g (budget 15 %, 305 g); without options 282 g (13.9 %), light bar alone 291 g, voice pod alone 295 g |
+| Voice | back cavity 16.2 cm3 (15 to 20); speaker, buzzer and amplifier clear of every part |
+| Balance with the shell | 2337 g with both options, centre of mass z = 92.1 mm (88.8 bare), tip-over 45 / 34 degrees |
 | Drive, 11.1 V | turning on the spot 26 % of stall (22 % bare), a 15 degree ramp 12 % |
 
 ### Open points
@@ -389,18 +417,24 @@ All in `hardware/cad/CAD_REPORT.md`, run by `cad.sh` and `scripts/verify.sh`:
    lowering `max_speed_mm_s`, living with a saturated top end, or the 96 mm wheels of stage A.
 2. **The Orin Nano Super** `[measure]`: its height, its fan and where the fan blows. The shell keeps
    15.2 mm over today's Jetson model and a connector window on the right.
-3. **Screw lengths** in the owned kits `[measure]`, M3 x 14 and M3 x 20 above all; the M2 pilot
+3. **Screw lengths** in the owned kits `[measure]`, M3 x 16 and M3 x 20 above all; the M2 pilot
    size (1.6 mm) wants a test print in PLA+ and PETG.
 4. **The hatch latch** (a 3 mm leaf, 1.5 mm nose): print one hatch and one rail first and try it.
 5. **Orange caps on orange wheels.** Today's wheels print in orange PLA+, so the caps read as part
    of the wheel; black wheels would set them off. A spool choice, not a design change.
 6. **Not sliced.** The supports check is geometric; slice each part before printing.
+7. **Both options together sit at the mass budget's edge** (304 g against 305 g). Weigh the printed
+   parts: if the real shell is heavier, fit one option, not both.
+8. **The voice parts** `[measure]`: the buzzer's diameter (the ring is 12.4 mm inside), the 1020
+   speaker's size (the rails are 10.4 mm apart, 20 mm long), the PAM8403's height under the deck
+   (5.5 mm allowed) and whether the foam tape seals the pod. Its electronics, pins and sounds come
+   from the `olivaw-voice` kit.
 
 ## Not verified
 
 - Stage B: nothing printed or weighed. Masses come from volume, density and a share of solid
   (`shell/parts.py`); screw masses from steel and brass. The fits (latch, pilot holes, insert
-  bosses, the glacis groove) have not been tried. The pack sizes, the camera's view and the
+  bosses, the glacis groove, the voice pod's seal) have not been tried. The pack sizes, the camera's view and the
   Jetson's height are published or assumed values.
 - Stage A: massing models only: no bosses, inserts, ribs, fillets or screws yet. Masses are volume times
   density times an assumed share of solid; the real parts get weighed.

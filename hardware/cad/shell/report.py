@@ -29,7 +29,7 @@ def drive_margins(mass_g):
 
 
 def with_shell(balance, res):
-    """Mass, centre of mass and tip-over with the shell fitted (light bar on)."""
+    """Mass, centre of mass and tip-over with the shell fitted (both options on)."""
     items = [(s.Center(), m) for _, s, m in balance["items"]]
     P_ = parts()
     for inst, name, s in res["shell"]:
@@ -79,7 +79,9 @@ def lines(res, ws, problems):
             "  bottom layers, 15 % infill (`shell/parts.py`); the screws are estimated from steel and brass.",
             f"- Shell: {printed:.0f} g printed and {res['fast_g']:.0f} g of screws, inserts and nuts: **{res['with_bar']:.0f} g**,"
             f" {res['with_bar'] / bare:.1%} of the bare robot ({bare:.0f} g; budget {SH['mass_budget_share']:.0%}, {budget:.0f} g).",
-            f"  Without the optional light bar and lenses: {res['without']:.0f} g, {res['without'] / bare:.1%}.",
+            "  That is with both options; without them {:.0f} g ({:.1%}), the light bar alone {:.0f} g ({:.1%}),"
+            " the voice pod alone {:.0f} g ({:.1%}).".format(*[x for k in ("none", "light bar", "voice")
+                                                               for x in (res["options"][k], res["options"][k] / bare)]),
             f"- With the shell: {ws['total']:.0f} g, centre of mass x = {ws['com'][0]:.1f}, y = {ws['com'][1]:.1f},"
             f" z = {ws['com'][2]:.1f} mm; tip-over {ws['tip'][0]:.0f} deg sideways, {ws['tip'][1]:.0f} deg forwards.",
             f"- Drive at 11.1 V (seller table `[measure]`), bare / with the shell: turning on the spot"
@@ -107,5 +109,8 @@ def lines(res, ws, problems):
                 f" (gills {v['gills']:.0f}, connector window {v['window']:.0f}, bulkhead slots {v['slots']:.0f}); a 40 mm fan is 1257 mm2.",
                 f"- Each battery comes out with its hatch off: lift it {BAT_LIFT_Z - res['bat_z0']:.0f} mm, slide it {BAT_BACK:.0f} mm back"
                 f" and {BAT_OUT:.1f} mm out, lift it over the shoulder and take it out sideways (battery size `[measure]`).",
-                "- Letters: capitals 7.0 and 6.0 mm, no stroke under 0.8 mm (every glyph survives 0.4 mm off each side)."]
+                "- Letters: capitals 7.0 and 6.0 mm, no stroke under 0.8 mm (every glyph survives 0.4 mm off each side).",
+                f"- Voice (optional): the speaker's back cavity is {res['cavity']:.1f} cm3 (15 to 20 asked), walls 1.6 mm, a"
+                " 5.5 mm port; speaker, buzzer and PAM8403 (sizes `[measure]`) clear of every part. Without the pod the"
+                " rail's screw holes and the bulkhead's grille stay closed (knock-outs)."]
     return out

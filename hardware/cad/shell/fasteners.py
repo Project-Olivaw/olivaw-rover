@@ -8,7 +8,7 @@ import math
 import cadquery as cq
 from layout import NOSE_SCREWS, SPINE_BOSSES, UP_Z0
 
-from shell import marks, rear, sides, top, wheel
+from shell import marks, rear, sides, top, voice, wheel
 from shell.geom import BULK_X0, STEP_TOP, C
 
 MASS_G = {"m3": lambda length: 0.25 + 0.0555 * length,     # button head plus shank
@@ -34,7 +34,7 @@ def _plate_screws(kind_name, body_info, loc, step, normal):
     return out
 
 
-def fasteners(light_bar=True):
+def fasteners(light_bar=True, voice_pod=True):
     F = []
     for i, (x, y) in enumerate(NOSE_SCREWS, 1):                                      # nose
         F.append(_f(f"m3_nose_{i}", "m3", 12, (x, y, 58.0), UP, "nose"))
@@ -60,7 +60,7 @@ def fasteners(light_bar=True):
         for j, s in enumerate((1, -1), 1):
             long = light_bar and x == top.CROWN_BOSS_X[1]
             seat = (x, s * top.BOSS_Y, top.BAR["z"][1] - 3.0) if long else (x, s * top.BOSS_Y, top.CROWN_Z + C)
-            F.append(_f(f"m3_crown_{i}_{j}", "m3", 14 if long else 8, seat, UP, "light_bar" if long else "crown"))
+            F.append(_f(f"m3_crown_{i}_{j}", "m3", 16 if long else 8, seat, UP, "light_bar" if long else "crown"))
             F.append(_f(f"ins_crown_{i}_{j}", "insert", 0, (x, s * top.BOSS_Y, top.CROWN_Z), DOWN, "spines"))
     loc = wheel.cap_location()
     for k, a in enumerate(wheel.SCREW_DEG, 1):                                       # hub caps
@@ -71,6 +71,10 @@ def fasteners(light_bar=True):
             cx = wheel.AXLE_X
             xx = (x - cx) * sy + sx * cx
             F.append(_f(f"m2_cap_{n}_{k}", "m2cs", 6, (xx, sy * y, z), (0, sy, 0), "caps"))
+    if voice_pod:                                                                    # speaker pod, from below
+        for i, (x, y) in enumerate(voice.BOSSES, 1):
+            F.append(_f(f"m3_voice_{i}", "m3", voice.screw_length(y), (x, y, voice.BLOCK_Z0), DOWN, "voice", optional=True))
+            F.append(_f(f"ins_voice_{i}", "insert", 0, (x, y, voice.sh(y) + voice.FOAM), UP, "voice", optional=True))
     _, _, info = marks.name_plate()
     for s, n in ((1, "l"), (-1, "r")):
         F += _plate_screws(f"m2_name_{n}", info, marks.name_location(s), "plates", (0, s, 0))

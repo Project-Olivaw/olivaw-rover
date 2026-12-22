@@ -15,6 +15,7 @@ mirrored. No magnets, no tools. The opening runs from x = -70 to 80 so a battery
 import cadquery as cq
 from layout import UP_Z1
 
+from shell import voice
 from shell.front import FLANGE_T, POST
 from shell.geom import (BLADE_Y, BLADE_Z, BULK_X1, END, FRONT_X, HATCH, MAST_XY,
                         SH_LEN, SHOULDER, C, T, box, cut, fuse, insert_hole, mirror, poly, prism_yz, shifted, shoulder_v,
@@ -74,7 +75,7 @@ def mast_socket():
 
 def side_rail(side):
     r = side_rail_left()
-    return r.cut(mast_socket()).clean() if side > 0 else mirror(r)
+    return r.cut(mast_socket()).clean() if side > 0 else cut(mirror(r), voice.rail_knockouts())
 
 
 def hatch_left():

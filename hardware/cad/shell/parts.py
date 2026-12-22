@@ -9,7 +9,7 @@ from functools import cache
 import cadquery as cq
 from layout import AXLE_X
 
-from shell import front, marks, rear, sides, top, wheel
+from shell import front, marks, rear, sides, top, voice, wheel
 from shell.front import GB
 from shell.geom import BLADE_Y, MAST_XY, SHOULDER, SPINE, STEP_TOP, C, T, shifted
 
@@ -42,6 +42,7 @@ class ShellPart:
     letters: cq.Shape = None        # raised letters, drawn orange (already fused into `shape`)
     body: cq.Shape = None           # the plate without its letters
     optional: bool = False
+    option: str = ""                # which option an optional part belongs to: "light bar" or "voice"
     extra: dict = field(default_factory=dict)
 
 
@@ -109,15 +110,18 @@ def parts():
                            _plane((0, 0, top.CROWN_Z + C), (0, 0, -1)), "top face down", "none", "crown round the lidar")
     P["light_bar"] = ShellPart(top.light_bar(), "PETG", "black PETG", FILL_SOLID, [("shell_light_bar_1", IDENT)],
                                _plane((0, 0, top.BAR["z"][1]), (0, 0, -1)), "top face down", "none (the screw seats bridge)",
-                               "light bar over the camera (optional)", optional=True)
+                               "light bar over the camera (optional)", optional=True, option="light bar")
     lx = top.BAR["x"][1] + 0.6
     P["lens"] = ShellPart(top.lens(0.0), "PLA", "yellow matte PLA", 1.0,
                           [(f"shell_lens_{i}", cq.Location(cq.Vector(0, y, 0))) for i, y in enumerate(top.LENS["y"], 1)],
                           _plane((lx, 0, 0), (-1, 0, 0), xdir=(0, 1, 0)), "front face down", "none",
-                          "lamp lens, pressed in (optional)", optional=True)
+                          "lamp lens, pressed in (optional)", optional=True, option="light bar")
     P["bulkhead"] = ShellPart(rear.bulkhead(), "PETG", "white Rapid PETG", plate_fill(T), [("shell_bulkhead_1", IDENT)],
                               _plane((rear.BULK_X0, 0, 100.0), (1, 0, 0), xdir=(0, 1, 0)), "back face down", "none",
                               "rear bulkhead: switches, exhaust, model plate")
+    P["voice_pod"] = ShellPart(voice.pod(), "PETG", "black PETG", 1.0, [("shell_voice_pod_1", IDENT)],
+                               _plane((0, 0, voice.TOP), (0, 0, -1)), "top face down", "none",
+                               "speaker pod: sealed back cavity, 5.5 mm port (optional)", optional=True, option="voice")
     mx, my = MAST_XY
     P["mast"] = ShellPart(rear.mast(), "PETG", "black PETG", 1.0, [("shell_mast_1", IDENT)],
                           _plane((mx, my - rear.MAST_D / 2 + 0.4, 140.0), (0, 1, 0), xdir=(0, 0, 1)), "lying on its flat",
@@ -136,10 +140,11 @@ def print_shape(p):
 
 
 def placed(include_optional=True):
-    """[(instance, part name, shape in the robot frame)]; lettered plates give body and letters."""
+    """[(instance, part name, shape in the robot frame)]; lettered plates give body and letters.
+    include_optional: True (all), False (none) or a set of option names."""
     out = []
     for name, p in parts().items():
-        if p.optional and not include_optional:
+        if p.optional and (include_optional is False or (include_optional is not True and p.option not in include_optional)):
             continue
         for inst, loc in p.places:
             if p.letters is not None:

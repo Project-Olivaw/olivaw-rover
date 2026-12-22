@@ -104,9 +104,24 @@ sliced yet). 0.2 mm layers.
 | `mast_tip` | 1 | PLA matte yellow | Top down |
 | `light_bar` (optional) | 1 | PETG black | Top face down |
 | `lens` (optional) | 4 | PLA matte yellow | Front face down; press into the light bar |
+| `voice_pod` (optional) | 1 | PETG black | Top face down. Only for the droid voice, below |
 
-About 263 g of filament for the shell and 28 g of screws: 291 g, 14 % of the robot
-([`cad/CAD_REPORT.md`](cad/CAD_REPORT.md)).
+About 272 g of filament and 32 g of screws with both options: 304 g, 15.0 % of the robot, at the
+edge of the 15 % budget; 282 g (13.9 %) without the options, 291 g with the light bar alone, 294 g
+with the voice pod alone ([`cad/CAD_REPORT.md`](cad/CAD_REPORT.md)).
+
+### Droid voice (optional; reserved in the shell, nothing depends on it)
+
+The shell keeps room for a voice; the electronics and the sounds come from the `olivaw-voice` kit,
+which is not part of this repository. Without these parts the plain shell is complete: the
+bulkhead's buzzer grille and the right rail's two screw holes are knock-outs, closed by a skin.
+
+| Part | Qty | Where |
+| --- | --- | --- |
+| Passive buzzer, about 12 mm round `[measure]`, or a KY-006 board (about 18.5 x 15 mm `[measure]`) | 1 | Ring on the bulkhead's inner face, low on the right beside the power switch; push a pin through the seven grille holes first |
+| Micro speaker "1020", 1 W 8 ohm, about 20 x 10 x 4 mm `[measure]` | 1 | Glued into the frame in `voice_pod`, firing sideways through the 5.5 mm port; back cavity 16.3 cm3 |
+| Mini PAM8403 amplifier board, about 22 x 18 mm `[measure]` | 1 | Foam tape under the upper deck, over the 5 V converter, away from the motor drivers and wires |
+| Double-sided foam tape, about 0.5 mm `[measure]` | a strip | Seals the pod's rim on the right rail's shoulder |
 
 ## Fasteners
 
@@ -129,11 +144,13 @@ print first.
 | --- | --- | --- |
 | M3 x 8 button head | 16 | Spines' feet 2, bulkhead 6, steps 6, crown 2 (4 without the light bar) |
 | M3 x 12 button head | 2 | Nose, from the top of the chassis into nuts |
-| M3 x 14 button head | 2 | Light bar and crown together (optional) |
+| M3 x 16 button head | 2 | Light bar and crown together (optional) |
 | M3 x 20 button head | 2 | Front posts' top screws: deck, glacis flange and side rail; they replace two of the M3 x 8 |
 | M3 nut | 2 | Nose |
 | M3 heat-set insert, 4.6 x 5.7 mm | 18 | Upper deck 4 (spines' feet, bulkhead), spines 12, side rails 2 |
 | M2 x 6 countersunk | 18 | Hub caps 12, name and model plates 6 |
+| M3 x 20 button head | 2 more | Voice pod (optional): up through the right rail's rear block |
+| M3 heat-set insert | 2 more | Voice pod (optional): its two bosses |
 
 ## Power budget
 

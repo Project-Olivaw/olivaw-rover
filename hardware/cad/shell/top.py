@@ -16,7 +16,7 @@ import cadquery as cq
 from layout import SHELL_BOSS_H, SPINE_BOSSES, UP_Z1
 
 from shell.geom import (CROWN_Z, SPINE, SPINE_Y0, SPINE_Y1, SPINE_Z0, STEP_TOP, STEPS_X, C, T, box, cut, fuse,
-                        insert_hole, mirror, vgroove,
+                        INSERT_L, insert_hole, mirror, vgroove,
                         poly, prism_xz, prism_yz, spine_v, spine_y)
 
 FLAP = 6.0                      # the flaps drop this far, at 45 degrees
@@ -67,7 +67,8 @@ def spine_left(window=False):
     cuts = [insert_hole((x, BOSS_Y, z), (0, 0, -1)) for x, z in
             [(STEP_BOSS_X[0], s1 - C), (STEP_BOSS_X[1], s2 - C), (STEP_BOSS_X[2], s3 - C)]
             + [(x, CROWN_Z) for x in CROWN_BOSS_X]]
-    cuts.append(insert_hole(REAR_SCREW, (1, 0, 0)))
+    cuts += [cq.Solid.makeCylinder(1.7, 4.0, cq.Vector(x, BOSS_Y, CROWN_Z - INSERT_L - 4.0 + 0.01)) for x in CROWN_BOSS_X]
+    cuts.append(insert_hole(REAR_SCREW, (1, 0, 0)))                 # room under the crown inserts for M3 x 16
     cuts.append(cq.Solid.makeCylinder(1.7, 10.0, cq.Vector(*SPINE_BOSSES[0], fz - 1.0)))
     if window:
         wx0, wx1, wz = WINDOW
@@ -117,7 +118,7 @@ def crown():
 
 
 def light_bar():
-    """Arms, cross bar and risers; lens pockets in the front face; counterbores for two M3 x 14."""
+    """Arms, cross bar and risers; lens pockets in the front face; counterbores for two M3 x 16."""
     (x0, x1), (y0, y1), (z0, z1) = BAR["x"], BAR["y"], BAR["z"]
     parts = []
     for s in (1, -1):

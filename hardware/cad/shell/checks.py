@@ -5,7 +5,8 @@
 - nothing within 4 mm of the lidar scan plane; nothing in the camera's view at 0, 10 and 20 degrees;
 - every part fits the bed as it prints; jetson_headroom_mm free over the Jetson; vents against a 40 mm fan;
 - a battery comes out through its hatch; letters at least 6 mm tall with strokes of 0.8 mm or more;
-- the shell's mass (printed parts and its screws) under mass_budget_share of the bare robot."""
+- the shell's mass (printed parts and its screws) under mass_budget_share of the bare robot;
+- the optional voice: the speaker's back cavity 15 to 20 cm3, its bought parts clear of everything."""
 import math
 
 import cadquery as cq
@@ -13,7 +14,7 @@ import refs
 from layout import AXLE_X, ASTRA_PIVOT_Z, ASTRA_X, BED_MM, SCAN_Z, WHEEL_W, WHEEL_Y, WHEEL_R
 
 from shell import fasteners as fa
-from shell import marks, top
+from shell import marks, top, voice
 from shell.geom import SH, SH_IN, STEP_TOP, STEPS_X, C, T, spine_y
 from shell.glyphs import outline
 from shell.parts import parts, placed, print_shape
@@ -134,6 +135,12 @@ def run(frame, bought, balance, cradle):
     shell = placed()
     mech = [(n, s) for n, s, _ in frame] + [(n, b.shape) for n, b in bought.items()]
     hits = []
+    for vn, vs in voice.references().items():            # the voice's bought parts against the robot
+        for n, m in mech:
+            v = _hit(vs, m)
+            if v > TOUCH_MM3:
+                hits.append(f"{vn} and {n}: {v:.0f} mm3")
+    mech += list(voice.references().items())
     for inst, _, s in shell:
         for n, m in mech:
             v = _hit(s, m)
@@ -230,17 +237,23 @@ def run(frame, bought, balance, cradle):
     from layout import DENSITY_G_CM3
     printed_g = {name: sum(1 for _ in p.places) * p.shape.Volume() / 1000 * DENSITY_G_CM3[p.material] * p.fill
                  for name, p in P.items()}
-    F = fa.fasteners(light_bar=True)
-    F0 = fa.fasteners(light_bar=False)
+    F = fa.fasteners(light_bar=True, voice_pod=True)
     bare = balance["total"]
     budget = SH["mass_budget_share"] * bare
-    optional = sum(g for n, g in printed_g.items() if P[n].optional)
-    with_bar = sum(printed_g.values()) + fa.mass_g(F)
-    without = with_bar - optional - fa.mass_g(F) + fa.mass_g(F0)
+
+    def weigh(opts):
+        printed = sum(g for n, g in printed_g.items() if not P[n].optional or P[n].option in opts)
+        return printed + fa.mass_g(fa.fasteners(light_bar="light bar" in opts, voice_pod="voice" in opts))
+    options = {k: weigh(o) for k, o in (("none", ()), ("light bar", ("light bar",)), ("voice", ("voice",)),
+                                         ("both", ("light bar", "voice")))}
+    with_bar, without = options["both"], options["none"]
     if with_bar > budget:
-        problems.append(f"the shell weighs {with_bar:.0f} g, over its budget of {budget:.0f} g")
+        problems.append(f"the shell with both options weighs {with_bar:.0f} g, over its budget of {budget:.0f} g")
+    cavity = voice.cavity_cm3(P["voice_pod"].shape)
+    if not 15.0 <= cavity <= 20.0:
+        problems.append(f"the speaker's back cavity is {cavity:.1f} cm3, not 15 to 20")
 
     res = dict(hits=hits, tyre=tyre, highest=highest, fov=fov, beds=beds, hang=hang, jet_top=jet.zmax, above_jet=above, vents=v,
                battery=bat, bat_z0=bat_z0, thin=thin, printed_g=printed_g, fast=F, fast_g=fa.mass_g(F), with_bar=with_bar,
-               without=without, bare=bare, budget=budget, shell=shell)
+               without=without, options=options, cavity=cavity, bare=bare, budget=budget, shell=shell)
     return res, problems

@@ -648,7 +648,7 @@
  {
   "name": "m3_crown_2_1",
   "kind": "m3",
-  "length": 14,
+  "length": 16,
   "seat": [
    56.0,
    41.5,
@@ -682,7 +682,7 @@
  {
   "name": "m3_crown_2_2",
   "kind": "m3",
-  "length": 14,
+  "length": 16,
   "seat": [
    56.0,
    -41.5,
@@ -916,6 +916,74 @@
   ],
   "step": "caps",
   "optional": false
+ },
+ {
+  "name": "m3_voice_1",
+  "kind": "m3",
+  "length": 20,
+  "seat": [
+   -96.0,
+   -76.0,
+   100.0
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "voice",
+  "optional": true
+ },
+ {
+  "name": "ins_voice_1",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -96.0,
+   -76.0,
+   112.77
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "voice",
+  "optional": true
+ },
+ {
+  "name": "m3_voice_2",
+  "kind": "m3",
+  "length": 20,
+  "seat": [
+   -86.0,
+   -70.0,
+   100.0
+  ],
+  "out": [
+   0,
+   0,
+   -1
+  ],
+  "step": "voice",
+  "optional": true
+ },
+ {
+  "name": "ins_voice_2",
+  "kind": "insert",
+  "length": 0,
+  "seat": [
+   -86.0,
+   -70.0,
+   114.74
+  ],
+  "out": [
+   0,
+   0,
+   1
+  ],
+  "step": "voice",
+  "optional": true
  },
  {
   "name": "m2_name_l_1",

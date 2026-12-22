@@ -3,11 +3,12 @@ antenna mast on the left rear shoulder (black PETG, a yellow tip).
 
 Bulkhead: two lips hook under the chassis' rear edge, two M3 x 10 go from behind into the upper
 deck's rear blocks (printed.BULK_BLOCKS), and four more hold the spines and the side rails. Holes
-let the power switches through, three slots let the Jetson's air out, the model plate sits on the
-back. It prints back face down; lips and nothing else rise from it."""
+let the power switches through, three slots let the Jetson's air out, a honeycomb over the rear
+motor driver, yellow chevron inlays beside the switches, the model plate on the back. It prints back face down; lips and nothing else rise from it."""
 import cadquery as cq
 from layout import BULK_BLOCKS, CH_Z0, SWITCH_Y, SWITCH_Z, UP_Z0
 
+from shell import livery
 from shell.geom import BULK_X0, BULK_X1, MAST_XY, SH_IN, SH_OUT, box, cut, fuse, spine_y, vgroove
 from shell.marks import MODEL_ZC, model_plate
 from shell.sides import RAIL_SCREW
@@ -20,7 +21,6 @@ DECK_SCREWS = [(y, UP_Z0 + 4.0) for y in BULK_BLOCKS]   # (y, z) into the upper 
 LIPS = [(4.0, 18.0), (-18.0, -4.0)]
 SWITCH_HOLE = 25.0
 SLOTS = [128.0, 137.0, 146.0]                         # bottoms of the three exhaust slots, 60 x 6 mm
-GRILLE = [64.0, 70.0, 76.0, 82.0]                     # four slots 68 x 3.5 mm over the rear motor driver
 MAST_D, MAST_TOP, TIP_H = 6.0, 177.0, 6.5
 PANEL_LINES = [(-74.0, 74.0, 90.0), (-44.0, 44.0, 122.0)]   # (y0, y1, z): over the grille, under the slots
 
@@ -47,8 +47,7 @@ def bulkhead():
         cuts.append(box(BULK_X0 - 1, BULK_X1 + 1, -30.0, 30.0, z, z + 6.0))
     for y0, y1, z in PANEL_LINES:
         cuts.append(vgroove((BULK_X0, y0, z), (BULK_X0, y1, z), (-1, 0, 0)))
-    for z in GRILLE:
-        cuts.append(box(BULK_X0 - 1, BULK_X1 + 1, -34.0, 34.0, z, z + 3.5))
+    cuts += livery.bulkhead_cuts()                             # honeycomb over the rear driver, chevron pockets
     holes = list(DECK_SCREWS) + [(s * RAIL_SCREW[1], RAIL_SCREW[2]) for s in (1, -1)] + \
         [(s * REAR_SCREW[1], REAR_SCREW[2]) for s in (1, -1)]
     for y, z in holes:

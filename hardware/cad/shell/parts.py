@@ -9,7 +9,7 @@ from functools import cache
 import cadquery as cq
 from layout import AXLE_X
 
-from shell import front, marks, rear, sides, top, voice, wheel
+from shell import front, livery, marks, rear, sides, top, voice, wheel
 from shell.front import GB
 from shell.geom import BLADE_Y, MAST_XY, SHOULDER, SPINE, STEP_TOP, C, T, shifted
 
@@ -81,6 +81,14 @@ def parts():
     P["glacis_r"] = ShellPart(front.glacis(-1), "PLA", "white PLA+", plate_fill(T), [("shell_glacis_r", IDENT)], _mirror_plane(gl),
                               "outer face down", "none", "glacis, right half")
     for s, n in ((1, "l"), (-1, "r")):
+        o, nb, xb = livery.stripe_bed(s)
+        P[f"stripe_{n}"] = ShellPart(livery.stripe(s), "PLA", "orange PLA+", 1.0, [(f"shell_stripe_{n}", IDENT)],
+                                     _plane(o.toTuple(), nb.toTuple(), xdir=xb.toTuple()), "outer face down", "none",
+                                     "livery stripe on the glacis, glued on")
+    P["hazard"] = ShellPart(livery.chevron_inlay(), "PLA", "yellow matte PLA", 1.0, livery.chevron_places(),
+                            _plane((rear.BULK_X0, 0, 0), (1, 0, 0), xdir=(0, 1, 0)), "back face down", "none",
+                            "hazard chevron, pressed into the bulkhead")
+    for s, n in ((1, "l"), (-1, "r")):
         P[f"side_rail_{n}"] = ShellPart(sides.side_rail(s), "PETG", "white Rapid PETG", FILL_RAIL, [(f"shell_rail_{n}", IDENT)],
                                         _plane((0, s * BLADE_Y[1], 100.0), (0, -s, 0)), "on the blade's outer face",
                                         "none (end shoulders lean 18 degrees)", "name blade, end shoulders, mounts")
@@ -123,9 +131,9 @@ def parts():
                                _plane((0, 0, voice.TOP), (0, 0, -1)), "top face down", "none",
                                "speaker pod: sealed back cavity, 5.5 mm port (optional)", optional=True, option="voice")
     mx, my = MAST_XY
-    P["mast"] = ShellPart(rear.mast(), "PETG", "black PETG", 1.0, [("shell_mast_1", IDENT)],
+    P["mast"] = ShellPart(rear.mast(), "TPU", "black TPU 95A", 1.0, [("shell_mast_1", IDENT)],
                           _plane((mx, my - rear.MAST_D / 2 + 0.4, 140.0), (0, 1, 0), xdir=(0, 0, 1)), "lying on its flat",
-                          "none", "antenna mast, under the scan plane")
+                          "none", "antenna mast: flexible TPU whip, under the scan plane")
     P["mast_tip"] = ShellPart(rear.mast_tip(), "PLA", "yellow matte PLA", FILL_SOLID, [("shell_mast_tip_1", IDENT)],
                               _plane((mx, my, rear.MAST_TOP + rear.TIP_H), (0, 0, -1)), "top down, socket up", "none",
                               "beacon on the mast")

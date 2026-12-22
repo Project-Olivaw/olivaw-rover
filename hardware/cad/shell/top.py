@@ -27,6 +27,7 @@ CROWN_CUT = (12.0, 30.5)        # the lidar's opening: from this x forwards, thi
 STEP_BOSS_X = [-14.0, -47.0, -97.0]   # step 3's boss sits behind the Jetson: 15 mm headroom over it
 CROWN_BOSS_X = [20.0, 56.0]
 BOSS_Y = 41.5                   # screw line of steps and crown, both sides
+PANEL_Y = 35.0                  # the panel lines along the steps and the crown
 PANEL_Z = 160.0                 # the spines' panel line, over the gills and the window
 GILLS_X = [-80.0, -56.0, -32.0, -8.0]
 WINDOW = (-95.0, 10.0, 154.0)   # right spine: x0, x1, top z of the connector window
@@ -99,7 +100,12 @@ def step(i):
     x0, x1 = STEPS_X[i - 1]
     zt = STEP_TOP[i - 1]
     holes = [cq.Solid.makeCylinder(1.7, 10.0, cq.Vector(STEP_BOSS_X[i - 1], s * BOSS_Y, zt - 5.0)) for s in (1, -1)]
-    return cut(_hat(zt, x0, x1), holes)
+    return cut(_hat(zt, x0, x1), holes + _panel_lines(zt, x0, x1))
+
+
+def _panel_lines(zt, x0, x1):
+    """Two panel lines along the top, over the spines' inner faces: the plates read as armour."""
+    return [vgroove((x0 - 1.0, s * PANEL_Y, zt), (x1 + 1.0, s * PANEL_Y, zt), (0, 0, 1)) for s in (1, -1)]
 
 
 def crown():
@@ -114,7 +120,7 @@ def crown():
     body = fuse([body, *skirt])
     holes = [box(cx, CROWN_X[1] + 5.0, -cy, cy, z0 - 1.0, zt + 1.0)]
     holes += [cq.Solid.makeCylinder(1.7, 10.0, cq.Vector(x, s * BOSS_Y, CROWN_Z - 2.0)) for x in CROWN_BOSS_X for s in (1, -1)]
-    return cut(body, holes)
+    return cut(body, holes + _panel_lines(zt, *CROWN_X))
 
 
 def light_bar():

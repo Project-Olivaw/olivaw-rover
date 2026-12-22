@@ -93,6 +93,7 @@ sliced yet). 0.2 mm layers.
 | `hub_cap` | 4 | PLA+ orange | Back face down |
 | `nose` | 1 | TPU 95A black | Underside down, 3 walls, 10 % gyroid |
 | `glacis_l`, `glacis_r` | 1 + 1 | PLA+ white | Outer face down |
+| `stripe_l`, `stripe_r` | 1 + 1 | PLA+ orange | Outer face down, 1 mm; glued on the glacis halves |
 | `side_rail_l`, `side_rail_r` | 1 + 1 | Rapid PETG white | On the blade's outer face; 200 mm long, the longest part |
 | `hatch_l`, `hatch_r` | 1 + 1 | PLA+ white | Outer face down. Print one hatch and one rail first and try the latch |
 | `name_plate` | 2 | PLA+ white, then PLA+ orange | Face up. **Pause at 2.0 mm** (before layer 11), swap to orange for the letters |
@@ -100,14 +101,15 @@ sliced yet). 0.2 mm layers.
 | `spine_l`, `spine_r` | 1 + 1 | Rapid PETG white | Outer face down |
 | `step_1`, `step_2`, `step_3`, `crown` | 1 each | PLA+ white | Top face down |
 | `bulkhead` | 1 | Rapid PETG white | Back face down |
-| `mast` | 1 | PETG black | Lying on its flat |
+| `mast` | 1 | TPU 95A black | Lying on its flat; a flexible whip |
+| `hazard` | 4 | PLA matte yellow | Back face down, 0.8 mm; pressed into the bulkhead's chevron pockets |
 | `mast_tip` | 1 | PLA matte yellow | Top down |
 | `light_bar` (optional) | 1 | PETG black | Top face down |
 | `lens` (optional) | 4 | PLA matte yellow | Front face down; press into the light bar |
 | `voice_pod` (optional) | 1 | PETG black | Top face down. Only for the droid voice, below |
 
-About 272 g of filament and 32 g of screws with both options: 304 g, 15.0 % of the robot, at the
-edge of the 15 % budget; 282 g (13.9 %) without the options, 291 g with the light bar alone, 294 g
+About 269 g of filament and 32 g of screws with both options: 300 g, 14.8 % of the robot, under
+the 15 % budget (305 g); 278 g (13.7 %) without the options, 288 g with the light bar alone, 291 g
 with the voice pod alone ([`cad/CAD_REPORT.md`](cad/CAD_REPORT.md)).
 
 ### Droid voice (optional; reserved in the shell, nothing depends on it)
@@ -119,7 +121,7 @@ bulkhead's buzzer grille and the right rail's two screw holes are knock-outs, cl
 | Part | Qty | Where |
 | --- | --- | --- |
 | Passive buzzer, about 12 mm round `[measure]`, or a KY-006 board (about 18.5 x 15 mm `[measure]`) | 1 | Ring on the bulkhead's inner face, low on the right beside the power switch; push a pin through the seven grille holes first |
-| Micro speaker "1020", 1 W 8 ohm, about 20 x 10 x 4 mm `[measure]` | 1 | Glued into the frame in `voice_pod`, firing sideways through the 5.5 mm port; back cavity 16.3 cm3 |
+| Micro speaker "1020", 1 W 8 ohm, about 20 x 10 x 4 mm `[measure]` | 1 | Glued into the frame in `voice_pod`, firing sideways through the 5.5 mm port; back cavity 16.1 cm3 |
 | Mini PAM8403 amplifier board, about 22 x 18 mm `[measure]` | 1 | Foam tape under the upper deck, over the 5 V converter, away from the motor drivers and wires |
 | Double-sided foam tape, about 0.5 mm `[measure]` | a strip | Seals the pod's rim on the right rail's shoulder |
 

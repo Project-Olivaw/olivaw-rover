@@ -284,7 +284,7 @@ shadow and 49 mm of height for a look.
 
 ### The parts
 
-22 designs, 29 printed pieces (23 without the two options: the light bar with its lenses, and the
+25 designs, 35 printed pieces (29 without the two options: the light bar with its lenses, and the
 voice pod), all in
 `hardware/cad/shell/` and written by `cad.sh` to `hardware/cad/step/shell/` and
 `hardware/cad/stl/shell/` (each STL lies as it prints). The print list, spools, orientations and
@@ -302,7 +302,8 @@ of the manual.
 | spine, left (gills) and right (connector window) | white Rapid PETG | a foot on an upper-deck boss, the bulkhead |
 | step 1 to 3, crown | white PLA+ | two M3 x 8 each into inserts in the spines |
 | bulkhead | white Rapid PETG | lips under the chassis, six M3 x 8 into inserts |
-| mast, beacon | black PETG, yellow matte PLA | a socket in the left rail |
+| mast, beacon | black TPU 95A (a flexible whip), yellow matte PLA | a socket in the left rail |
+| livery: two glacis stripes, four hazard chevrons | orange PLA+, yellow matte PLA | glued on; pressed into pockets |
 | light bar, four lenses (optional) | black PETG, yellow matte PLA | the crown's two front screws (M3 x 16) |
 | voice pod (optional): the speaker's sealed back cavity | black PETG | two M3 x 20 up through the right rail's rear block into inserts |
 
@@ -336,7 +337,7 @@ stays buildable and is the default). The order:
    `cd sim && uv run rover codegen && uv run rover fixtures`, then `hardware/cad/cad.sh`, then
    `scripts/verify.sh`. Nothing in the firmware or the fixtures depends on the shell; `cad.sh`
    puts the shell into the assembly STEP (the manual's and the README's pictures follow it).
-3. Identify again with the shell on: it adds 282 to 304 g (14 to 15 % of the robot), and the motors' time
+3. Identify again with the shell on: it adds 278 to 300 g (14 to 15 % of the robot), and the motors' time
    constant `[measure]` may move with it.
 
 ### The droid voice (reserved, optional)
@@ -351,7 +352,7 @@ Nothing depends on it, and the plain shell stays complete without it (`hardware/
   back face (the first two layers), so a bulkhead without a buzzer shows no holes. Push a pin through.
 - **Speaker pod**, a separate optional part in black PETG on the right rear shoulder, opposite the
   mast. A sealed box with 1.6 mm walls (4 perimeters), its open bottom sealed on the shoulder with
-  0.5 mm foam tape `[measure]`: **16.2 cm3** of back cavity behind a 1 W 8 ohm "1020" micro speaker
+  0.5 mm foam tape `[measure]`: **16.1 cm3** of back cavity behind a 1 W 8 ohm "1020" micro speaker
   `[measure]`, which fires sideways through a 5.5 mm port. Two M3 x 20 come up through the right
   rail's rear block into inserts in the pod's two bosses (fit the pod before the rail goes on).
   Without the pod those two holes are closed by 0.6 mm at the shoulder (knock-outs: drill them with
@@ -363,6 +364,26 @@ Nothing depends on it, and the plain shell stays complete without it (`hardware/
 - **Checked** like every other part: no interference (the three bought voice parts are drawn as
   blocks and checked against the frame and the shell), the cavity between 15 and 20 cm3, the bed,
   overhangs, one piece, and the mass, below.
+
+### The livery: armour, not boxes (21 December)
+
+After the owner turned down the self-balancer's first shell as "a bunch of squared boxes", the
+Pathfinder got a pass for texture and livery, inside the same checks and mass budget
+(`hardware/cad/shell/livery.py`):
+
+- **Glacis chevron.** An orange PLA+ strip, 1 mm thick, glued on each glacis half; the two meet at
+  the seam as a chevron pointing up the nose.
+- **Stencil numbers.** "R-01" debossed 0.6 mm into each battery hatch, reading from its own side
+  (capitals 8.5 mm, so no letter's pocket is a bridge over 60 mm2 when the hatch prints face down).
+- **Honeycomb.** Three panels of 4.2 mm hex windows over the rear half of each hatch, between the
+  stiffening ribs (the pack shows through; 1.9 g off each hatch), and a honeycomb grille in the
+  bulkhead over the rear motor driver in place of four slots.
+- **Hazard marks.** Two yellow chevrons beside each power switch: 0.8 mm pockets in the bulkhead's
+  back face, filled with yellow matte PLA inlays.
+- **Panel lines** along the steps and the crown; the voice pod is faceted (45 degree chamfers on
+  three top edges, which print without supports); the mast is a **flexible TPU whip**.
+
+With all of it the shell weighs 300 g with both options, 4 g less than before the pass.
 
 ### What changed from the concept
 
@@ -399,14 +420,14 @@ All in `hardware/cad/CAD_REPORT.md`, run by `cad.sh` and `scripts/verify.sh`:
 | Lidar scan plane, z = 188.8 mm | clear; highest part the light bar at 183.6 mm, then the beacon at 183.5 |
 | Camera view, 66.1 x 49.5 degrees `[measure]`, at 0, 10, 20 degrees | clear |
 | Bed | every part as it prints; the longest is a side rail, 200 mm |
-| Supports | none: the biggest face looking down steeper than 44 degrees is 28 mm2 (the voice pod's port; a round 5.5 mm hole) |
+| Supports | none: the biggest face looking down steeper than 44 degrees is 54 mm2 (the ceiling of a stencil letter's pocket, bridged) |
 | Jetson headroom over today's model | 15.2 mm at the closest point (a step boss on the right spine); the steps' undersides 17.4 to 29.4 mm |
 | Jetson air | in 1468 mm2 (the two gaps between the steps), out 6510 mm2 (gills, connector window, bulkhead slots); a 40 mm fan is 1257 |
 | Battery removal | both packs come out with the hatch off |
 | Letters | capitals 7.0 and 6.0 mm, strokes 0.8 mm or more |
-| Mass | with both options 272 g printed, 32 g of screws and inserts: 304 g, 15.0 % of the bare robot's 2033 g (budget 15 %, 305 g); without options 282 g (13.9 %), light bar alone 291 g, voice pod alone 295 g |
-| Voice | back cavity 16.2 cm3 (15 to 20); speaker, buzzer and amplifier clear of every part |
-| Balance with the shell | 2337 g with both options, centre of mass z = 92.1 mm (88.8 bare), tip-over 45 / 34 degrees |
+| Mass | with both options 269 g printed, 32 g of screws and inserts: 300 g, 14.8 % of the bare robot's 2033 g (budget 15 %, 305 g); without options 278 g (13.7 %), light bar alone 288 g, voice pod alone 291 g |
+| Voice | back cavity 16.1 cm3 (15 to 20); speaker, buzzer and amplifier clear of every part |
+| Balance with the shell | 2333 g with both options, centre of mass z = 92.1 mm (88.8 bare), tip-over 45 / 34 degrees |
 | Drive, 11.1 V | turning on the spot 26 % of stall (22 % bare), a 15 degree ramp 12 % |
 
 ### Open points
@@ -423,7 +444,7 @@ All in `hardware/cad/CAD_REPORT.md`, run by `cad.sh` and `scripts/verify.sh`:
 5. **Orange caps on orange wheels.** Today's wheels print in orange PLA+, so the caps read as part
    of the wheel; black wheels would set them off. A spool choice, not a design change.
 6. **Not sliced.** The supports check is geometric; slice each part before printing.
-7. **Both options together sit at the mass budget's edge** (304 g against 305 g). Weigh the printed
+7. **Both options together leave 5 g of the mass budget** (300 g against 305 g). Weigh the printed
    parts: if the real shell is heavier, fit one option, not both.
 8. **The voice parts** `[measure]`: the buzzer's diameter (the ring is 12.4 mm inside), the 1020
    speaker's size (the rails are 10.4 mm apart, 20 mm long), the PAM8403's height under the deck

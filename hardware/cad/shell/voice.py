@@ -27,7 +27,8 @@ from shell.geom import BULK_X0, BULK_X1, INSERT_D, INSERT_L, box, cut, fuse, pri
 
 X = (-100.6, -78.0)                     # pod: rear (0.4 mm off the bulkhead) and front
 Y = (-87.0, -57.0)                      # outer and inner side
-TOP = 150.0
+TOP = 151.0
+K_OUT, K_IN, K_FRONT = 5.0, 2.0, 7.0    # 45 degree chamfers on the top's outer, inner and front edge
 W = 1.6                                 # walls: 4 perimeters of 0.4 mm
 FOAM = 0.5                              # foam tape under the pod's rim [measure]
 BOSSES = [(-96.0, -76.0), (-86.0, -70.0)]       # over the rail's rear block (x up to -81.5, |y| 64 to 88),
@@ -51,10 +52,21 @@ def _section(y0, y1, top, drop):
     return [(y0, sh(y0) + FOAM - drop), (y0, top), (y1, top), (y1, sh(y1) + FOAM - drop)]
 
 
+def _volume(inset, drop):
+    """The pod's outside (inset 0) or its cavity (inset W): two chamfered prisms intersected. A 45
+    degree chamfer moves in by 0.586 x inset when the walls beside it move in by the inset."""
+    (x0, x1), (y0, y1) = X, Y
+    k = 2.0 - 2 ** 0.5
+    ya, yb, top, xa, xb = y0 + inset, y1 - inset, TOP - inset, x0 + inset, x1 - inset
+    ko, ki, kf = K_OUT - k * inset, K_IN - k * inset, K_FRONT - k * inset
+    yz = [(ya, sh(ya) + FOAM - drop), (ya, top - ko), (ya + ko, top), (yb - ki, top), (yb, top - ki), (yb, sh(yb) + FOAM - drop)]
+    xz = [(xa, 90.0), (xa, top), (xb - kf, top), (xb, top - kf), (xb, 90.0)]
+    return prism_yz(yz, xa, xb).intersect(prism_xz(xz, y0 - 1.0, y1 + 1.0))
+
+
 def pod():
     (x0, x1), (y0, y1) = X, Y
-    body = prism_yz(_section(y0, y1, TOP, 0.0), x0, x1)
-    body = body.cut(prism_yz(_section(y0 + W, y1 - W, TOP - W, 1.0), x0 + W, x1 - W))
+    body = _volume(0.0, 0.0).cut(_volume(W, 1.0))
     below = prism_yz([(y0 - 5.0, sh(y0 - 5.0) + FOAM), (y1 + 5.0, sh(y1 + 5.0) + FOAM), (y1 + 5.0, 90.0), (y0 - 5.0, 90.0)],
                      x0 - 1.0, x1 + 1.0)                                # the bosses' feet follow the shoulder
     # The bosses hang from a wall when the pod prints top down: their tops slope 45 degrees down away
@@ -86,7 +98,7 @@ def pod():
 def cavity_cm3(shape):
     """The air the speaker's back sees: the pod's inside down to the shoulder, less what is solid."""
     (x0, x1), (y0, y1) = X, Y
-    inside = prism_yz(_section(y0 + W, y1 - W, TOP - W, 0.0), x0 + W, x1 - W)
+    inside = _volume(W, 0.0)
     s = SPEAKER
     spk = box(s["x"] - s["w"] / 2, s["x"] + s["w"] / 2, y0 + W, y0 + W + s["t"], s["z"] - s["l"] / 2, s["z"] + s["l"] / 2)
     return (inside.Volume() - inside.intersect(shape).Volume() - spk.Volume()) / 1000

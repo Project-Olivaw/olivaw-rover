@@ -15,7 +15,7 @@ mirrored. No magnets, no tools. The opening runs from x = -70 to 80 so a battery
 import cadquery as cq
 from layout import UP_Z1
 
-from shell import voice
+from shell import livery, voice
 from shell.front import FLANGE_T, POST
 from shell.geom import (BLADE_Y, BLADE_Z, BULK_X1, END, FRONT_X, HATCH, MAST_XY,
                         SH_LEN, SHOULDER, C, T, box, cut, fuse, insert_hole, mirror, poly, prism_yz, shifted, shoulder_v,
@@ -84,14 +84,7 @@ def hatch_left():
     front of the leaf a notch open to the front edge takes a fingertip: push the leaf back, lift."""
     pl = shifted(SHOULDER, -T)
     h0, h = HATCH
-    def world_y(u, v, w):
-        return pl.toWorldCoords((u, v, w)).y
-    v_in = 0.0
-    while world_y(0, v_in, -C) < 50.3:                         # innermost point 0.4 mm off the spine
-        v_in += 0.1
-    v_out = v_in
-    while world_y(0, v_out + 0.1, 0) < BLADE_Y[0] - 0.4:       # outermost point 0.4 mm off the blade
-        v_out += 0.1
+    v_in, v_out = _hatch_v()
     a0, a1 = v_in + LATCH_V[1], v_in + LATCH_V[2]               # the arm, across the plate
     plate = poly(pl, [(h0, v_in), (h, v_in), (h, v_out), (h0, v_out)], C)
     tongue = poly(pl, [(h0 - 5.0, v_in + 7.0), (h0 + 1.0, v_in + 7.0), (h0 + 1.0, v_out - 7.0), (h0 - 5.0, v_out - 7.0)], C)
@@ -108,6 +101,30 @@ def hatch_left():
     return cut(body, cuts)
 
 
+def _hatch_v():
+    """The hatch's inner and outer edge, as local v of its outer face."""
+    pl = shifted(SHOULDER, -T)
+
+    def world_y(u, v, w):
+        return pl.toWorldCoords((u, v, w)).y
+    v_in = 0.0
+    while world_y(0, v_in, -C) < 50.3:                         # innermost point 0.4 mm off the spine
+        v_in += 0.1
+    v_out = v_in
+    while world_y(0, v_out + 0.1, 0) < BLADE_Y[0] - 0.4:       # outermost point 0.4 mm off the blade
+        v_out += 0.1
+    return v_in, v_out
+
+
+def _hatch_texture():
+    """Left hatch: three honeycomb panels over the rear half, between and beside the two ribs."""
+    pl = shifted(SHOULDER, -T)
+    v_in, v_out = _hatch_v()
+    bands = [(v_in + 2.0, v_in + 9.4), (v_in + 12.6, v_in + 25.4), (v_in + 28.6, v_out - 1.8)]
+    return [c for a, b in bands for c in livery.honeycomb(pl, HATCH[0] + 10.0, 8.0, a, b, livery.HEX_AF,
+                                                          livery.HEX_WEB, C + 2.0)]
+
+
 def _chamfer_wedge(pl, va, vb):
     """A triangular prism along v that bevels the nose's lower front edge at 45 degrees."""
     n, xd = pl.zDir, pl.xDir
@@ -121,5 +138,12 @@ def _chamfer_wedge(pl, va, vb):
 
 
 def hatch(side):
-    h = hatch_left()
-    return h if side > 0 else mirror(h)
+    """The left hatch or its mirror, then 'R-01' (which must read, so it is cut after mirroring)."""
+    h = cut(hatch_left(), _hatch_texture())
+    h = h if side > 0 else mirror(h)
+    pl = shifted(SHOULDER, -T)
+    v_in, v_out = _hatch_v()
+    o, n = pl.toWorldCoords((28.0, (v_in + v_out) / 2, 0.0)), pl.zDir
+    if side < 0:
+        o, n = cq.Vector(o.x, -o.y, o.z), cq.Vector(n.x, -n.y, n.z)
+    return h.cut(livery.stencil(o, n, side)).clean()

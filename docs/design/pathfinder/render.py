@@ -16,7 +16,7 @@ from render import draw, load, scene  # noqa: E402
 # the shell's parts by instance name, in the spools' brand colours (first match wins)
 SHELL = [("shell_letters_", "print_orange"), ("shell_cap_", "print_orange"), ("shell_nose", "tpu_black"),
          ("shell_mast_tip", "print_yellow"), ("shell_lens", "print_yellow"), ("shell_mast", "print_black"),
-         ("shell_light_bar", "print_black"), ("shell_", "print_white")]
+         ("shell_light_bar", "print_black"), ("shell_voice_pod", "print_black"), ("shell_", "print_white")]
 scene.COLORS[:0] = SHELL
 del concept_render
 

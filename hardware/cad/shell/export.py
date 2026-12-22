@@ -6,6 +6,7 @@ import json
 import cadquery as cq
 
 from shell import fasteners as fa
+from shell import voice
 from shell.parts import parts, placed, print_shape
 
 
@@ -27,6 +28,9 @@ def add_to(asm):
 
 def write(here, slug):
     export_parts(here)
-    add_to(cq.Assembly(name=f"{slug}-shell")).export(str(here / f"{slug}-shell.step"))
+    asm = add_to(cq.Assembly(name=f"{slug}-shell"))
+    for name, s in voice.references().items():
+        asm.add(cq.Workplane().add(s), name=name)
+    asm.export(str(here / f"{slug}-shell.step"))
     F = fa.fasteners(light_bar=True)
     (here / "shell-fasteners.json").write_text(json.dumps(F, indent=1) + "\n")

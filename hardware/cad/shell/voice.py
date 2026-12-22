@@ -125,11 +125,12 @@ def buzzer_grille():
 
 
 def references():
-    """The bought voice parts as blocks [measure], for the interference check and the pictures."""
+    """The bought voice parts as blocks [measure], for the interference check and the manual's pictures
+    (they go into the shell's STEP, not into the robot's assembly)."""
     s, b, p = SPEAKER, BUZZER, PAM
     yi = Y[0] + W
     return {
-        "voice_speaker": box(s["x"] - s["w"] / 2, s["x"] + s["w"] / 2, yi, yi + s["t"], s["z"] - s["l"] / 2, s["z"] + s["l"] / 2),
-        "voice_buzzer": cq.Solid.makeCylinder(6.0, 8.0, cq.Vector(BULK_X1, b["y"], b["z"]), cq.Vector(1, 0, 0)),
-        "voice_pam8403": box(*p["x"], *p["y"], UP_Z0 - p["t"], UP_Z0),
+        "ref_voice_speaker": box(s["x"] - s["w"] / 2, s["x"] + s["w"] / 2, yi, yi + s["t"], s["z"] - s["l"] / 2, s["z"] + s["l"] / 2),
+        "ref_voice_buzzer": cq.Solid.makeCylinder(6.0, 8.0, cq.Vector(BULK_X1, b["y"], b["z"]), cq.Vector(1, 0, 0)),
+        "pcb_voice_pam8403": box(*p["x"], *p["y"], UP_Z0 - p["t"], UP_Z0),
     }

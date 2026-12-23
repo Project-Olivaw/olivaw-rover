@@ -1,4 +1,4 @@
-"""The Pathfinder shell for the manual's pictures: its parts from
+"""The Vector shell for the manual's pictures: its parts from
 hardware/cad/olivaw-rover-shell.step and its screws, inserts and nuts from
 hardware/cad/shell-fasteners.json. cad.sh writes both from the same code that checks them.
 Screws are coloured by length like the frame's; the M2 countersunk ones are black, as bought."""

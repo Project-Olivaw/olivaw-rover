@@ -36,7 +36,7 @@ BLOCKS = [
           "chassis, upper deck and lidar tower. **Black PETG**: posts, motor mounts, camera base and cradle, `fit_face`. "
           "**Orange PLA+**: wheels and `fit_shaft`. **Black TPU 95A**: tyres. 0.2 mm layers, 4 walls, 30 % gyroid "
           "(tyres: 3 walls, 15 %). No part needs supports in the orientation of the files in "
-          "[`hardware/cad/stl`](../../hardware/cad/stl). Every part fits a 200 x 200 mm bed."),
+          "[`hardware/cad/stl`](../../hardware/cad/stl) except the **camera cradle**: turn supports on for its two ledges. Every part fits a 200 x 200 mm bed."),
     ("parts", [(1, "chassis"), (4, "mount"), (4, "post"), (1, "upper"), (1, "tower"), (1, "abase"), (1, "cradle"), (4, "wheel"), (4, "tyre")]),
     ("p", "Bought parts. The full list, with what is owned and what is still to buy, is in [`hardware/bom.md`](../../hardware/bom.md). "
           "The Jetson is not owned yet: the plan is a Jetson Orin Nano Super, whose hole pattern and power input differ from the "

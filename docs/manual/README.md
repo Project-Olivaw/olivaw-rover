@@ -8,7 +8,7 @@ PDF version: [olivaw-rover-assembly-manual.pdf](olivaw-rover-assembly-manual.pdf
 
 <p align="center"><img src="img/hero.png" width="640"></p>
 
-A four-wheel skid-steer rover that measures its own motion (four encoders and a gyro in an EKF) and carries a lidar, a depth camera and a Jetson Nano. Designed and simulated, not built yet: this manual was written from the CAD before the first print. 21 printed parts, 26 inserts, 58 screws; the optional Pathfinder shell adds 35 printed pieces.
+A four-wheel skid-steer rover that measures its own motion (four encoders and a gyro in an EKF) and carries a lidar, a depth camera and a Jetson Nano. Designed and simulated, not built yet: this manual was written from the CAD before the first print. 21 printed parts, 26 inserts, 58 screws; the optional Vector shell adds 48 printed pieces.
 
 ## How this manual works
 
@@ -34,8 +34,6 @@ Screws are colour-coded by length in the pictures (real ones are all the same co
 | M3 x 6 | pink |
 | M3 x 8 | blue |
 | M3 x 12 | green |
-| M3 x 16 | yellow |
-| M3 x 20 | red |
 
 Yellow cylinders are heat-set inserts, light grey discs are washers.
 
@@ -45,7 +43,7 @@ Yellow cylinders are heat-set inserts, light grey discs are washers.
 
 ## Parts
 
-Printed parts, by spool. **White PETG** (the Rapid PETG, still on its way; black PETG prints the same parts): chassis, upper deck and lidar tower. **Black PETG**: posts, motor mounts, camera base and cradle, `fit_face`. **Orange PLA+**: wheels and `fit_shaft`. **Black TPU 95A**: tyres. 0.2 mm layers, 4 walls, 30 % gyroid (tyres: 3 walls, 15 %). No part needs supports in the orientation of the files in [`hardware/cad/stl`](../../hardware/cad/stl). Every part fits a 200 x 200 mm bed.
+Printed parts, by spool. **White PETG** (the Rapid PETG, still on its way; black PETG prints the same parts): chassis, upper deck and lidar tower. **Black PETG**: posts, motor mounts, camera base and cradle, `fit_face`. **Orange PLA+**: wheels and `fit_shaft`. **Black TPU 95A**: tyres. 0.2 mm layers, 4 walls, 30 % gyroid (tyres: 3 walls, 15 %). No part needs supports in the orientation of the files in [`hardware/cad/stl`](../../hardware/cad/stl) except the **camera cradle**: turn supports on for its two ledges. Every part fits a 200 x 200 mm bed.
 
 | <img src="img/part-chassis.png" width="150"> | <img src="img/part-mount.png" width="150"> | <img src="img/part-post.png" width="150"> | <img src="img/part-upper.png" width="150"> |
 | :---: | :---: | :---: | :---: |
@@ -273,50 +271,50 @@ Next: [05 Odometry calibration](../05-odometry-calibration.md) and [06 The squar
 | :---: | :---: |
 | **Calibration, simulated** | **Square test, simulated** |
 
-## E  The Pathfinder shell (optional)
+## E  The Vector shell (optional)
 
-A white body with a wedge nose, a carapace over the Jetson, a crown round the lidar and orange hub caps. It bolts onto the finished robot; nothing of A to D changes. **Build and bring up the bare robot first** and identify its motors ([04 Encoder and motor bring-up](../04-encoder-and-motor-bring-up.md)), then fit the shell. The design, its checks and what is still open: [`docs/design/2026-12-redesign.md`](../design/2026-12-redesign.md).
+<p align="center"><img src="img/hero-shell-color.png" width="80%"></p>
 
-<p align="center"><img src="img/hero-shell.png" width="78%"></p>
+A white hull that falls towards the back, a black swept visor over the camera, a sharp glacis on a flexible splitter, pitched wings with black skirts, turbine hub caps. It bolts onto the finished robot; nothing of A to D is printed again. **Build and bring up the bare robot first** and identify its motors ([04 Encoder and motor bring-up](../04-encoder-and-motor-bring-up.md)), then fit the shell. The design, its checks and what is still open: [`docs/design/2026-12-redesign-d.md`](../design/2026-12-redesign-d.md).
 
-The printed parts are in [`hardware/cad/stl/shell`](../../hardware/cad/stl/shell): each file lies as it prints, no part needs supports, 0.2 mm layers. **White PLA+**: glacis halves, hatches, steps, crown, name and model plates. **White Rapid PETG**: side rails, spines, bulkhead. **Orange PLA+**: hub caps, glacis stripes and the letters. **Black TPU 95A**: the nose (3 walls, 10 % gyroid) and the mast, a flexible whip. **Black PETG**: light bar, voice pod. **Yellow matte PLA**: beacon, lenses and the hazard chevrons. Two options: the light bar with its lenses, and the voice pod for a droid voice.
+<p align="center"><img src="img/shell-exploded.png" width="80%"></p>
 
-| <img src="img/part-shell-cap.png" width="150"> | <img src="img/part-shell-nose.png" width="150"> | <img src="img/part-shell-glacis.png" width="150"> | <img src="img/part-shell-rail.png" width="150"> |
+**Print it** from the ready plates in [`hardware/print`](../../hardware/print/PLATES.md), one folder per spool. Every part lies as it prints, no shell part needs supports, 0.2 mm layers, 4 walls, a 3 mm brim. **White PETG**: hull, glacis, wings. **Black PETG**: visor, collar, tail, diffuser, skirts, and the two options. **Black TPU 95A**: splitter and whip (3 walls, 10 % gyroid). **Orange PLA+** and **red PETG**: the small inlays. Two options: an OLED eye in the glacis (with its bezel; without it, glue the `eye_blank` plate over the window) and a droid voice (speaker box, buzzer, amplifier).
+
+| <img src="img/part-shell-cap.png" width="150"> | <img src="img/part-shell-splitter.png" width="150"> | <img src="img/part-shell-glacis.png" width="150"> | <img src="img/part-shell-tail.png" width="150"> |
 | :---: | :---: | :---: | :---: |
-| **4 x** hub cap | **1 x** nose (TPU) | **2 x** glacis half | **2 x** side rail |
+| **4 x** hub cap | **1 x** splitter (TPU) | **1 x** glacis | **1 x** tail bulkhead |
 
-| <img src="img/part-shell-hatch.png" width="150"> | <img src="img/part-shell-spine.png" width="150"> | <img src="img/part-shell-step.png" width="150"> | <img src="img/part-shell-crown.png" width="150"> |
+| <img src="img/part-shell-diffuser.png" width="150"> | <img src="img/part-shell-hull.png" width="150"> | <img src="img/part-shell-collar.png" width="150"> | <img src="img/part-shell-visor.png" width="150"> |
 | :---: | :---: | :---: | :---: |
-| **2 x** battery hatch | **2 x** spine | **3 x** carapace step | **1 x** crown |
+| **1 x** diffuser | **1 x** hull | **1 x** lidar collar | **1 x** visor |
 
-| <img src="img/part-shell-bulkhead.png" width="150"> | <img src="img/part-shell-mast.png" width="150"> | <img src="img/part-shell-name.png" width="150"> | <img src="img/part-shell-model.png" width="150"> |
+| <img src="img/part-shell-wing.png" width="150"> | <img src="img/part-shell-skirt.png" width="150"> | <img src="img/part-shell-mast.png" width="150"> | <img src="img/part-shell-name.png" width="150"> |
 | :---: | :---: | :---: | :---: |
-| **1 x** bulkhead | **1 x** mast and beacon | **2 x** name plate | **1 x** model plate |
+| **2 x** wing | **2 x** skirt | **1 x** whip and tip | **2 x** name plate |
 
-| <img src="img/part-shell-stripe.png" width="150"> | <img src="img/part-shell-hazard.png" width="150"> | <img src="img/part-shell-bar.png" width="150"> | <img src="img/part-shell-lens.png" width="150"> |
+| <img src="img/part-shell-model.png" width="150"> | <img src="img/part-shell-tag.png" width="150"> | <img src="img/part-shell-inlay.png" width="150"> | <img src="img/part-shell-bezel.png" width="150"> |
 | :---: | :---: | :---: | :---: |
-| **2 x** glacis stripe | **4 x** hazard chevron | **1 x** light bar | **4 x** lens |
+| **1 x** model plate | **2 x** tag | **24 x** orange or red inlay | **1 x** eye bezel |
 
-| <img src="img/part-shell-pod.png" width="150"> |
+| <img src="img/part-shell-box.png" width="150"> |
 | :---: |
-| **1 x** voice pod |
+| **1 x** speaker box |
 
 
-> **Warning.** **The lettered plates change colour.** Slice the name and model plates with a pause **at 2.0 mm** (before layer 11 with 0.2 mm layers). Print the plate in white, swap to orange at the pause, print the last three layers: the letters stand 0.6 mm proud in orange.
+> **Warning.** **The hub caps, plates and tags change colour.** Slice their plate with a pause **at 1.6 mm** (after layer 8 with 0.2 mm layers). Print the start in black PLA+, swap to orange PLA+ at the pause. Both must be PLA+: PETG and PLA do not bond to each other.
 
 | Hardware | Count | Where |
 | --- | --- | --- |
-| M3 x 8 | 16 | 2 spine feet, 6 bulkhead, 6 steps, 2 crown (4 without the light bar) |
-| M3 x 12 | 2 | nose, from the top of the chassis |
-| M3 x 16 | 2 | light bar and crown together (light bar only) |
-| M3 x 20 | 2 + 2 | front posts: deck, glacis and side rail, in place of two M3 x 8; 2 more for the voice pod |
-| M3 nut | 2 | nose |
-| M3 heat-set insert | 18 + 2 | 4 upper deck, 12 spines, 2 side rails; 2 more in the voice pod |
-| M2 x 6 countersunk | 18 | 12 hub caps, 6 plates. Which lengths the kits hold is `[measure]` |
+| M3 x 8 | 16 | 2 tail to deck, 2 diffuser, 2 + 2 hull (feet, back), 4 visor, 2 collar, 2 wings (back) |
+| M3 x 12 | 6 | 2 splitter, 2 glacis, 2 wings (front posts, in place of two M3 x 8) |
+| M3 nut | 4 | 2 splitter, 2 diffuser |
+| M3 heat-set insert | 16 | 4 upper deck, 6 hull roof, 2 glacis, 2 tail, 2 wings |
+| M2 x 6 countersunk | 26 | 12 hub caps, 8 skirts, 6 plates. Which lengths the kits hold is `[measure]` |
 
-**Inserts first.** Upper deck: one into each boss beside the lidar tower (from the top) and one into each of the two blocks at the back (from behind). Spines: five on the top edge of each (steps and crown) and one in the back edge. Side rails: one in each rear block, from behind. PETG takes the iron at about 230 °C.
+**Inserts first**, at about 230 °C for PETG, flush or 0.2 mm below the surface. Upper deck: one into each boss beside the lidar tower (from the top) and one into each of the two blocks at the back (from behind). Hull: six into the roof, from the top, four beside the lidar hole and two behind it. Glacis: two from below. Tail: two from behind, near the top. Wings: one in the block at the back end of each, from behind.
 
-<p align="center"><img src="img/e0.png" width="62%"></p>
+**Glue the inlays on the bench**, before the part that carries them goes on: a drop of cyanoacrylate each. Orange: two bars on the splitter, two slashes on the glacis, two strips on the visor's brow, three lamps in the slits of each cheek, two slashes on each side of the hull, two on each wing. Red: a strip in each pocket of the tail and a tip on each wing's front corner. The R-01 tag goes on the hull's left side, P2 on its right.
 
 ### E1  Hub caps  (x 4)
 
@@ -324,99 +322,83 @@ The printed parts are in [`hardware/cad/stl/shell`](../../hardware/cad/stl/shell
 
 <p align="center"><img src="img/e1.png" width="640"></p>
 
-Hold the cap on the wheel's outer face with its three holes over the three small holes in the rim band. Three M2 x 6 countersunk cut their thread in the wheel. Right when: the cap sits flat and the wheel turns without touching anything.
+Caps `l` go on the left wheels, `r` on the right: the blades sweep back on both sides. Hold the cap on the wheel's outer face with its holes over the three small holes in the rim band. The M2 cut their own thread. Right when: the cap sits flat and the wheel turns without touching anything.
 
-### E2  Nose
+### E2  Splitter
 
-**You need:** 1 x nose (TPU), 2 x M3 nut, 2 x M3 x 12 (green)
+**You need:** 1 x splitter (TPU), 2 x M3 nut, 2 x M3 x 12 (green)
 
 <p align="center"><img src="img/e2.png" width="640"></p>
 
-Push an M3 nut into each hex pocket under the nose's tongue. Slide the tongue under the front of the chassis and put two M3 x 12 down through the chassis into the nuts. Right when: the nose sits square and does not move.
+Push an M3 nut into each hex pocket under the tongue. Slide the tongue under the front of the chassis and put two M3 x 12 down through the chassis into the nuts. Right when: it sits square and gives a little when you push it.
 
 ### E3  Glacis
 
-**You need:** 2 x glacis half, 2 x glacis stripe
+**You need:** 1 x glacis, 2 x M3 x 12 (green), 1 x eye bezel
 
 <p align="center"><img src="img/e3.png" width="640"></p>
 
-Glue the orange stripes on the glacis halves first, on the bench (cyanoacrylate, the strip's long edges parallel to the half's top and seam edges; together they make a chevron pointing up). Take out the top screws of the **two front posts**. Stand each half with its bottom edge in the groove on top of the nose and its flange on the upper deck over the post's hole. The two halves meet on the centre line.
+Eye: the OLED goes behind the window on foam tape, pins down; glue the bezel on (size `[measure]`). Take out the top screws of the **two front posts**. Lower the glacis onto the splitter, its flange on the upper deck over the posts' holes. Two M3 x 12 go up through the splitter. Leave the front posts open for the wings.
 
-### E4  Voice: buzzer and amplifier (optional)
+### E4  Tail and diffuser
 
-**You need:** 1 x passive buzzer, 1 x PAM8403 board
+**You need:** 1 x tail bulkhead, 1 x diffuser, 2 x M3 nut, 4 x M3 x 8 (blue)
 
 <p align="center"><img src="img/e4.png" width="640"></p>
 
-Only for the droid voice; skip E4 and E5 without it. Push a pin through the seven grille holes low on the right of the bulkhead, from the inside: they are closed by a skin on the back. Press the buzzer into the ring behind them, face first. Stick the PAM8403 board with foam tape under the upper deck, over the 5 V converter. Sizes `[measure]`; the wiring comes with the voice kit.
+The tail stands against the back of the decks, the switches come through its round holes: two M3 x 8 into the deck's rear blocks. The diffuser goes on the tail's outside, two M3 x 8 through both into nuts held behind. Right when: both switches still click freely.
 
-### E5  Voice: speaker pod (optional)
+### E5  Voice (optional)
 
-**You need:** 1 x voice pod, 1 x 1020 speaker, 2 x M3 insert, 2 x M3 x 20 (red)
+**You need:** 1 x passive buzzer, 1 x PAM8403 board, 1 x speaker box, 1 x 1020 speaker
 
 <p align="center"><img src="img/e5.png" width="640"></p>
 
-Two inserts into the pod's bosses, from below. Glue the speaker between the two rails inside the pod, its face on the port. Its wire goes out through the small hole in the inner wall (in a braided sleeve, with a loop into the spine's window); glue the hole shut, the box must be sealed. A strip of foam tape on the pod's rim. Drill the right rail's two holes through the thin skin at the shoulder (3.4 mm) and put two M3 x 20 up through the rail's rear block into the pod. Do this before the rail goes on.
+Only for the droid voice. Push a pin through the seven thin grille holes in the tail, from the inside, and press the buzzer into the ring behind them. Stick the PAM8403 under the upper deck, over the 5 V converter. Open the port in the **left wing** with a 5.5 mm drill turned by hand, glue the speaker over it, face to the skin, and stick the box over the speaker with foam tape on its rim; seal the wire's hole with glue. Sizes `[measure]`; the wiring comes with the voice kit.
 
-### E6  Side rails
+### E6  Hull
 
-**You need:** 2 x side rail, 2 x M3 x 20 (red)
+**You need:** 1 x hull, 4 x M3 x 8 (blue)
 
 <p align="center"><img src="img/e6.png" width="640"></p>
 
-Each rail comes from its side: the name blade over the wheels, the front boss on top of the glacis flange. One M3 x 20 through boss, flange and deck into the post. The back end is held by the bulkhead in E8. Right when: a spinning tyre does not touch the blade.
+Lower the hull over the lidar until its two feet stand on the bosses beside the lidar tower. The two feet's screws go down through the large holes in the roof, on a ball-end 2 mm key with a dab of grease to hold them (key at least 70 mm long). Then two M3 x 8 from behind into the tail. The notch on the right is for the Jetson's connectors; with the Orin Nano Super their room is `[measure]`.
 
-### E7  Spines
+### E7  Visor and collar
 
-**You need:** 2 x spine, 2 x M3 x 8 (blue)
+**You need:** 1 x visor, 1 x lidar collar, 6 x M3 x 8 (blue)
 
 <p align="center"><img src="img/e7.png" width="640"></p>
 
-The spine with the four gills goes on the **left**, the one with the window on the right: the Jetson's connectors face right, and with the Orin Nano Super their room is `[measure]`. Each foot sits on its boss beside the lidar tower; one M3 x 8 from above.
+The collar goes round the back of the lidar: two M3 x 8. The visor's two arms lie on the roof beside the lidar and cover the access holes: four M3 x 8. Right when: the camera tilts to 20 degrees without touching the visor and the lidar's window is free all round.
 
-### E8  Bulkhead
+### E8  Wings
 
-**You need:** 1 x bulkhead, 4 x hazard chevron, 6 x M3 x 8 (blue)
+**You need:** 2 x wing, 2 x M3 x 12 (green), 2 x M3 x 8 (blue)
 
 <p align="center"><img src="img/e8.png" width="640"></p>
 
-Press the four yellow chevrons into their pockets beside the switch holes, points up (a drop of glue). The two lips hook under the back edge of the chassis and the switches come through the round holes. Six M3 x 8 from behind: two into the upper deck, two into the spines, two into the side rails.
+Each wing lies over its battery: the front tab on the glacis flange, one M3 x 12 through tab, flange and deck into the post (the short arm of the key, under the camera), one M3 x 8 from behind through the tail. **The wing is the battery door**: two screws, then lift the pack about 26 mm, slide it 15 mm back and take it out sideways (pack size `[measure]`).
 
-### E9  Steps and crown
+### E9  Skirts
 
-**You need:** 3 x carapace step, 1 x crown, 8 x M3 x 8 (blue)
+**You need:** 2 x skirt, 8 x M2 x 6 countersunk
 
 <p align="center"><img src="img/e9.png" width="640"></p>
 
-From the back: step 3, step 2, step 1, an M3 x 8 on each side of each. Then the crown round the lidar, open to the front; leave its front pair of screws out if the light bar goes on. The gaps between the steps are the Jetson's air intake: keep them open.
+Ribs inwards, fin to the back: four M2 x 6 into the edge of each wing. The skirt comes off with its wing. Right when: a spinning tyre does not touch the arches; the drawing leaves 6.7 mm.
 
-### E10  Light bar (optional)
+### E10  Whip and plates
 
-**You need:** 1 x light bar, 4 x lens, 2 x M3 x 16 (yellow)
+**You need:** 1 x whip and tip, 2 x name plate, 1 x model plate, 6 x M2 x 6 countersunk
 
 <p align="center"><img src="img/e10.png" width="640"></p>
 
-Press the four yellow lenses into the pockets in the bar's front. The bar's feet stand on the crown over its front screw holes; two M3 x 16 through bar and crown into the spines. Right when: the bar is under the lidar's window and the camera tilts to 20 degrees without touching it.
+Glue the red tip on the whip and press the whip into the socket on the left wing. Name plates on the skirts, model plate on the back of the hull, two M2 x 6 each.
 
-### E11  Mast and plates
+<p align="center"><img src="img/hero-shell-color-back.png" width="72%"></p>
 
-**You need:** 1 x mast and beacon, 2 x name plate, 1 x model plate, 6 x M2 x 6 countersunk
-
-<p align="center"><img src="img/e11.png" width="640"></p>
-
-The beacon goes on the mast's top (a drop of glue), the mast into the socket on the left rear shoulder. The name plates on the two blades, the model plate on the bulkhead: two M2 x 6 countersunk each.
-
-### E12  Battery hatches
-
-**You need:** 2 x battery hatch
-
-<p align="center"><img src="img/e12.png" width="640"></p>
-
-Tongue first, under the rear shoulder, then press the front down until the leaf clicks under the front shoulder. To open: a fingertip in the notch pushes the leaf back; lift. A pack comes out lifted, slid about 15 mm back and 10 mm out, then over the shoulder (pack size `[measure]`).
-
-> The battery plugs stay reachable in the open well beside the camera: no need to lift a hatch to unplug a pack.
-
-**Then tell the software.** Set `fitted = true` under `[shell]` in `hardware/params.toml` and regenerate: `cd sim && uv run rover codegen && uv run rover fixtures`, then `hardware/cad/cad.sh`, then `scripts/verify.sh`. Nothing in the firmware depends on the shell; the CAD report then gives the mass and balance with it. The shell adds 278 g, or 300 g with both options (14 to 15 % of the robot): **run the motor step test of doc 04 again** before trusting the speed loop's gains.
+**Then tell the software.** Set `fitted = true` under `[shell]` in `hardware/params.toml` and regenerate: `cd sim && uv run rover codegen && uv run rover fixtures`, then `hardware/cad/cad.sh`, then `scripts/verify.sh`. Nothing in the firmware depends on the shell; the CAD report then gives the mass and balance with it. The shell adds about 303 g with both options (15 % of the robot, an estimate): **weigh it and run the motor step test of doc 04 again** before trusting the speed loop's gains.
 
 ## About this manual
 

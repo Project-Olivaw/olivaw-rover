@@ -23,14 +23,15 @@ Chapters
 0:00 Intro
 0:17 Why
 0:31 Parts
-0:53 Drive units
-1:27 Lower deck
-2:11 Upper deck
-3:05 Together
-3:31 First run
-4:01 Calibration
-4:25 The square test
-4:40 Map
+0:55 Drive units
+1:29 Lower deck
+2:13 Upper deck
+3:07 Together
+3:33 First run
+4:03 Vector shell
+5:37 Calibration
+6:01 The square test
+6:16 Map
 
 Juan Manuel Young Hoyos · Project Olivaw
 ```

@@ -14,7 +14,7 @@ export const PROJECT: Project = {
     { what: "Models, manual, firmware, parts list", url: "github.com/Project-Olivaw/olivaw-rover" },
     { what: "The hub that draws the map", url: "github.com/Project-Olivaw/olivaw-hub" },
   ],
-  hero: "hero",
+  hero: "hero-shell-cutout",
   map: "map",
   thumb: { lines: ["IT KNOWS", "WHERE IT IS"], badge: "ENCODERS + GYRO" },
   parts: {

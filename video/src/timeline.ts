@@ -24,6 +24,15 @@ const SHOTS: Record<string, [film: string, say: string]> = {
   C3: ["Tower onto the deck, four screws from below", ""],
   C4: ["Camera base and cradle; tilt the cradle by hand to show the three positions", "The depth camera sits on a cradle that tilts."],
   C5: ["Camera strapped in, side view showing it below the lidar's window", ""],
+  E1: ["Hub cap onto an orange wheel, three small screws, spin it", "The robot works, so now it gets a body. Turbine caps on the wheels."],
+  E2: ["Bend the splitter by hand, then slide it under the chassis and screw it down", "The splitter is soft TPU. It is a bumper."],
+  E3: ["Glacis lowered onto the splitter, two screws from below", "A sharp nose on top of it."],
+  E4: ["From behind: tail over the two switches, then the finned diffuser", "The tail holds the switches and the red lights."],
+  E6: ["Hull lowered over the lidar in one move, long hex key down through the roof holes", "One hull covers the Jetson. It drops over the lidar and stands on the frame."],
+  E7: ["Visor onto the roof, four screws, then tilt the camera under it", "The visor bolts to the roof and hides those holes."],
+  E8: ["Wing on, then off again: two screws, and slide the battery out sideways", "The wings are the battery doors. Two screws and the pack comes out."],
+  E9: ["Show the ribs on the inside of a skirt, then four small screws", ""],
+  E10: ["Whip pressed into its socket, name plate on. Slow turn of the finished robot", "Name on the side. That is the Vector shell."],
   D1: ["Upper deck lowered onto the posts, four screws, then a slow turn of the finished robot", "Upper deck on. That is the build."],
 };
 
@@ -35,9 +44,11 @@ const CHAPTER: Record<string, [name: string, makes: string]> = {
   B: ["Lower deck", "drivers, ESP32, batteries"],
   C: ["Upper deck", "Jetson, lidar, camera"],
   D: ["Together", "deck onto the posts, wiring"],
+  E: ["Vector shell", "48 pieces, after bring-up"],
 };
 
-const builds = stepSegments(stepsJson as Step[], {
+const steps = stepsJson as Step[];
+const builds = stepSegments(steps.filter((s) => s.id[0] !== "E"), {
   shots: SHOTS,
   chapters: CHAPTER,
   trims: TRIMS,
@@ -48,9 +59,12 @@ const builds = stepSegments(stepsJson as Step[], {
   },
 });
 
+/** The shell goes on once the bare robot drives, so its chapter comes after the first run. */
+const shellBuild = stepSegments(steps.filter((s) => s.id[0] === "E"), { shots: SHOTS, chapters: CHAPTER, trims: TRIMS });
+
 export const TIMELINE: Seg[] = [
   slot({ id: "hook", chapter: "Intro", secs: 12, film: "From a high corner: the rover drives the taped 4 m square and stops on its start mark. Screen inset or cut: two traces, wheels only ending far off, the fused estimate closing", say: "This robot just drove sixteen metres. Its wheels think it ended up over there. It knows it is back here." }),
-  card("title", "Intro", "title", "Olivaw Rover", "A robot that measures its own driving", 5),
+  card("title", "Intro", "title", "Olivaw Rover", "It measures its own driving", 5),
   card("why", "Why", "pairs", "Four wheels have to skid", "", 14, "A four-wheel robot cannot turn without dragging its wheels sideways. So the wheels are good at distance and bad at turning. A gyro is the opposite.", {
     pairs: {
       left: "Sensor",
@@ -59,12 +73,13 @@ export const TIMELINE: Seg[] = [
       note: "The filter also learns the gyro's drift every time the robot stands still",
     },
   }),
-  card("parts", "Parts", "parts", "What you need", "21 printed pieces", 12, "Twenty-one printed pieces, four motors with encoders, two drivers, an ESP32 and a gyro. The lidar, the camera and the Jetson come on top."),
+  card("parts", "Parts", "parts", "What you need", "21 printed, 48 for the shell", 14, "Twenty-one printed pieces, four motors with encoders, two drivers, an ESP32 and a gyro. The lidar, the camera and the Jetson come on top. The shell is forty-eight more, later."),
   slot({ id: "print", chapter: "Parts", title: "Printing", film: "The two fit-test pieces on a motor, then the bed with the chassis", say: "Print two small test pieces first. If the motor fits those, it fits everything." }),
   ...builds,
   card("encoder", "First run", "figure", "Counting wheel turns", "", 0, "Each motor has two Hall sensors a quarter of a cycle apart. The ESP32 counts every change of both: about two thousand per wheel turn, an eighth of a millimetre of tyre each. Which one changes first is the direction.", { figure: "encoder" }),
   slot({ id: "bringup", chapter: "First run", title: "Wheels in the air", film: "Robot on a box. Turn a wheel by hand with the console in frame, then all four spinning under power", say: "First run with the wheels in the air. If an encoder is wired backwards, the firmware notices and lets go of the motors." }),
   slot({ id: "estop", chapter: "First run", title: "It stops by itself", film: "Close the app mid-drive: the wheels stop", say: "And if the phone goes quiet, it stops. That rule was tested before any motor turned." }),
+  ...shellBuild,
   slot({ id: "before", chapter: "Calibration", title: "Before calibration", film: "One lap of the square with the on-screen pose drifting off after the first corner", say: "Straight out of the printer, it has no idea how much it turns." }),
   slot({ id: "calibrate", chapter: "Calibration", title: "Three runs and a tape measure", secs: 14, film: "Quick cuts: a straight run beside a tape measure, ten spins on the spot, laps of the square. Then the screen: the calibration command printing four numbers", say: "A straight line, ten spins and a few laps of the square. One command turns the logs into four numbers." }),
   slot({ id: "square", chapter: "The square test", title: "The square test", secs: 15, film: "The full lap from the high corner, with both traces drawn live. End on the low shot of the robot on its mark", say: "Same drive, two answers. Read the two closure errors from the screen and say them." }),

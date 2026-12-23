@@ -1,6 +1,6 @@
 # Storyboard: Olivaw Rover
 
-One 16:9 YouTube video, 1920 x 1080 at 30 fps, 4:54 as a draft, about five minutes once the footage is in. The data
+One 16:9 YouTube video, 1920 x 1080 at 30 fps, 6:50 as a draft, about six and a half minutes once the footage is in. The data
 is `src/timeline.ts`; this page is the idea behind it. The robot is not built: today every slot is a
 placeholder that says what to film, and the video renders as a draft.
 
@@ -12,7 +12,8 @@ robot's own estimate says it went, back on the mark. Then the reason (skid steer
 gyro does not), then the build in the manual's order, then the calibration and the measured result.
 
 - **Voice:** short lines in English, one idea each. Lines are in `SHOTLIST.md`.
-- **Look:** the assembly manual, moving. Orange wheels, grey decks, blue lidar.
+- **Look:** the assembly manual, moving. The title and the thumbnail show the robot in its Vector shell, a colour
+  render of the CAD; the build shows the bare frame until the shell chapter.
 - **Rule:** every number said or shown is measured on the real robot on the day of filming. The
   lines in the timeline leave the numbers out or say where to read them. Simulated plots may appear
   only with the word "simulation" on screen.

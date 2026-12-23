@@ -55,69 +55,90 @@ this project designed, the mount was kept:
 - Centre of mass inside the middle of the wheel rectangle; tip-over angles above 30 deg.
 - Ground clearance above 20 mm.
 
-## Shell: Pathfinder (stage B)
+## Shell: Vector
 
 `[shell] fitted = false` in `params.toml`. The assembly STEP and the balance above are the bare robot (the default); the shell is in `olivaw-rover-shell.step`.
-Its parts: `step/shell/` and `stl/shell/` (the STL lies as it prints).
+Its parts: `step/shell/` and `stl/shell/` (the STL lies as it prints). Plates: `../print/PLATES.md`.
 
-| Part | Count | Spool | Print | Supports | On the bed (mm) | Mass each (g) |
-| --- | --- | --- | --- | --- | --- | --- |
-| hub_cap | 4 | orange PLA+ | back face down | none | 72 x 72 x 5.2 | 6.5 |
-| nose | 1 | black TPU 95A | underside down, 3 walls, 10 % gyroid | none (hollow from the top) | 42 x 124 x 30.4 | 21.1 |
-| glacis_l | 1 | white PLA+ | outer face down | none (flange ribs at 64 degrees) | 62 x 59 x 16.2 | 7.9 |
-| glacis_r | 1 | white PLA+ | outer face down | none | 62 x 59 x 16.2 | 7.9 |
-| stripe_l | 1 | orange PLA+ | outer face down | none | 49 x 26 x 1.0 | 0.4 |
-| stripe_r | 1 | orange PLA+ | outer face down | none | 49 x 26 x 1.0 | 0.4 |
-| hazard | 4 | yellow matte PLA | back face down | none | 10 x 5 x 0.8 | 0.0 |
-| side_rail_l | 1 | white Rapid PETG | on the blade's outer face | none (end shoulders lean 18 degrees) | 200 x 36 x 63.3 | 22.0 |
-| side_rail_r | 1 | white Rapid PETG | on the blade's outer face | none (end shoulders lean 18 degrees) | 200 x 36 x 63.3 | 22.2 |
-| hatch_l | 1 | white PLA+ | outer face down | none | 156 x 39 x 6.0 | 12.0 |
-| hatch_r | 1 | white PLA+ | outer face down | none | 156 x 39 x 6.0 | 12.0 |
-| name_plate | 2 | white PLA+, orange from the pause | face up | none | 109 x 13 x 2.6 | 3.7 |
-| model_plate | 1 | white PLA+, orange from the pause | face up | none | 123 x 12 x 2.6 | 3.9 |
-| spine_l | 1 | white Rapid PETG | outer face down | none | 173 x 63 x 19.5 | 22.2 |
-| spine_r | 1 | white Rapid PETG | outer face down | none | 173 x 63 x 19.5 | 16.0 |
-| step_1 | 1 | white PLA+ | top face down | none (flaps at 45 degrees) | 24 x 111 x 7.4 | 6.1 |
-| step_2 | 1 | white PLA+ | top face down | none (flaps at 45 degrees) | 26 x 111 x 7.4 | 6.7 |
-| step_3 | 1 | white PLA+ | top face down | none (flaps at 45 degrees) | 36 x 111 x 7.4 | 9.2 |
-| crown | 1 | white PLA+ | top face down | none | 72 x 111 x 8.0 | 12.9 |
-| light_bar (optional) | 1 | black PETG | top face down | none (the screw seats bridge) | 48 x 92 x 9.6 | 8.3 |
-| lens (optional) | 4 | yellow matte PLA | front face down | none | 10 x 3 x 2.2 | 0.1 |
-| bulkhead | 1 | white Rapid PETG | back face down | none | 184 x 116 x 11.4 | 31.5 |
-| voice_pod (optional) | 1 | black PETG | top face down | none | 23 x 30 x 41.9 | 9.1 |
-| mast | 1 | black TPU 95A | lying on its flat | none | 76 x 6 x 5.6 | 2.5 |
-| mast_tip | 1 | yellow matte PLA | top down, socket up | none | 9 x 9 x 10.5 | 0.6 |
+| Part | Count | Spool | Print | On the bed (mm) | Mass each (g) |
+| --- | --- | --- | --- | --- | --- |
+| hub_cap_l | 2 | black PLA+, then orange PLA+ | back face down | 70 x 70 x 4.8 | 7.3 |
+| hub_cap_r | 2 | black PLA+, then orange PLA+ | back face down | 70 x 70 x 4.8 | 7.3 |
+| splitter | 1 | black TPU 95A | bottom down, 3 walls, 10 % gyroid | 50 x 146 x 17.8 | 16.2 |
+| glacis | 1 | white PETG | top edge down | 48 x 146 x 63.2 | 18.9 |
+| tail | 1 | black PETG | back face down | 78 x 148 x 8.2 | 21.3 |
+| diffuser | 1 | black PETG | web down, fins up | 26 x 124 x 19.6 | 6.9 |
+| hull | 1 | white PETG | crown down | 180 x 154 x 60.6 | 55.2 |
+| collar | 1 | black PETG | bottom down | 39 x 80 x 5.0 | 3.5 |
+| visor | 1 | black PETG | top down | 90 x 188 x 40.0 | 23.8 |
+| wing_l | 1 | white PETG | outer edge down | 73 x 194 x 86.4 | 24.2 |
+| skirt_l | 1 | black PETG | outer face down; flange and ribs up | 194 x 77 x 6.6 | 14.6 |
+| wing_r | 1 | white PETG | outer edge down | 194 x 73 x 86.4 | 23.0 |
+| skirt_r | 1 | black PETG | outer face down; flange and ribs up | 194 x 77 x 6.6 | 14.6 |
+| mast | 1 | black TPU 95A | lying on a flat | 75 x 5 x 4.5 | 1.6 |
+| mast_tip | 1 | red PETG | small end down | 8 x 9 x 10.2 | 0.4 |
+| name_l | 1 | black PLA+, then orange PLA+ | face up | 109 x 12 x 2.2 | 2.8 |
+| name_r | 1 | black PLA+, then orange PLA+ | face up | 109 x 12 x 2.2 | 2.8 |
+| model | 1 | black PLA+, then orange PLA+ | face up | 123 x 11 x 2.2 | 2.9 |
+| tag_r01 | 1 | black PLA+, then orange PLA+ | face up | 34 x 14 x 2.2 | 1.0 |
+| tag_p2 | 1 | black PLA+, then orange PLA+ | face up | 27 x 16 x 2.2 | 0.9 |
+| glacis_slash_l | 1 | orange PLA+ | back down | 6 x 32 x 1.0 | 0.2 |
+| glacis_slash_r | 1 | orange PLA+ | back down | 32 x 6 x 1.0 | 0.2 |
+| nose_bars_l | 1 | orange PLA+ | back down | 30 x 9 x 0.8 | 0.2 |
+| nose_bars_r | 1 | orange PLA+ | back down | 9 x 30 x 0.8 | 0.2 |
+| brow_strip_l | 1 | orange PLA+ | back down | 78 x 4 x 1.0 | 0.3 |
+| brow_strip_r | 1 | orange PLA+ | back down | 4 x 78 x 1.0 | 0.3 |
+| lamp_1_l | 1 | orange PLA+ | back down | 2 x 5 x 3.5 | 0.0 |
+| lamp_1_r | 1 | orange PLA+ | back down | 5 x 2 x 3.5 | 0.0 |
+| lamp_2_l | 1 | orange PLA+ | back down | 2 x 5 x 3.5 | 0.0 |
+| lamp_2_r | 1 | orange PLA+ | back down | 5 x 2 x 3.5 | 0.0 |
+| lamp_3_l | 1 | orange PLA+ | back down | 2 x 5 x 3.5 | 0.0 |
+| lamp_3_r | 1 | orange PLA+ | back down | 5 x 2 x 3.5 | 0.0 |
+| hull_slash_l | 1 | orange PLA+ | back down | 7 x 31 x 1.0 | 0.2 |
+| hull_slash_r | 1 | orange PLA+ | back down | 31 x 7 x 1.0 | 0.2 |
+| hull_slash_thin_l | 1 | orange PLA+ | back down | 3 x 28 x 1.0 | 0.1 |
+| hull_slash_thin_r | 1 | orange PLA+ | back down | 28 x 3 x 1.0 | 0.1 |
+| wing_slash_l | 1 | orange PLA+ | back down | 29 x 8 x 1.0 | 0.2 |
+| wing_slash_r | 1 | orange PLA+ | back down | 8 x 28 x 1.0 | 0.2 |
+| wing_slash_thin_l | 1 | orange PLA+ | back down | 25 x 4 x 1.0 | 0.1 |
+| wing_slash_thin_r | 1 | orange PLA+ | back down | 4 x 24 x 1.0 | 0.1 |
+| wing_tip_l | 1 | red PETG | back down | 16 x 5 x 1.0 | 0.1 |
+| wing_tip_r | 1 | red PETG | back down | 5 x 16 x 1.0 | 0.1 |
+| tail_light_l | 1 | red PETG | back down | 4 x 34 x 1.5 | 0.2 |
+| tail_light_r | 1 | red PETG | back down | 4 x 34 x 1.5 | 0.2 |
+| voice_box (option: voice) | 1 | black PETG | far wall down | 30 x 32 x 24.0 | 6.4 |
+| eye_bezel (option: eye) | 1 | black PETG | back down | 31 x 21 x 2.2 | 0.9 |
+| eye_blank (instead of the eye) | 1 | black PETG | back down | 31 x 21 x 1.6 | 1.2 |
 
 Fasteners the shell adds (lengths in the owned kits `[measure]`):
 
-- M3 heat-set insert: 20
-- M2 countersunk x 6: 18
+- M3 heat-set insert: 16
+- M2 countersunk x 6: 26
 - M3 button head x 8: 16
-- M3 button head x 12: 2
-- M3 button head x 16: 2
-- M3 button head x 20: 4
-- M3 nut: 2
+- M3 button head x 12: 6
+- M3 nut: 4
 
 ### Mass and balance with the shell (estimates)
 
-- Printed parts weigh a share of solid that depends on the part: 0.2 mm layers, 2 walls, 4 top and 4
-  bottom layers, 15 % infill (`shell/parts.py`); the screws are estimated from steel and brass.
-- Shell: 269 g printed and 32 g of screws, inserts and nuts: **300 g**, 14.8% of the bare robot (2033 g; budget 15%, 305 g).
-  That is with both options; without them 278 g (13.7%), the light bar alone 288 g (14.2%), the voice pod alone 291 g (14.3%).
-- With the shell: 2333 g, centre of mass x = 8.9, y = -1.0, z = 92.1 mm; tip-over 45 deg sideways, 34 deg forwards.
+- Printed parts weigh a share of solid that depends on the wall (`shell/spec.py`); the screws are estimated from
+  steel and brass. The slicer's own grams are in `../print/PLATES.md`.
+- Shell: 275 g printed and 29 g of screws, inserts and nuts: **303 g**, 14.9% of the bare robot (2033 g; budget 15%, 305 g).
+  That is with both options; without them 296 g (speaker box 6.4 g, eye bezel 0.9 g).
+- With the shell: 2336 g, centre of mass x = 10.5, y = -0.4, z = 91.2 mm; tip-over 46 deg sideways, 34 deg forwards.
 - Drive at 11.1 V (seller table `[measure]`), bare / with the shell: turning on the spot 22% / 26% of stall (0.42 A a motor), a 15 degree ramp 11% / 12%.
-- Cruise speed on the flat 491 / 490 mm/s against the firmware's 500 mm/s full scale: the 80 mm wheels top out 2.1% under it on a nominal pack (open point in `docs/design/2026-12-redesign.md`).
+- Cruise speed on the flat 491 / 490 mm/s against the firmware's 500 mm/s full scale.
 
 ### Shell checks
 
 - No shell part intersects the frame, a bought part or another shell part, with the camera at 0, 10 and 20 deg.
-- Closest part to a spinning tyre: shell_bulkhead_1, 4.5 mm from the rl tyre (at least 4).
-- Highest shell part: shell_light_bar_1 at z = 183.6 mm, 5.2 mm under the scan plane.
+- Every M3 screw runs free through its holes, a hex key reaches its head in the order of the manual, and it has at least 4.0 mm in its insert (m3_wing_front_l).
+- Closest part to a spinning tyre: shell_skirt_l, 6.7 mm from the fl tyre (at least 4).
+- Highest shell part: shell_mast_tip at z = 181.1 mm, 7.7 mm under the scan plane (at least 4).
 - Nothing of the shell in the camera's view (66.1 x 49.5 deg `[measure]`) at 0, 10 or 20 deg of tilt.
-- Every shell part fits the bed as it prints (200 mm the longest).
-- No part needs supports: the biggest face looking down steeper than 44 deg off the bed is 54 mm2 (screw seats and hole edges, bridged). Not sliced yet.
-- Over today's Jetson model (top z = 149.0 mm): 15.2 mm to the nearest part (shell_spine_r); at least 15 mm asked. The Orin Nano Super's height and fan are `[measure]`.
-- Jetson air: intake 1468 mm2 (the two gaps between the steps), exhaust 6510 mm2 (gills 1440, connector window 3990, bulkhead slots 1080); a 40 mm fan is 1257 mm2.
-- Each battery comes out with its hatch off: lift it 26 mm, slide it 15 mm back and 9.5 mm out, lift it over the shoulder and take it out sideways (battery size `[measure]`).
-- Letters: capitals 7.0 and 6.0 mm, no stroke under 0.8 mm (every glyph survives 0.4 mm off each side).
-- Voice (optional): the speaker's back cavity is 16.1 cm3 (15 to 20 asked), walls 1.6 mm, a 5.5 mm port; speaker, buzzer and PAM8403 (sizes `[measure]`) clear of every part. Without the pod the rail's screw holes and the bulkhead's grille stay closed (knock-outs).
+- The longest part is wing_r, 194.0 mm on the bed (at most 195).
+- No part needs supports: the biggest face looking down steeper than 44 deg off the bed is 20 mm2 (mast_tip).
+- Over today's Jetson model (top z = 149.0 mm): 15.3 mm to the nearest part (shell_hull); at least 15 asked. The Orin Nano Super's height and fan are `[measure]`.
+- Jetson air: intake 2089 mm2 (the roof's lattice), exhaust 2889 mm2 (side lattice, connector notch, tail slots); a 40 mm fan is 1257 mm2.
+- Each battery comes out with its wing off: lift it 26 mm, slide it 15 mm back, take it out sideways over the wheels (battery size `[measure]`).
+- Letters: capitals of 6 mm or more, no stroke under 0.8 mm.
+- Voice (optional): the speaker's back cavity is 16.3 cm3 (15 to 20 asked); speaker, buzzer, PAM8403 and the OLED (sizes `[measure]`) clear every part. The speaker port and the buzzer's grille are knock-outs.

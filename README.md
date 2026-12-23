@@ -9,9 +9,9 @@
 > our own EKF, calibrated from data, under a lidar, a depth camera and a Jetson Nano. The successor
 > of the two-motor Olivaw car, built to make mapping measurable.
 
-![Olivaw Rover with the optional Pathfinder shell, drawn from the CAD](docs/manual/img/hero-shell.png)
+![Olivaw Rover with the optional Vector shell, a render of the CAD](docs/manual/img/hero-shell-color.png)
 
-Drawn with the optional **Pathfinder shell** (chapter E of the manual; the bare frame below it stays the
+Drawn with the optional **Vector shell** (chapter E of the manual; the bare frame below it stays the
 default, `[shell] fitted = false` in `hardware/params.toml`). The bare robot:
 [docs/manual/img/hero.png](docs/manual/img/hero.png).
 
@@ -44,10 +44,14 @@ not the Nano's drawn here `[measure]`), its 5 V 9 A converter, and the small par
 [`hardware/bom.md`](hardware/bom.md): switches, fuses, a capacitor, resistors, straps, M3 screws
 and inserts, standoffs for the drivers.
 
-**The Pathfinder shell** is optional and comes after bring-up: 35 printed pieces (wedge nose, carapace
-steps, crown round the lidar, orange hub caps, raised "OLIVAW ROVER" and "PROJECT OLIVAW | P2"
-plates, an orange livery), about 300 g with its two options (a light bar, a pod for a droid voice).
-Design, checks and open points: [`docs/design/2026-12-redesign.md`](docs/design/2026-12-redesign.md).
+**The Vector shell** is optional and comes after bring-up: 48 printed pieces (a hull that falls to the
+back, a swept visor over the camera, a sharp glacis on a flexible splitter, pitched wings that are the
+battery doors, turbine hub caps, raised "OLIVAW ROVER" and "PROJECT OLIVAW | P2" plates), about 303 g by the
+CAD's estimate with its two options (an OLED eye, a droid voice). Ready plates for each spool:
+[`hardware/print/PLATES.md`](hardware/print/PLATES.md). Design, checks and open points:
+[`docs/design/2026-12-redesign-d.md`](docs/design/2026-12-redesign-d.md).
+
+![The Vector shell, exploded](docs/manual/img/shell-exploded.png)
 
 ## Where things are
 
@@ -56,6 +60,7 @@ Design, checks and open points: [`docs/design/2026-12-redesign.md`](docs/design/
 | [`hardware/params.toml`](hardware/params.toml) | Every dimension, pin and constant: the one source of truth |
 | [`hardware/bom.md`](hardware/bom.md) | Parts owned, in transit, to buy; power budget per rail |
 | [`hardware/cad/`](hardware/cad/CAD_REPORT.md) | CAD in code (CadQuery): assembly STEP, STEP and STL per part, checks report; the shell in `shell/` |
+| [`hardware/print/`](hardware/print/PLATES.md) | Print plates per spool, made from the STLs and sliced once as a check |
 | [`hardware/schematics/`](hardware/schematics/pin-map.md) | Generated wiring diagrams and the rule-checked pin map |
 | [`firmware/`](firmware/README.md) | Rust: host-tested `no_std` crates, the safety contract, the ESP32 binary |
 | [`sim/`](sim/README.md) | Python: the simulator, the reference estimators, calibration, experiments |

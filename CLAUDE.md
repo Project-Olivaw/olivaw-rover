@@ -10,8 +10,8 @@ sentence true everywhere: do not write "measured", "works" or "tested on the rob
   `scripts/verify.sh`.
 - `firmware/rover-params/src/lib.rs`, `fixtures/*.json`, `hardware/schematics/pin-map.md`,
   `hardware/cad/CAD_REPORT.md`, `hardware/cad/shell-fasteners.json`, `docs/manual/README.md` and
-  `docs/manual/steps.json` are generated. Do not edit them.
-- The Pathfinder shell (`hardware/cad/shell/`) is a variant: `[shell] fitted` in `params.toml`,
+  `docs/manual/steps.json` are generated, and so is all of `hardware/print/` but its scripts. Do not edit them.
+- The Vector shell (`hardware/cad/shell/`) is a variant: `[shell] fitted` in `params.toml`,
   false by default. The bare frame must stay buildable without it.
 - Derive before coding: a change to the odometry, the EKF, the calibration, the PI loop or the
   deskew starts in `docs/derivations/`, with a worked number that a test then asserts.
@@ -33,7 +33,9 @@ scripts/verify.sh                         # everything; --quick skips the ESP32 
 cd sim && uv run pytest                   # derivation numbers and roadmap criteria
 cd firmware && cargo test --workspace     # host tests
 cd firmware/rover-fw && . ~/export-esp.sh && cargo build --release
-hardware/cad/cad.sh                       # rebuild STEP, STL, report
+hardware/cad/cad.sh                       # rebuild STEP, STL, report, print plates
+python3 hardware/print/slicecheck.py      # slice every plate (OrcaSlicer), after the CAD
+docs/design/work/shell-d/run.sh           # Blender: hero, exploded view, chapter E's step pictures
 cd docs/manual && LATEX_IMAGE=cv-latex-es ./build.sh    # needs Docker
 cd video && pnpm verify
 ```

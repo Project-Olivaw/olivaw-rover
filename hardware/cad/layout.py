@@ -71,7 +71,7 @@ M3_PILOT = C["m3_pilot_mm"]
 BOSS_H = 5.0                                      # printed bosses under the circuit boards
 
 # Shell mounting points (hardware/cad/shell). Holes and bosses in the frame that do nothing on the
-# bare robot; they let the Pathfinder shell bolt on without reprinting the frame.
+# bare robot; they let the Vector shell bolt on without reprinting the frame.
 NOSE_SCREWS = [(93.0, 47.0), (93.0, -47.0)]       # chassis: the TPU nose, M3 x 12 from the top into nuts
 SPINE_BOSSES = [(45.0, 35.0), (45.0, -35.0)]      # upper deck: the spines' front feet, insert from the top
 SHELL_BOSS_D, SHELL_BOSS_H = 9.4, 4.0             # boss diameter (2 x the insert), height over the deck

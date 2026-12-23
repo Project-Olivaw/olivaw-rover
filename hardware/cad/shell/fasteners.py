@@ -1,86 +1,84 @@
 """Every screw, insert and nut the shell adds, placed in the robot frame. build.py writes them to
-shell-fasteners.json for the manual (which has no CadQuery) and the mass check sums them.
+shell-fasteners.json for the manual (which has no CadQuery); checks.py proves that each screw's shank runs through
+its holes and ends in its insert or nut; report.py sums them.
 
-A screw is drawn from its seat (where the head's underside sits) with `out` pointing from the shank
-to the head. Masses are estimates (steel shank plus head, brass insert), not weighed."""
-import math
+A screw sits at `seat` (where a button head's underside, or a countersunk head's top face, lies) with `out` pointing
+from the shank to the head. `into` names the insert or nut it ends in. `reach` is the room a hex key needs over the
+head. Masses are estimates (steel, brass), not weighed."""
+from layout import BULK_BLOCK_X0, BULK_BLOCKS, CH_Z1, NOSE_SCREWS, POSTS, SPINE_BOSSES, UP_Z0
 
-import cadquery as cq
-from layout import NOSE_SCREWS, SPINE_BOSSES, UP_Z0
+from shell import hull, marks, nose, sides, tail, trim, visor
+from shell.dims import TAIL, VISOR
+from shell.parts import STAGE, model_at, name_at
 
-from shell import marks, rear, sides, top, voice, wheel
-from shell.geom import BULK_X0, STEP_TOP, C
-
-MASS_G = {"m3": lambda length: 0.25 + 0.0555 * length,     # button head plus shank
-          "m2cs": lambda length: 0.06 + 0.0247 * length,
-          "insert": lambda length: 0.35, "nut": lambda length: 0.24}
+MASS_G = {"m3": lambda n: 0.25 + 0.0555 * n, "m2cs": lambda n: 0.06 + 0.0247 * n, "insert": lambda n: 0.35, "nut": lambda n: 0.24}
 UP, DOWN, BACK = (0, 0, 1), (0, 0, -1), (-1, 0, 0)
+SIDES = ((1, "l"), (-1, "r"))
+KEY_SHORT = 16.0                            # the short arm of an L key, where something is above the head
 
 
-def _f(name, kind, length, seat, out, step, optional=False):
-    return dict(name=name, kind=kind, length=length, seat=[round(v, 2) for v in seat], out=list(out), step=step,
-                optional=optional)
+def _f(name, kind, length, seat, out, stage, into="", reach=40.0, where=""):
+    return dict(name=name, kind=kind, length=length, seat=[round(v, 3) for v in seat], out=[round(v, 5) for v in out],
+                stage=stage, into=into, reach=reach, where=where)
 
 
-def _moved(loc, p):
-    return cq.Vertex.makeVertex(*p).moved(loc).Center().toTuple()
+def _m3(F, name, length, seat, out, target, stage, kind="insert", reach=40.0, frame=False):
+    """A screw and what it ends in: `target` is the insert's face or the nut's near side."""
+    t = f"{'ins' if kind == 'insert' else 'nut'}_{name}"
+    F.append(_f(f"m3_{name}", "m3", length, seat, out, stage, into=t, reach=reach))
+    F.append(_f(t, kind, 0, target, out, stage, where="frame" if frame else ""))
 
 
-def _plate_screws(kind_name, body_info, loc, step, normal):
-    x = body_info["length"] / 2 - 4.5
-    out = []
-    for i, sx in enumerate((-x, x), 1):
-        out.append(_f(f"{kind_name}_{i}", "m2cs", 6, _moved(loc, (sx, 0, marks.PLATE_T)), normal, step))
-    return out
+def _m2(F, name, seat, out, stage):
+    F.append(_f(f"m2_{name}", "m2cs", 6, seat, out, stage))
 
 
-def fasteners(light_bar=True, voice_pod=True):
+def _nose(F):
+    for i, (x, y) in enumerate(NOSE_SCREWS, 1):                                  # chassis to splitter
+        _m3(F, f"splitter_{i}", 12, (x, y, CH_Z1), UP, (x, y, nose.NUT_Z + 2.4), STAGE["splitter"], kind="nut")
+    for sy, s in SIDES:                                                          # up through the splitter into the glacis
+        x, y = nose.SX, sy * nose.SY
+        _m3(F, f"glacis_{s}", 12, (x, y, nose.SEAT_Z), DOWN, (x, y, nose.Z0), STAGE["glacis"], reach=30.0)
+
+
+def _tail(F):
+    x0, x1 = hull.TAIL_X0, hull.TAIL_X1
+    (hy, hz), (wy, wz), (dy, dz) = TAIL["hull_screw_mm"], TAIL["wing_screw_mm"], TAIL["diffuser_screw_mm"]
+    for i, y in enumerate(BULK_BLOCKS, 1):
+        _m3(F, f"tail_{i}", 8, (x0, y, tail.DECK_SCREW_Z), BACK, (BULK_BLOCK_X0, y, tail.DECK_SCREW_Z), STAGE["tail"], frame=True)
+    for sy, s in SIDES:
+        _m3(F, f"diffuser_{s}", 8, (x0 - 1.6, sy * dy, dz), BACK, (x1, sy * dy, dz), STAGE["tail"], kind="nut")
+        _m3(F, f"hull_rear_{s}", 8, (hull.REAR_X, sy * hy, hz), BACK, (x0, sy * hy, hz), STAGE["hull"])
+        _m3(F, f"wing_rear_{s}", 8, (x0, sy * wy, wz), BACK, (x1, sy * wy, wz), STAGE["wings"])
+
+
+def fasteners():
     F = []
-    for i, (x, y) in enumerate(NOSE_SCREWS, 1):                                      # nose
-        F.append(_f(f"m3_nose_{i}", "m3", 12, (x, y, 58.0), UP, "nose"))
-        F.append(_f(f"nut_nose_{i}", "nut", 0, (x, y, 46.2), DOWN, "nose"))
-    for i, s in enumerate((1, -1), 1):                                               # front posts
-        px, py = sides.POST
-        F.append(_f(f"m3_post_{i}", "m3", 20, (px, s * py, sides.SEAT_Z), UP, "rails"))
-    for i, (x, y) in enumerate(SPINE_BOSSES, 1):                                     # spine feet
-        fz = top.UP_Z1 + top.SHELL_BOSS_H
-        F.append(_f(f"m3_spine_foot_{i}", "m3", 8, (x, y, fz + 3.0), UP, "spines"))
-        F.append(_f(f"ins_spine_foot_{i}", "insert", 0, (x, y, fz), DOWN, "frame"))
-    holes = [(y, z, "deck") for y, z in rear.DECK_SCREWS]
-    holes += [(s * sides.RAIL_SCREW[1], sides.RAIL_SCREW[2], "rail") for s in (1, -1)]
-    holes += [(s * top.REAR_SCREW[1], top.REAR_SCREW[2], "spine") for s in (1, -1)]
-    for i, (y, z, what) in enumerate(holes, 1):                                      # bulkhead
-        F.append(_f(f"m3_bulkhead_{i}", "m3", 8, (BULK_X0, y, z), BACK, "bulkhead"))
-        F.append(_f(f"ins_bulkhead_{i}", "insert", 0, (BULK_X0 + 2.4, y, z), (1, 0, 0), "frame" if what == "deck" else what + "s"))
-    for i, (x, zt) in enumerate(zip(top.STEP_BOSS_X, STEP_TOP), 1):                  # steps
-        for j, s in enumerate((1, -1), 1):
-            F.append(_f(f"m3_step_{i}_{j}", "m3", 8, (x, s * top.BOSS_Y, zt), UP, "steps"))
-            F.append(_f(f"ins_step_{i}_{j}", "insert", 0, (x, s * top.BOSS_Y, zt - C), DOWN, "spines"))
-    for i, x in enumerate(top.CROWN_BOSS_X, 1):                                      # crown, light bar
-        for j, s in enumerate((1, -1), 1):
-            long = light_bar and x == top.CROWN_BOSS_X[1]
-            seat = (x, s * top.BOSS_Y, top.BAR["z"][1] - 3.0) if long else (x, s * top.BOSS_Y, top.CROWN_Z + C)
-            F.append(_f(f"m3_crown_{i}_{j}", "m3", 16 if long else 8, seat, UP, "light_bar" if long else "crown"))
-            F.append(_f(f"ins_crown_{i}_{j}", "insert", 0, (x, s * top.BOSS_Y, top.CROWN_Z), DOWN, "spines"))
-    loc = wheel.cap_location()
-    for k, a in enumerate(wheel.SCREW_DEG, 1):                                       # hub caps
-        p = (wheel.SCREW_R * math.cos(math.radians(a)), wheel.SCREW_R * math.sin(math.radians(a)), wheel.BACK + 1.0)
-        for n, sx, sy in (("fl", 1, 1), ("rl", -1, 1), ("fr", 1, -1), ("rr", -1, -1)):
-            x, y, z = _moved(loc, p)
-            # the other corners: the cap is turned half a turn on the right (as build.corners)
-            cx = wheel.AXLE_X
-            xx = (x - cx) * sy + sx * cx
-            F.append(_f(f"m2_cap_{n}_{k}", "m2cs", 6, (xx, sy * y, z), (0, sy, 0), "caps"))
-    if voice_pod:                                                                    # speaker pod, from below
-        for i, (x, y) in enumerate(voice.BOSSES, 1):
-            F.append(_f(f"m3_voice_{i}", "m3", voice.screw_length(y), (x, y, voice.BLOCK_Z0), DOWN, "voice", optional=True))
-            F.append(_f(f"ins_voice_{i}", "insert", 0, (x, y, voice.sh(y) + voice.FOAM), UP, "voice", optional=True))
-    _, _, info = marks.name_plate()
-    for s, n in ((1, "l"), (-1, "r")):
-        F += _plate_screws(f"m2_name_{n}", info, marks.name_location(s), "plates", (0, s, 0))
-    _, _, info = marks.model_plate()
-    F += _plate_screws("m2_model", info, marks.model_location(), "plates", BACK)
+    for c, dx in (("f", 0.0), ("b", -2 * trim.AXLE_X)):                          # hub caps
+        for sy, s in SIDES:
+            for k, (x, y, z) in enumerate(trim.cap_screws(), 1):
+                _m2(F, f"cap_{c}{s}_{k}", (x + dx, sy * y, z), (0, sy, 0), STAGE["caps"])
+    _nose(F)
+    _tail(F)
+    for i, (x, y) in enumerate(SPINE_BOSSES, 1):                                 # hull feet, through the roof
+        _m3(F, f"hull_foot_{i}", 8, (x, y, hull.FOOT_Z + 3.4), UP, (x, y, hull.FOOT_Z), STAGE["hull"], frame=True, reach=70.0)
+    for i, (x, y) in enumerate(hull.COLLAR_SCREWS, 1):
+        _m3(F, f"collar_{i}", 8, (x, y, hull.collar_seat(x)), UP, (x, y, hull.roof_z(x)), STAGE["visor"])
+    for sy, s in SIDES:
+        for k, (x, y) in enumerate(VISOR["arm_screws_mm"], 1):
+            _m3(F, f"visor_{s}{k}", 8, (x, sy * y, visor.seat_z()), UP, (x, sy * y, hull.roof_z(x)), STAGE["visor"])
+        px, py = POSTS[0]
+        F.append(_f(f"m3_wing_front_{s}", "m3", 12, (px, sy * py, sides.TAB_Z + sides.TAB_T), UP, STAGE["wings"], into="post", reach=KEY_SHORT))
+        for k, (p, n) in enumerate(sides.skirt_seats(), 1):
+            _m2(F, f"skirt_{s}{k}", (p[0], sy * p[1], p[2]), (0, sy, 0), STAGE["skirts"])
+        for k, (p, n) in enumerate(marks.screw_seats(marks.name_plate()[2], name_at(sy)), 1):
+            _m2(F, f"name_{s}{k}", p, n, STAGE["trim"])
+    for k, (p, n) in enumerate(marks.screw_seats(marks.model_plate()[2], model_at()), 1):
+        _m2(F, f"model_{k}", p, n, STAGE["trim"])
     return F
+
+
+POST_INSERT_Z = UP_Z0                       # the front posts' own inserts: the wing's front screws end there
 
 
 def mass_g(F):
@@ -88,9 +86,10 @@ def mass_g(F):
 
 
 def counts(F):
-    """{(kind, length): count}, for the BOM and the report."""
+    """{(kind, length): count}, for the report and the bill of materials."""
     out = {}
     for f in F:
-        k = (f["kind"], f["length"])
-        out[k] = out.get(k, 0) + 1
+        out[(f["kind"], f["length"])] = out.get((f["kind"], f["length"]), 0) + 1
     return dict(sorted(out.items()))
+
+

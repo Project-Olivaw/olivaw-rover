@@ -1,5 +1,5 @@
 """The robot's CAD, in code. Reads ../params.toml and writes the assembly STEP, one STEP and one
-STL per printed part, the Pathfinder shell (shell/, its own STEP and STL folders and assembly) and
+STL per printed part, the Vector shell (shell/, its own STEP and STL folders and assembly) and
 CAD_REPORT.md. Run ./cad.sh.
 
 Every component gets a name the manual can select: chassis_1, wheel_fl ... Bought parts are the

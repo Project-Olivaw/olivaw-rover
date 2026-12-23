@@ -32,8 +32,8 @@ Checked against the project's hardware pool on 20 December 2026.
 | ELEGOO Rapid PETG white | 4 kg | 29 December 2026 | Chassis, upper deck, lidar tower |
 | ELEGOO PLA+ orange | 1 kg | 21 to 23 December 2026 | Wheels (the owned spool is enough for four) |
 | Taiss M2 to M5 countersunk screw kit, black | 1 | 30 December 2026 | Countersunk heads: check them against the counterbored holes before using them |
-| ELEGOO PLA+ white | 2 kg | 21 December 2026 | The Pathfinder shell's covers, hatches and plates |
-| ELEGOO PLA matte yellow | 1 kg | 21 to 23 December 2026 | The shell's beacon and lamp lenses |
+| ELEGOO PLA+ white | 2 kg | 21 December 2026 | Spare: the Vector shell does not use it |
+| ELEGOO PLA matte yellow | 1 kg | 21 to 23 December 2026 | Spare: the Vector shell does not use it |
 
 ## To buy
 
@@ -75,55 +75,56 @@ black for the brackets that hide inside.
 | `deck_upper` | 1 | Rapid PETG white | Flat side down |
 | `lidar_tower` | 1 | Rapid PETG white | Platform down |
 | `astra_base` | 1 | PETG black | As drawn |
-| `astra_cradle` | 1 | PETG black | On its front lip |
+| `astra_cradle` | 1 | PETG black | On its front lip, **with supports** under its two ledges |
 | `wheel` | 4 | PLA+ orange | Disc down |
 | `tyre` | 4 | TPU 95A black | On its side |
 
 Sizes, volumes and estimated masses: [`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). Files: `cad/stl/`.
 
-### The Pathfinder shell (optional; after the bare robot is up)
+### The Vector shell (optional; after the bare robot is up)
 
 The shell is a variant (`[shell] fitted` in `params.toml`, false by default): print it after
-bring-up, as `docs/design/2026-12-redesign.md` and chapter E of the manual describe. Files:
-`cad/stl/shell/`, each STL lying as it prints. No part needs supports (checked on the geometry, not
-sliced yet). 0.2 mm layers.
+bring-up, as chapter E of the manual describes. Print the plates in [`print/`](print/PLATES.md); single
+STLs are in `cad/stl/shell/`. No part needs supports. 0.2 mm layers, 3 mm brim.
 
 | Part | Qty | Spool | Notes |
 | --- | --- | --- | --- |
-| `hub_cap` | 4 | PLA+ orange | Back face down |
-| `nose` | 1 | TPU 95A black | Underside down, 3 walls, 10 % gyroid |
-| `glacis_l`, `glacis_r` | 1 + 1 | PLA+ white | Outer face down |
-| `stripe_l`, `stripe_r` | 1 + 1 | PLA+ orange | Outer face down, 1 mm; glued on the glacis halves |
-| `side_rail_l`, `side_rail_r` | 1 + 1 | Rapid PETG white | On the blade's outer face; 200 mm long, the longest part |
-| `hatch_l`, `hatch_r` | 1 + 1 | PLA+ white | Outer face down. Print one hatch and one rail first and try the latch |
-| `name_plate` | 2 | PLA+ white, then PLA+ orange | Face up. **Pause at 2.0 mm** (before layer 11), swap to orange for the letters |
-| `model_plate` | 1 | PLA+ white, then PLA+ orange | Face up, pause at 2.0 mm as above |
-| `spine_l`, `spine_r` | 1 + 1 | Rapid PETG white | Outer face down |
-| `step_1`, `step_2`, `step_3`, `crown` | 1 each | PLA+ white | Top face down |
-| `bulkhead` | 1 | Rapid PETG white | Back face down |
-| `mast` | 1 | TPU 95A black | Lying on its flat; a flexible whip |
-| `hazard` | 4 | PLA matte yellow | Back face down, 0.8 mm; pressed into the bulkhead's chevron pockets |
-| `mast_tip` | 1 | PLA matte yellow | Top down |
-| `light_bar` (optional) | 1 | PETG black | Top face down |
-| `lens` (optional) | 4 | PLA matte yellow | Front face down; press into the light bar |
-| `voice_pod` (optional) | 1 | PETG black | Top face down. Only for the droid voice, below |
+| `hull` | 1 | Rapid PETG white | Roof down |
+| `glacis` | 1 | Rapid PETG white | Top edge down |
+| `wing_l`, `wing_r` | 1 + 1 | Rapid PETG white | Outer edge down; the battery doors, 194 mm, the longest parts |
+| `visor`, `collar` | 1 each | PETG black | Top down; bottom down |
+| `tail`, `diffuser` | 1 each | PETG black | Back face down; web down |
+| `skirt_l`, `skirt_r` | 1 + 1 | PETG black | Outer face down, ribs up |
+| `splitter`, `mast` | 1 each | TPU 95A black | 3 walls, 10 % gyroid |
+| `hub_cap_l`, `hub_cap_r` | 2 + 2 | PLA+ black, then PLA+ orange | Back face down. **Pause at 1.6 mm** (after layer 8), swap to orange |
+| `name_l`, `name_r`, `model`, `tag_r01`, `tag_p2` | 1 each | PLA+ black, then PLA+ orange | Same plate and same pause as the hub caps |
+| Inlays: `glacis_slash`, `nose_bars`, `brow_strip`, `lamp_1` to `lamp_3`, `hull_slash`, `hull_slash_thin`, `wing_slash`, `wing_slash_thin` | 1 + 1 each | PLA+ orange | Back down, 0.8 to 1 mm (lamps 3.5 mm); glued |
+| `tail_light`, `wing_tip`, `mast_tip` | 1 + 1, 1 + 1, 1 | PETG red | Glued |
+| `eye_bezel` (optional) | 1 | PETG black | For the OLED eye. Without the eye print `eye_blank` instead |
+| `voice_box` (optional) | 1 | PETG black | Only for the droid voice, below |
 
-About 269 g of filament and 32 g of screws with both options: 300 g, 14.8 % of the robot, under
-the 15 % budget (305 g); 278 g (13.7 %) without the options, 288 g with the light bar alone, 291 g
-with the voice pod alone ([`cad/CAD_REPORT.md`](cad/CAD_REPORT.md)).
+About 275 g of plastic and 29 g of screws, inserts and nuts with both options: 303 g, 14.9 % of the
+robot's estimate, under the 15 % budget (305 g); 296 g without the options
+([`cad/CAD_REPORT.md`](cad/CAD_REPORT.md)). The two-colour prints also need about 25 g
+of black PLA+, and the red parts 1 g of red PETG: spools ESTEL's list has, not this one's.
+
+### OLED eye (optional)
+
+A 0.96 inch SSD1306 module, I2C (27.3 x 27.8 mm board, 26.7 x 19.3 mm glass, all `[measure]`), sits behind the glacis's
+left window on foam tape, pins down. Nothing depends on it; the firmware does not drive it yet.
 
 ### Droid voice (optional; reserved in the shell, nothing depends on it)
 
 The shell keeps room for a voice; the electronics and the sounds come from the `olivaw-voice` kit,
 which is not part of this repository. Without these parts the plain shell is complete: the
-bulkhead's buzzer grille and the right rail's two screw holes are knock-outs, closed by a skin.
+tail's buzzer grille and the left wing's speaker port are knock-outs, closed by a skin.
 
 | Part | Qty | Where |
 | --- | --- | --- |
-| Passive buzzer, about 12 mm round `[measure]`, or a KY-006 board (about 18.5 x 15 mm `[measure]`) | 1 | Ring on the bulkhead's inner face, low on the right beside the power switch; push a pin through the seven grille holes first |
-| Micro speaker "1020", 1 W 8 ohm, about 20 x 10 x 4 mm `[measure]` | 1 | Glued into the frame in `voice_pod`, firing sideways through the 5.5 mm port; back cavity 16.1 cm3 |
+| Passive buzzer, about 12 mm round `[measure]`, or a KY-006 board (about 18.5 x 15 mm `[measure]`) | 1 | Ring on the tail's inner face, on the right; push a pin through the seven grille holes first |
+| Micro speaker "1020", 1 W 8 ohm, about 20 x 10 x 4 mm `[measure]` | 1 | Under the left wing's skin, firing up through the 5.5 mm port, in the sealed `voice_box`; back cavity 16.3 cm3 |
 | Mini PAM8403 amplifier board, about 22 x 18 mm `[measure]` | 1 | Foam tape under the upper deck, over the 5 V converter, away from the motor drivers and wires |
-| Double-sided foam tape, about 0.5 mm `[measure]` | a strip | Seals the pod's rim on the right rail's shoulder |
+| Double-sided foam tape, about 0.5 mm `[measure]` | a strip | Seals the box's rim on the wing's skin |
 
 ## Fasteners
 
@@ -144,15 +145,11 @@ print first.
 
 | Fastener | Qty | Where |
 | --- | --- | --- |
-| M3 x 8 button head | 16 | Spines' feet 2, bulkhead 6, steps 6, crown 2 (4 without the light bar) |
-| M3 x 12 button head | 2 | Nose, from the top of the chassis into nuts |
-| M3 x 16 button head | 2 | Light bar and crown together (optional) |
-| M3 x 20 button head | 2 | Front posts' top screws: deck, glacis flange and side rail; they replace two of the M3 x 8 |
-| M3 nut | 2 | Nose |
-| M3 heat-set insert, 4.6 x 5.7 mm | 18 | Upper deck 4 (spines' feet, bulkhead), spines 12, side rails 2 |
-| M2 x 6 countersunk | 18 | Hub caps 12, name and model plates 6 |
-| M3 x 20 button head | 2 more | Voice pod (optional): up through the right rail's rear block |
-| M3 heat-set insert | 2 more | Voice pod (optional): its two bosses |
+| M3 x 8 button head | 16 | Tail to deck 2, diffuser 2, hull 4, visor 4, collar 2, wings 2 |
+| M3 x 12 button head | 6 | Splitter 2, glacis 2, wings 2 (the front posts' top screws; they replace two of the M3 x 8) |
+| M3 nut | 4 | Splitter 2, diffuser 2 |
+| M3 heat-set insert, 4.6 x 5.7 mm | 16 | Upper deck 4, hull 6, glacis 2, tail 2, wings 2 |
+| M2 x 6 countersunk | 26 | Hub caps 12, skirts 8, name and model plates 6 |
 
 ## Power budget
 

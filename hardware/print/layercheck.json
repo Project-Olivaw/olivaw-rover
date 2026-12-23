@@ -1,0 +1,255 @@
+{
+ "astra_cradle": {
+  "islands": [],
+  "ledges": [
+   [
+    12.1,
+    81.0
+   ],
+   [
+    12.1,
+    81.0
+   ],
+   [
+    32.1,
+    393.1
+   ]
+  ],
+  "widest_bridge_mm": 6.5
+ },
+ "brow_strip_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "brow_strip_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "collar": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "diffuser": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "eye_bezel": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "eye_blank": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "glacis": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.3
+ },
+ "glacis_slash_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "glacis_slash_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "hub_cap_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 1.0
+ },
+ "hub_cap_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 1.0
+ },
+ "hull": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 2.6
+ },
+ "hull_slash_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "hull_slash_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "hull_slash_thin_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "hull_slash_thin_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "lamp_1_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "lamp_1_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "lamp_2_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "lamp_2_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "lamp_3_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "lamp_3_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "mast": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "mast_tip": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 3.4
+ },
+ "model": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "name_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "name_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "nose_bars_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "nose_bars_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "skirt_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "skirt_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "splitter": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 5.6
+ },
+ "tag_p2": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "tag_r01": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "tail": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 3.7
+ },
+ "tail_light_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "tail_light_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "visor": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 5.5
+ },
+ "voice_box": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.1
+ },
+ "wing_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 1.0
+ },
+ "wing_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 1.0
+ },
+ "wing_slash_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "wing_slash_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "wing_slash_thin_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "wing_slash_thin_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "wing_tip_l": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ },
+ "wing_tip_r": {
+  "islands": [],
+  "ledges": [],
+  "widest_bridge_mm": 0.0
+ }
+}

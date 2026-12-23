@@ -66,10 +66,14 @@ def load_robot(mesh_dir, y_off, x_off, root_name):
     root.location = (x_off * MM, y_off * MM, 0)
     objs = []
     for f, col in index.items():
+        at = [0.0, 0.0, 0.0]
+        if isinstance(col, dict):                             # {"c": colour, "at": [x, y, z] mm}: exploded views (stage D)
+            col, at = col["c"], col["at"]
         bpy.ops.wm.stl_import(filepath=f"{mesh_dir}/{f}")
         o = bpy.context.selected_objects[0]
         o.name = f[:-4]
         o.scale = (MM, MM, MM)
+        o.location = [v * MM for v in at]
         o.parent = root
         o.data.materials.clear()
         o.data.materials.append(material(col))
@@ -189,15 +193,17 @@ def main(job_path):
     rig = bpy.data.objects.new("rig", None)
     bpy.context.collection.objects.link(rig)
     cyc = studio(job.get("floor", "#3A3834"), job.get("wall", "#2A2926"))
+    if job.get("cutout"):                                     # the robot alone on a transparent ground (video cards)
+        cyc.hide_render, sc.render.film_transparent = True, True
     lo, hi = bounds(objs)
     c = Vector((0, 0, (lo.z + hi.z) / 2))
     s = max((hi - lo).length, 0.3)
     k = job.get("light", 1.0)
-    rigged = [cyc, light("key", (1.0 * s, 1.5 * s, c.z + 1.9 * s), c, 0.9 * s, k * 170 * s * s, "#FFF1E2"),
+    rigged = [cyc, light("key", (1.0 * s, 1.5 * s, c.z + 1.9 * s), c, 0.9 * s, k * job.get("key", 1.0) * 170 * s * s, "#FFF1E2"),
               light("fill", (1.6 * s, -1.4 * s, c.z + 0.3 * s), c, 2.0 * s, k * 28 * s * s, "#E8F0FF"),
               light("rim", (-1.5 * s, -1.0 * s, c.z + 1.5 * s), c, 0.6 * s, k * 220 * s * s, job.get("rim", "#B5E4F5")),
-              light("rim2", (-1.3 * s, 1.3 * s, c.z + 1.2 * s), c, 0.6 * s, k * 130 * s * s, "#FFE0C8"),
-              light("top", (0.2 * s, 0, c.z + 2.4 * s), c, 1.2 * s, k * 55 * s * s, "#FFFFFF")]
+              light("rim2", (-1.3 * s, 1.3 * s, c.z + 1.2 * s), c, 0.6 * s, k * job.get("key", 1.0) * 130 * s * s, "#FFE0C8"),
+              light("top", (0.2 * s, 0, c.z + 2.4 * s), c, 1.2 * s, k * job.get("key", 1.0) * 55 * s * s, "#FFFFFF")]
     for o in rigged:
         o.parent = rig
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))

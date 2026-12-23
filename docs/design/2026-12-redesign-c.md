@@ -2,6 +2,9 @@
 
 December 2026. The robot is still designed and simulated, not built. Nothing here was printed.
 
+> **Chosen on 23 December 2026: B, Vector**, "the most complete and very cyberpunk like but still
+> original". It is detailed into printable parts in [stage D](2026-12-redesign-d.md).
+
 Stage B's Pathfinder (`hardware/cad/shell/`, [stage B notes](2026-12-redesign.md#stage-b-the-pathfinder-detailed))
 passes every check, but it reads as a white box on a deck with orange fenders, and its glacis looks
 added on. The owner turned the same look down on the self-balancer and then approved ESTEL's Lantern

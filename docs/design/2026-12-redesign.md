@@ -2,6 +2,10 @@
 
 December 2026. The robot is still designed and simulated, not built.
 
+> **Superseded on 23 December 2026.** The Vector shell replaced the Pathfinder in `hardware/cad/shell/`
+> ([stage D](2026-12-redesign-d.md)). These notes are kept as written; the Pathfinder's parts, pictures and
+> scripts are in the history at commit `752004e`.
+
 - **Stage A** (below, kept as it was written): three shell concepts to choose from, as massing
   models in `docs/design/concepts/` around the mechanism the CAD already has.
 - **Stage B** ([jump](#stage-b-the-pathfinder-detailed)): the owner chose A, the Pathfinder wedge,
@@ -469,7 +473,7 @@ All in `hardware/cad/CAD_REPORT.md`, run by `cad.sh` and `scripts/verify.sh`:
 
 - Stage B: `hardware/cad/shell/` (the parts, their checks and the report; `livery.py` the stripes,
   stencils, honeycombs and chevrons; `voice.py` the droid voice), built by `hardware/cad/cad.sh`;
-  `pathfinder/make.py`, `render.py`, `build.sh` draw the pictures above. Manual chapter E:
+  `pathfinder/make.py`, `render.py`, `build.sh` drew the pictures above (all of this: commit `752004e`). Manual chapter E:
   `docs/manual/tools/content_shell.py`, `shots_shell.py`, `shell_parts.py`.
 - Video: not re-rendered. The E steps are not in `video/src/timeline.ts`'s shot list, so the video
   leaves them out. Cards to change when it is next cut: "title" and the thumbnail (`PROJECT.hero`,

@@ -9,3 +9,4 @@ node_modules/
 secrets.toml
 runs/
 *.log
+*.tmp.3mf

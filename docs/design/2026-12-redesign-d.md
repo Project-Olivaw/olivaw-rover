@@ -77,18 +77,18 @@ this shell was held to 305 g anyway. The drive margins should be worked out agai
 
 ## Printing
 
-`hardware/print/make.py` lays the frame and the shell on 15 plates by spool ([PLATES.md](../../hardware/print/PLATES.md));
-`cad.sh` runs it. The hub caps, plates and tags are one plate with one pause at 1.6 mm, black PLA+ and then orange PLA+: PETG and PLA do not
+The ready OrcaSlicer files are listed in [PRINT.md](../../hardware/print/PRINT.md); they replaced the 15 plain plates that the first check
+below sliced. The hub caps, plates and tags have two beds of their own, each with one pause at 1.6 mm, black PLA+ and then orange PLA+: PETG and PLA do not
 bond, so both colours are PLA+.
 
-- **Slicer** (`slicecheck.py`): OrcaSlicer 2.5.4's command line, a plain 220 x 220 x 240 mm profile, supports off. All 15 plates and all 47 shell
+- **Slicer, first check** (plain plates, since removed): OrcaSlicer 2.5.4's command line, a plain 220 x 220 x 240 mm profile, supports off. All 15 plates and all 47 shell
   parts slice, about 35 hours for the shell. Together with the layer check below it found four real faults that the CAD's own check had passed: the tip of the glacis' screw lugs, the visor's
   cheek walls, the whip's socket and a ledge on the wings' front tab all started in the air. All four were redrawn.
 - **What it still says:** "floating regions" on the left wing, at some places on the bed and not at others with the same mesh. So
-  `layercheck.py` cuts every shell part into 0.2 mm layers on its own and looks for material that starts in the air. It finds none in any shell part
+  `layercheck.py` cuts every shell part into the layers it is printed with, on its own, and looks for material that starts in the air. It finds none in any shell part
   (widest bridge 5.6 mm, the roof of a screw pocket in the splitter), and it does catch the camera cradle, its control. Watch
   the left wing's first 60 mm anyway.
-- **The bare frame's `astra_cradle` needs supports**: two ledges, 13 and 9 mm deep. The frame was not in this stage; the manual and the plates now say so.
+- **The bare frame's `astra_cradle` needs supports**: two ledges, 13 and 9 mm deep. The frame was not in this stage; the manual and the print files now say so.
 
 ## Options
 
@@ -114,6 +114,6 @@ Nothing depends on either. Without them the shell is complete.
 
 - `hardware/cad/shell/`: the parts (`hull`, `visor`, `nose`, `sides`, `tail`, `trim`, `marks`, `voice`), `fasteners.py`, `checks.py` with
   `proof.py`, `report.py`, `export.py`. All numbers are in `[shell]` of `params.toml`.
-- `hardware/print/`: the plates and the two print checks.
+- `hardware/print/`: the ready print files ([PRINT.md](../../hardware/print/PRINT.md)) and their checks.
 - `docs/design/work/shell-d/run.sh`: every colour picture (Blender), chapter E's steps included.
 - The Pathfinder's parts, pictures and scripts are in the history at commit `752004e`.

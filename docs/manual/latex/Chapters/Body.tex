@@ -33,7 +33,7 @@ are drawn here at real size: hold a screw against the page.
 
 \section{Parts}
 
-Printed parts, by spool. \textbf{White PETG} (the Rapid PETG, still on its way; black PETG prints the same parts): chassis, upper deck and lidar tower. \textbf{Black PETG}: posts, motor mounts, camera base and cradle, \code{fit\_\allowbreak face}. \textbf{Orange PLA+}: wheels and \code{fit\_\allowbreak shaft}. \textbf{Black TPU 95A}: tyres. 0.2 mm layers, 4 walls, 30 \% gyroid (tyres: 3 walls, 15 \%). No part needs supports in the orientation of the files in \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/hardware/cad/stl}{\code{hardware/cad/stl}} except the \textbf{camera cradle}: turn supports on for its two ledges. Every part fits a 200\,×\,200 mm bed.
+Printed parts, by spool. \textbf{White PETG} (the Rapid PETG, still on its way; black PETG prints the same parts): chassis, upper deck and lidar tower. \textbf{Black PETG}: posts, motor mounts, camera base and cradle, \code{fit\_\allowbreak face}. \textbf{Orange PLA+}: wheels and \code{fit\_\allowbreak shaft}. \textbf{Black TPU 95A}: tyres. Print the ready OrcaSlicer files in \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/hardware/print/PRINT.md}{\code{hardware/print}}: the settings are inside. Only the \textbf{camera cradle} has supports, under its two ledges. Every part fits a 200\,×\,200 mm bed.
 
 \begin{center}
 \partcell{1}{part-chassis}{chassis}\partcell{4}{part-mount}{motor mount}\partcell{4}{part-post}{deck post}\partcell{1}{part-upper}{upper deck}\par\vspace{4pt}
@@ -208,7 +208,7 @@ A white hull that falls towards the back, a black swept visor over the camera, a
 
 \begin{center}\includegraphics[width=0.80\linewidth]{shell-exploded}\end{center}
 
-\textbf{Print it} from the ready plates in \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/hardware/print/PLATES.md}{\code{hardware/print}}, one folder per spool. Every part lies as it prints, no shell part needs supports, 0.2 mm layers, 4 walls, a 3 mm brim. \textbf{White PETG}: hull, glacis, wings. \textbf{Black PETG}: visor, collar, tail, diffuser, skirts, and the two options. \textbf{Black TPU 95A}: splitter and whip (3 walls, 10 \% gyroid). \textbf{Orange PLA+} and \textbf{red PETG}: the small inlays. Two options: an OLED eye in the glacis (with its bezel; without it, glue the \code{eye\_\allowbreak blank} plate over the window) and a droid voice (speaker box, buzzer, amplifier).
+\textbf{Print it} from the ready OrcaSlicer files in \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/hardware/print/PRINT.md}{\code{hardware/print}}, one folder per spool, settings inside. Every part lies as it prints, no shell part needs supports. \textbf{White PETG}: hull, glacis, wings. \textbf{Black PETG}: visor, collar, tail, diffuser, skirts, and the two options. \textbf{Black TPU 95A}: splitter and whip. \textbf{Orange PLA+} and \textbf{red PETG}: the small inlays. Two options: an OLED eye in the glacis (with its bezel; without it, glue the \code{eye\_\allowbreak blank} plate over the window) and a droid voice (speaker box, buzzer, amplifier).
 
 \begin{center}
 \partcell{4}{part-shell-cap}{hub cap}\partcell{1}{part-shell-splitter}{splitter (TPU)}\partcell{1}{part-shell-glacis}{glacis}\partcell{1}{part-shell-tail}{tail bulkhead}\par\vspace{4pt}
@@ -218,7 +218,7 @@ A white hull that falls towards the back, a black swept visor over the camera, a
 \partcell{1}{part-shell-box}{speaker box}
 \end{center}
 
-\begin{aviso}\textbf{The hub caps, plates and tags change colour.} Slice their plate with a pause \textbf{at 1.6 mm} (after layer 8 with 0.2 mm layers). Print the start in black PLA+, swap to orange PLA+ at the pause. Both must be PLA+: PETG and PLA do not bond to each other.\end{aviso}
+\begin{aviso}\textbf{The hub caps, plates and tags change colour.} The file already pauses \textbf{at 1.6 mm} (after layer 8 of 0.2 mm). Print the start in black PLA+, swap to orange PLA+ at the pause. Both must be PLA+: PETG and PLA do not bond to each other.\end{aviso}
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule

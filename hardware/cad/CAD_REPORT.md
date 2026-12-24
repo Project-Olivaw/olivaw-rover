@@ -58,7 +58,7 @@ this project designed, the mount was kept:
 ## Shell: Vector
 
 `[shell] fitted = false` in `params.toml`. The assembly STEP and the balance above are the bare robot (the default); the shell is in `olivaw-rover-shell.step`.
-Its parts: `step/shell/` and `stl/shell/` (the STL lies as it prints). Plates: `../print/PLATES.md`.
+Its parts: `step/shell/` and `stl/shell/` (the STL lies as it prints). Ready print files: `../print/PRINT.md`.
 
 | Part | Count | Spool | Print | On the bed (mm) | Mass each (g) |
 | --- | --- | --- | --- | --- | --- |
@@ -88,12 +88,12 @@ Its parts: `step/shell/` and `stl/shell/` (the STL lies as it prints). Plates: `
 | nose_bars_r | 1 | orange PLA+ | back down | 9 x 30 x 0.8 | 0.2 |
 | brow_strip_l | 1 | orange PLA+ | back down | 78 x 4 x 1.0 | 0.3 |
 | brow_strip_r | 1 | orange PLA+ | back down | 4 x 78 x 1.0 | 0.3 |
-| lamp_1_l | 1 | orange PLA+ | back down | 2 x 5 x 3.5 | 0.0 |
-| lamp_1_r | 1 | orange PLA+ | back down | 5 x 2 x 3.5 | 0.0 |
-| lamp_2_l | 1 | orange PLA+ | back down | 2 x 5 x 3.5 | 0.0 |
-| lamp_2_r | 1 | orange PLA+ | back down | 5 x 2 x 3.5 | 0.0 |
-| lamp_3_l | 1 | orange PLA+ | back down | 2 x 5 x 3.5 | 0.0 |
-| lamp_3_r | 1 | orange PLA+ | back down | 5 x 2 x 3.5 | 0.0 |
+| lamp_1_l | 1 | orange PLA+ | back down | 5 x 2 x 1.0 | 0.0 |
+| lamp_1_r | 1 | orange PLA+ | back down | 2 x 5 x 1.0 | 0.0 |
+| lamp_2_l | 1 | orange PLA+ | back down | 5 x 2 x 1.0 | 0.0 |
+| lamp_2_r | 1 | orange PLA+ | back down | 2 x 5 x 1.0 | 0.0 |
+| lamp_3_l | 1 | orange PLA+ | back down | 5 x 2 x 1.0 | 0.0 |
+| lamp_3_r | 1 | orange PLA+ | back down | 2 x 5 x 1.0 | 0.0 |
 | hull_slash_l | 1 | orange PLA+ | back down | 7 x 31 x 1.0 | 0.2 |
 | hull_slash_r | 1 | orange PLA+ | back down | 31 x 7 x 1.0 | 0.2 |
 | hull_slash_thin_l | 1 | orange PLA+ | back down | 3 x 28 x 1.0 | 0.1 |
@@ -121,7 +121,7 @@ Fasteners the shell adds (lengths in the owned kits `[measure]`):
 ### Mass and balance with the shell (estimates)
 
 - Printed parts weigh a share of solid that depends on the wall (`shell/spec.py`); the screws are estimated from
-  steel and brass. The slicer's own grams are in `../print/PLATES.md`.
+  steel and brass. The slicer's own grams are in `../print/PRINT.md`.
 - Shell: 275 g printed and 29 g of screws, inserts and nuts: **303 g**, 14.9% of the bare robot (2033 g; budget 15%, 305 g).
   That is with both options; without them 296 g (speaker box 6.4 g, eye bezel 0.9 g).
 - With the shell: 2336 g, centre of mass x = 10.5, y = -0.4, z = 91.2 mm; tip-over 46 deg sideways, 34 deg forwards.

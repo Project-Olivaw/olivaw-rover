@@ -12,7 +12,7 @@ from shell.dims import SH, SPOOL
 
 def plate_fill(t):
     """Share of solid a wall t mm thick weighs: 4 lines of 0.4 mm are solid, the rest 15 % infill, 0.08 more for
-    edges and bosses. OrcaSlicer's own grams are in hardware/print/ (slicecheck.json)."""
+    edges and bosses. OrcaSlicer's own grams are in hardware/print/PRINT.md."""
     return min(1.0, (1.6 + 0.15 * max(t - 1.6, 0.0)) / t + 0.08)
 
 

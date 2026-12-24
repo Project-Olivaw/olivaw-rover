@@ -107,7 +107,7 @@ def _inlays():
     strip, n = visor.brow_strip()
     out.update(pair("brow_strip", strip, "orange", neg(n), **glue))
     for i, z in enumerate(visor.LAMPS_Z, 1):
-        out.update(pair(f"lamp_{i}", visor.lamp(1, z), "orange", (-1, 0.26, 0), **glue))
+        out.update(pair(f"lamp_{i}", visor.lamp(1, z), "orange", (-1, -visor.SW, 0), **glue))
     for name, x, w in (("hull_slash", 35.0, 8.0), ("hull_slash_thin", 46.5, 3.6)):
         solid, n = trim.hull_slash(x, w)
         out.update(pair(name, solid, "orange", neg(n), **glue))

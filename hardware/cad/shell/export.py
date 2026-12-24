@@ -1,5 +1,5 @@
 """Writes the shell: one STEP per part (in place on the robot), one STL per part lying as it prints, print.json for
-the plates (../../print/make.py), the shell's assembly STEP (two-colour prints split, so the manual can draw them)
+the print files' check (../../print/check.py), the shell's assembly STEP (two-colour prints split, so the manual can draw them)
 and shell-fasteners.json for the manual."""
 import json
 import shutil

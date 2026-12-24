@@ -79,13 +79,13 @@ black for the brackets that hide inside.
 | `wheel` | 4 | PLA+ orange | Disc down |
 | `tyre` | 4 | TPU 95A black | On its side |
 
-Sizes, volumes and estimated masses: [`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). Files: `cad/stl/`.
+Sizes, volumes and estimated masses: [`cad/CAD_REPORT.md`](cad/CAD_REPORT.md). Files: `cad/stl/`. **Ready to print, settings inside: [`print/PRINT.md`](print/PRINT.md).**
 
 ### The Vector shell (optional; after the bare robot is up)
 
 The shell is a variant (`[shell] fitted` in `params.toml`, false by default): print it after
-bring-up, as chapter E of the manual describes. Print the plates in [`print/`](print/PLATES.md); single
-STLs are in `cad/stl/shell/`. No part needs supports. 0.2 mm layers, 3 mm brim.
+bring-up, as chapter E of the manual describes. Print the ready files in [`print/`](print/PRINT.md); single
+STLs are in `cad/stl/shell/`. No part needs supports.
 
 | Part | Qty | Spool | Notes |
 | --- | --- | --- | --- |
@@ -96,8 +96,8 @@ STLs are in `cad/stl/shell/`. No part needs supports. 0.2 mm layers, 3 mm brim.
 | `tail`, `diffuser` | 1 each | PETG black | Back face down; web down |
 | `skirt_l`, `skirt_r` | 1 + 1 | PETG black | Outer face down, ribs up |
 | `splitter`, `mast` | 1 each | TPU 95A black | 3 walls, 10 % gyroid |
-| `hub_cap_l`, `hub_cap_r` | 2 + 2 | PLA+ black, then PLA+ orange | Back face down. **Pause at 1.6 mm** (after layer 8), swap to orange |
-| `name_l`, `name_r`, `model`, `tag_r01`, `tag_p2` | 1 each | PLA+ black, then PLA+ orange | Same plate and same pause as the hub caps |
+| `hub_cap_l`, `hub_cap_r` | 2 + 2 | PLA+ black, then PLA+ orange | Back face down. **The file pauses at 1.6 mm** (after layer 8): swap to orange |
+| `name_l`, `name_r`, `model`, `tag_r01`, `tag_p2` | 1 each | PLA+ black, then PLA+ orange | Same pause as the hub caps |
 | Inlays: `glacis_slash`, `nose_bars`, `brow_strip`, `lamp_1` to `lamp_3`, `hull_slash`, `hull_slash_thin`, `wing_slash`, `wing_slash_thin` | 1 + 1 each | PLA+ orange | Back down, 0.8 to 1 mm (lamps 3.5 mm); glued |
 | `tail_light`, `wing_tip`, `mast_tip` | 1 + 1, 1 + 1, 1 | PETG red | Glued |
 | `eye_bezel` (optional) | 1 | PETG black | For the OLED eye. Without the eye print `eye_blank` instead |

@@ -1,5 +1,5 @@
-"""A second opinion on "no supports", independent of the slicer: cuts every shell part into 0.2 mm layers and looks for
-material that starts in the air. OrcaSlicer's own warning depends on where a part stands on the bed (the same wing is
+"""A second opinion on "no supports", independent of the slicer: cuts every shell part into layers, as thick as print.toml's preset
+prints them, and looks for material that starts in the air. OrcaSlicer's own warning depends on where a part stands on the bed (the same wing is
 clean at one x and flagged at another), so it cannot settle the question alone.
 
     uv run --python 3.12 --with trimesh --with shapely --with scipy --with networkx --with rtree python hardware/print/layercheck.py
@@ -10,6 +10,7 @@ astra_cradle, a part of the bare frame that does need supports, is the control: 
 import json
 import pathlib
 import sys
+import tomllib
 
 import trimesh
 from shapely.affinity import affine_transform
@@ -18,7 +19,9 @@ from shapely.ops import unary_union
 
 HERE = pathlib.Path(__file__).resolve().parent
 STL = HERE.parent / "cad" / "stl"
-LAYER, REACH, BRIDGE, POCKET = 0.2, 0.42, 5.0, 7.0      # mm: layer, one line's width, widest bridge, widest pocket roof
+REACH, BRIDGE, POCKET = 0.42, 5.0, 7.0      # mm: one line's width, widest bridge, widest pocket roof
+PRESET = tomllib.loads((HERE / "olivaw_print" / "presets.toml").read_text())["process"]
+LAYER = {pathlib.Path(p["stl"]).stem: float(PRESET[p["use"]]["layer_height"]) for p in tomllib.loads((HERE / "print.toml").read_text())["part"]}
 
 
 def section(mesh, z):
@@ -37,10 +40,10 @@ def check(path):
     """(islands, ledges wider than a bridge, the widest bridge), each as [z, area or width]."""
     m = trimesh.load(path)
     m.apply_translation([0, 0, -m.bounds[0][2]])
-    islands, ledges, widest = [], [], 0.0
-    prev = section(m, LAYER / 2)
-    for k in range(1, int(m.bounds[1][2] / LAYER)):
-        z = LAYER / 2 + k * LAYER
+    islands, ledges, widest, layer = [], [], 0.0, LAYER[path.stem]
+    prev = section(m, 0.1)                                  # every preset starts with a 0.2 mm layer
+    for k in range(int((m.bounds[1][2] - 0.2) / layer)):
+        z = 0.2 + layer / 2 + k * layer
         g = section(m, z)
         islands += [[round(z, 1), round(p.area, 3)] for p in pieces(g) if p.area > 0.02 and p.intersection(prev).area < 0.01 * p.area]
         for p in pieces(g.difference(prev.buffer(REACH)).buffer(-0.02)):

@@ -21,15 +21,15 @@ BLOCKS = [
           "([04 Encoder and motor bring-up](../04-encoder-and-motor-bring-up.md)), then fit the shell. "
           "The design, its checks and what is still open: [`docs/design/2026-12-redesign-d.md`](../design/2026-12-redesign-d.md)."),
     ("img", "shell-exploded", 0.8),
-    ("p", "**Print it** from the ready plates in [`hardware/print`](../../hardware/print/PLATES.md), one folder per spool. Every part lies "
-          "as it prints, no shell part needs supports, 0.2 mm layers, 4 walls, a 3 mm brim. **White PETG**: hull, glacis, wings. **Black PETG**: visor, "
-          "collar, tail, diffuser, skirts, and the two options. **Black TPU 95A**: splitter and whip (3 walls, 10 % gyroid). "
+    ("p", "**Print it** from the ready OrcaSlicer files in [`hardware/print`](../../hardware/print/PRINT.md), one folder per spool, settings inside. Every part lies "
+          "as it prints, no shell part needs supports. **White PETG**: hull, glacis, wings. **Black PETG**: visor, "
+          "collar, tail, diffuser, skirts, and the two options. **Black TPU 95A**: splitter and whip. "
           "**Orange PLA+** and **red PETG**: the small inlays. Two options: an OLED eye in the glacis (with its bezel; without it, glue "
           "the `eye_blank` plate over the window) and a droid voice (speaker box, buzzer, amplifier)."),
     ("parts", [(4, "cap"), (1, "splitter"), (1, "glacis"), (1, "tail"), (1, "diffuser"), (1, "hull"), (1, "collar"), (1, "visor"), (2, "wing"),
                (2, "skirt"), (1, "mast"), (2, "name"), (1, "model"), (2, "tag"), (24, "inlay"), (1, "bezel"), (1, "box")]),
-    ("warn", "**The hub caps, plates and tags change colour.** Slice their plate with a pause **at 1.6 mm** (after layer 8 with "
-             "0.2 mm layers). Print the start in black PLA+, swap to orange PLA+ at the pause. Both must be PLA+: PETG and PLA do "
+    ("warn", "**The hub caps, plates and tags change colour.** The file already pauses **at 1.6 mm** (after layer 8 of "
+             "0.2 mm). Print the start in black PLA+, swap to orange PLA+ at the pause. Both must be PLA+: PETG and PLA do "
              "not bond to each other."),
     ("table", ["Hardware", "Count", "Where"], [
         ["M3 x 8", "16", "2 tail to deck, 2 diffuser, 2 + 2 hull (feet, back), 4 visor, 2 collar, 2 wings (back)"],

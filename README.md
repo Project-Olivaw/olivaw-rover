@@ -47,11 +47,16 @@ and inserts, standoffs for the drivers.
 **The Vector shell** is optional and comes after bring-up: 48 printed pieces (a hull that falls to the
 back, a swept visor over the camera, a sharp glacis on a flexible splitter, pitched wings that are the
 battery doors, turbine hub caps, raised "OLIVAW ROVER" and "PROJECT OLIVAW | P2" plates), about 303 g by the
-CAD's estimate with its two options (an OLED eye, a droid voice). Ready plates for each spool:
-[`hardware/print/PLATES.md`](hardware/print/PLATES.md). Design, checks and open points:
+CAD's estimate with its two options (an OLED eye, a droid voice). Ready files for each spool:
+[`hardware/print/PRINT.md`](hardware/print/PRINT.md). Design, checks and open points:
 [`docs/design/2026-12-redesign-d.md`](docs/design/2026-12-redesign-d.md).
 
 ![The Vector shell, exploded](docs/manual/img/shell-exploded.png)
+
+## Print it
+
+Open a file from [`hardware/print/`](hardware/print/PRINT.md) in OrcaSlicer, slice, upload, print. The settings are inside, for a
+Creality Ender-3 V3 KE. [PRINT.md](hardware/print/PRINT.md) lists the beds in order, test pieces first. Sliced, not printed yet.
 
 ## Where things are
 
@@ -60,7 +65,7 @@ CAD's estimate with its two options (an OLED eye, a droid voice). Ready plates f
 | [`hardware/params.toml`](hardware/params.toml) | Every dimension, pin and constant: the one source of truth |
 | [`hardware/bom.md`](hardware/bom.md) | Parts owned, in transit, to buy; power budget per rail |
 | [`hardware/cad/`](hardware/cad/CAD_REPORT.md) | CAD in code (CadQuery): assembly STEP, STEP and STL per part, checks report; the shell in `shell/` |
-| [`hardware/print/`](hardware/print/PLATES.md) | Print plates per spool, made from the STLs and sliced once as a check |
+| [`hardware/print/`](hardware/print/PRINT.md) | Ready OrcaSlicer files, one per bed, in the order to print |
 | [`hardware/schematics/`](hardware/schematics/pin-map.md) | Generated wiring diagrams and the rule-checked pin map |
 | [`firmware/`](firmware/README.md) | Rust: host-tested `no_std` crates, the safety contract, the ESP32 binary |
 | [`sim/`](sim/README.md) | Python: the simulator, the reference estimators, calibration, experiments |

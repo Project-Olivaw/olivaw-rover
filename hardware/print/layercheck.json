@@ -50,7 +50,7 @@
  "glacis": {
   "islands": [],
   "ledges": [],
-  "widest_bridge_mm": 0.3
+  "widest_bridge_mm": 0.5
  },
  "glacis_slash_l": {
   "islands": [],
@@ -75,7 +75,7 @@
  "hull": {
   "islands": [],
   "ledges": [],
-  "widest_bridge_mm": 2.6
+  "widest_bridge_mm": 3.8
  },
  "hull_slash_l": {
   "islands": [],
@@ -135,7 +135,7 @@
  "mast_tip": {
   "islands": [],
   "ledges": [],
-  "widest_bridge_mm": 3.4
+  "widest_bridge_mm": 1.8
  },
  "model": {
   "islands": [],
@@ -215,12 +215,12 @@
  "wing_l": {
   "islands": [],
   "ledges": [],
-  "widest_bridge_mm": 1.0
+  "widest_bridge_mm": 0.7
  },
  "wing_r": {
   "islands": [],
   "ledges": [],
-  "widest_bridge_mm": 1.0
+  "widest_bridge_mm": 0.7
  },
  "wing_slash_l": {
   "islands": [],

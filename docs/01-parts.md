@@ -47,7 +47,7 @@ CAD checks, the firmware constants and the simulator all follow.
    sensors, enough for [05](05-odometry-calibration.md).
 4. `deck_post` x 4, `deck_upper`, `lidar_tower`, `astra_base`, `astra_cradle`.
 
-Settings: PETG and PLA+ at 0.2 mm layers, 4 walls, 30 percent gyroid; TPU tyres at 3 walls,
-15 percent, slow. Estimated print mass and the size of each part are in
+Ready OrcaSlicer files, with the settings inside and in this order:
+[`hardware/print/PRINT.md`](../hardware/print/PRINT.md). Estimated print mass and the size of each part are in
 [`hardware/cad/CAD_REPORT.md`](../hardware/cad/CAD_REPORT.md). The print settings are a starting
 point: nothing was printed.

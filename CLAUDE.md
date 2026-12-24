@@ -10,7 +10,8 @@ sentence true everywhere: do not write "measured", "works" or "tested on the rob
   `scripts/verify.sh`.
 - `firmware/rover-params/src/lib.rs`, `fixtures/*.json`, `hardware/schematics/pin-map.md`,
   `hardware/cad/CAD_REPORT.md`, `hardware/cad/shell-fasteners.json`, `docs/manual/README.md` and
-  `docs/manual/steps.json` are generated, and so is all of `hardware/print/` but its scripts. Do not edit them.
+  `docs/manual/steps.json` are generated, and so are the `.3mf` files, `PRINT.md` and `*.json` in `hardware/print/`. Do not edit them. What to print,
+  with which care, is `hardware/print/print.toml`.
 - The Vector shell (`hardware/cad/shell/`) is a variant: `[shell] fitted` in `params.toml`,
   false by default. The bare frame must stay buildable without it.
 - Derive before coding: a change to the odometry, the EKF, the calibration, the PI loop or the
@@ -33,8 +34,9 @@ scripts/verify.sh                         # everything; --quick skips the ESP32 
 cd sim && uv run pytest                   # derivation numbers and roadmap criteria
 cd firmware && cargo test --workspace     # host tests
 cd firmware/rover-fw && . ~/export-esp.sh && cargo build --release
-hardware/cad/cad.sh                       # rebuild STEP, STL, report, print plates
-python3 hardware/print/slicecheck.py      # slice every plate (OrcaSlicer), after the CAD
+hardware/cad/cad.sh                       # rebuild STEP, STL, report; says if the print files are out of date
+hardware/print/print.sh                   # the ready OrcaSlicer files and PRINT.md, from print.toml (slices every bed)
+python3 hardware/print/check.py           # print.toml and the beds against the CAD
 docs/design/work/shell-d/run.sh           # Blender: hero, exploded view, chapter E's step pictures
 cd docs/manual && LATEX_IMAGE=cv-latex-es ./build.sh    # needs Docker
 cd video && pnpm verify

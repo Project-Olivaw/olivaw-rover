@@ -55,7 +55,7 @@ def _balance(res, ws):
     printed = sum(res["grams"].values())
     return ["", "### Mass and balance with the shell (estimates)", "",
             "- Printed parts weigh a share of solid that depends on the wall (`shell/spec.py`); the screws are estimated from",
-            "  steel and brass. The slicer's own grams are in `../print/PLATES.md`.",
+            "  steel and brass. The slicer's own grams are in `../print/PRINT.md`.",
             f"- Shell: {printed:.0f} g printed and {res['fast_g']:.0f} g of screws, inserts and nuts: **{res['full']:.0f} g**, {res['full'] / bare:.1%} of"
             f" the bare robot ({bare:.0f} g; budget {SH['mass_budget_share']:.0%}, {res['budget']:.0f} g).",
             f"  That is with both options; without them {res['plain']:.0f} g (speaker box {res['options']['voice']:.1f} g, eye bezel {res['options']['eye']:.1f} g).",
@@ -70,7 +70,7 @@ def lines(res, ws, problems):
     out = ["", "## Shell: Vector", "", f"`[shell] fitted = {'true' if SH['fitted'] else 'false'}` in `params.toml`. "
            + ("The assembly STEP includes the shell." if SH["fitted"] else
               f"The assembly STEP and the balance above are the bare robot (the default); the shell is in `{P['robot']['slug']}-shell.step`."),
-           "Its parts: `step/shell/` and `stl/shell/` (the STL lies as it prints). Plates: `../print/PLATES.md`.", ""]
+           "Its parts: `step/shell/` and `stl/shell/` (the STL lies as it prints). Ready print files: `../print/PRINT.md`.", ""]
     out += _parts_table(res) + _balance(res, ws) + ["", "### Shell checks", ""]
     if problems:
         return out + [f"- PROBLEM: {p}" for p in problems]

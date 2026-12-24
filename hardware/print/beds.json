@@ -1,0 +1,408 @@
+[
+ {
+  "file": "black-petg/01-fit-test.3mf",
+  "step": "1 fit test",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "fit_face"
+  ],
+  "ok": true,
+  "grams": 4.7,
+  "hours": 0.26,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/02-fit-test.3mf",
+  "step": "1 fit test",
+  "spool": "orange PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "fit_shaft"
+  ],
+  "ok": true,
+  "grams": 2.6,
+  "hours": 0.19,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/03-frame.3mf",
+  "step": "2 frame",
+  "spool": "black PETG",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "motor_mount 1",
+   "motor_mount 2",
+   "motor_mount 3",
+   "motor_mount 4",
+   "astra_cradle",
+   "astra_base",
+   "deck_post 1",
+   "deck_post 2",
+   "deck_post 3",
+   "deck_post 4"
+  ],
+  "ok": true,
+  "grams": 100.5,
+  "hours": 5.56,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-tpu-95a/04-frame-1.3mf",
+  "step": "2 frame",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "tyre 1",
+   "tyre 3"
+  ],
+  "ok": true,
+  "grams": 43.8,
+  "hours": 4.21,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-tpu-95a/05-frame-2.3mf",
+  "step": "2 frame",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "tyre 2",
+   "tyre 4"
+  ],
+  "ok": true,
+  "grams": 43.8,
+  "hours": 4.21,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/06-frame-1.3mf",
+  "step": "2 frame",
+  "spool": "orange PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "wheel 1",
+   "wheel 3"
+  ],
+  "ok": true,
+  "grams": 71.6,
+  "hours": 4.11,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/07-frame-2.3mf",
+  "step": "2 frame",
+  "spool": "orange PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "wheel 2",
+   "wheel 4"
+  ],
+  "ok": true,
+  "grams": 71.6,
+  "hours": 4.11,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/08-frame-1.3mf",
+  "step": "2 frame",
+  "spool": "white Rapid PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "chassis"
+  ],
+  "ok": true,
+  "grams": 99.7,
+  "hours": 2.99,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/09-frame-2.3mf",
+  "step": "2 frame",
+  "spool": "white Rapid PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "deck_upper",
+   "lidar_tower"
+  ],
+  "ok": true,
+  "grams": 83.7,
+  "hours": 2.66,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/10-shell-1.3mf",
+  "step": "3 shell",
+  "spool": "black PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "visor",
+   "tail"
+  ],
+  "ok": true,
+  "grams": 46.2,
+  "hours": 2.11,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/11-shell-2.3mf",
+  "step": "3 shell",
+  "spool": "black PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "skirt_l",
+   "skirt_r"
+  ],
+  "ok": true,
+  "grams": 29.8,
+  "hours": 1.07,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/12-shell-3.3mf",
+  "step": "3 shell",
+  "spool": "black PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "collar",
+   "diffuser"
+  ],
+  "ok": true,
+  "grams": 11.3,
+  "hours": 0.6,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/13-shell-1-pause-for-orange-pla.3mf",
+  "step": "3 shell",
+  "spool": "black PLA+",
+  "use": "fit",
+  "swap_mm": 1.6,
+  "swap_to": "orange PLA+",
+  "parts": [
+   "hub_cap_l 1",
+   "hub_cap_l 2",
+   "hub_cap_r 1",
+   "hub_cap_r 2",
+   "tag_p2",
+   "tag_r01",
+   "name_l",
+   "name_r"
+  ],
+  "ok": true,
+  "grams": 38.1,
+  "hours": 2.24,
+  "warnings": [],
+  "pause": [
+   1.8
+  ]
+ },
+ {
+  "file": "black-pla/14-shell-2-pause-for-orange-pla.3mf",
+  "step": "3 shell",
+  "spool": "black PLA+",
+  "use": "fit",
+  "swap_mm": 1.6,
+  "swap_to": "orange PLA+",
+  "parts": [
+   "model"
+  ],
+  "ok": true,
+  "grams": 2.9,
+  "hours": 0.16,
+  "warnings": [],
+  "pause": [
+   1.8
+  ]
+ },
+ {
+  "file": "black-tpu-95a/15-shell.3mf",
+  "step": "3 shell",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "splitter",
+   "mast"
+  ],
+  "ok": true,
+  "grams": 18.4,
+  "hours": 1.99,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/16-shell.3mf",
+  "step": "3 shell",
+  "spool": "orange PLA+",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "nose_bars_r",
+   "nose_bars_l",
+   "wing_slash_r",
+   "wing_slash_l",
+   "hull_slash_l",
+   "hull_slash_r",
+   "glacis_slash_l",
+   "glacis_slash_r",
+   "brow_strip_l",
+   "brow_strip_r",
+   "wing_slash_thin_l",
+   "wing_slash_thin_r",
+   "hull_slash_thin_l",
+   "hull_slash_thin_r",
+   "lamp_1_l",
+   "lamp_2_l",
+   "lamp_3_l",
+   "lamp_1_r",
+   "lamp_2_r",
+   "lamp_3_r"
+  ],
+  "ok": true,
+  "grams": 2.6,
+  "hours": 0.25,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "red-petg/17-shell.3mf",
+  "step": "3 shell",
+  "spool": "red PETG",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "mast_tip",
+   "wing_tip_l",
+   "wing_tip_r",
+   "tail_light_l",
+   "tail_light_r"
+  ],
+  "ok": true,
+  "grams": 1.0,
+  "hours": 0.2,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/18-shell-1.3mf",
+  "step": "3 shell",
+  "spool": "white Rapid PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hull"
+  ],
+  "ok": true,
+  "grams": 53.7,
+  "hours": 2.14,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/19-shell-2.3mf",
+  "step": "3 shell",
+  "spool": "white Rapid PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "wing_l",
+   "wing_r"
+  ],
+  "ok": true,
+  "grams": 44.1,
+  "hours": 2.0,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/20-shell-3.3mf",
+  "step": "3 shell",
+  "spool": "white Rapid PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "glacis"
+  ],
+  "ok": true,
+  "grams": 18.2,
+  "hours": 0.96,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/21-options.3mf",
+  "step": "4 options",
+  "spool": "black PETG",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "voice_box (optional)"
+  ],
+  "ok": true,
+  "grams": 5.8,
+  "hours": 0.33,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/22-options.3mf",
+  "step": "4 options",
+  "spool": "black PETG",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "eye_bezel (optional)",
+   "eye_blank (optional)"
+  ],
+  "ok": true,
+  "grams": 2.0,
+  "hours": 0.13,
+  "warnings": [],
+  "pause": []
+ }
+]

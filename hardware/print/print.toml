@@ -1,0 +1,401 @@
+# Every printed part of the rover: which plastic, with which care. `./print.sh` turns this into ready OrcaSlicer files and PRINT.md.
+# Quantities, spools and colour swaps must be the CAD's: `python3 check.py` compares them.
+# use:   fast (big shells, chassis) | strong (carries load) | fine (small visible detail) | fit (bearings, shafts, test pieces) | flex (TPU)
+# step:  beds are printed in this order. spool: colour, a space, then a plastic that olivaw_print/presets.toml knows
+# Optional per part: qty, optional, supports, infill, walls, brim, turn, swap_mm and swap_to (pause for another colour), note (goes into PRINT.md)
+
+max_hours = 7
+status = "**Sliced, not printed yet.** The robot has not been built."
+
+[steps]
+"1 fit test" = "Print these two first: the shaft piece on a real motor shaft, the face piece on a real motor."
+"2 frame" = "The bare robot. Build it and bring it up before the shell."
+"3 shell" = "The Vector shell (manual, chapter E), after bring-up."
+"4 options" = "The eye and the droid voice. The eye bed has both `eye_blank` (no eye) and `eye_bezel` (with the eye): delete the one you do not need."
+
+[[part]]
+stl = "cad/stl/fit_shaft.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "1 fit test"
+
+[[part]]
+stl = "cad/stl/fit_face.stl"
+spool = "black PETG"
+use = "fit"
+step = "1 fit test"
+
+[[part]]
+stl = "cad/stl/chassis.stl"
+walls = "4"
+infill = "30%"
+spool = "white Rapid PETG"
+use = "fast"
+step = "2 frame"
+note = "black PETG prints the same part if the white has not arrived."
+
+[[part]]
+stl = "cad/stl/deck_upper.stl"
+walls = "4"
+infill = "30%"
+spool = "white Rapid PETG"
+use = "fast"
+step = "2 frame"
+
+[[part]]
+stl = "cad/stl/lidar_tower.stl"
+walls = "4"
+infill = "30%"
+spool = "white Rapid PETG"
+use = "fast"
+step = "2 frame"
+
+[[part]]
+stl = "cad/stl/motor_mount.stl"
+qty = 4
+spool = "black PETG"
+use = "strong"
+step = "2 frame"
+
+[[part]]
+stl = "cad/stl/deck_post.stl"
+qty = 4
+spool = "black PETG"
+use = "strong"
+step = "2 frame"
+
+[[part]]
+stl = "cad/stl/astra_base.stl"
+spool = "black PETG"
+use = "strong"
+step = "2 frame"
+
+[[part]]
+stl = "cad/stl/astra_cradle.stl"
+spool = "black PETG"
+use = "strong"
+step = "2 frame"
+supports = true
+note = "the only part with supports: two ledges, 13 and 9 mm deep, start in the air."
+
+[[part]]
+stl = "cad/stl/wheel.stl"
+qty = 4
+spool = "orange PLA+"
+use = "fit"
+step = "2 frame"
+
+[[part]]
+stl = "cad/stl/tyre.stl"
+qty = 4
+spool = "black TPU 95A"
+use = "flex"
+step = "2 frame"
+
+[[part]]
+stl = "cad/stl/shell/hub_cap_l.stl"
+qty = 2
+spool = "black PLA+"
+use = "fit"
+step = "3 shell"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+note = "both colours must be PLA+: PETG and PLA do not bond."
+
+[[part]]
+stl = "cad/stl/shell/hub_cap_r.stl"
+qty = 2
+spool = "black PLA+"
+use = "fit"
+step = "3 shell"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/shell/splitter.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "3 shell"
+infill = "10%"
+
+[[part]]
+stl = "cad/stl/shell/glacis.stl"
+spool = "white Rapid PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/tail.stl"
+spool = "black PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/diffuser.stl"
+spool = "black PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/hull.stl"
+spool = "white Rapid PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/collar.stl"
+spool = "black PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/visor.stl"
+spool = "black PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wing_l.stl"
+spool = "white Rapid PETG"
+use = "fast"
+step = "3 shell"
+note = "watch its first 60 mm: the slicer has sometimes reported floating regions there, the layer check finds none."
+
+[[part]]
+stl = "cad/stl/shell/skirt_l.stl"
+spool = "black PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wing_r.stl"
+spool = "white Rapid PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/skirt_r.stl"
+spool = "black PETG"
+use = "fast"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/mast.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/mast_tip.stl"
+brim = "outer_only"
+spool = "red PETG"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/name_l.stl"
+spool = "black PLA+"
+use = "fit"
+step = "3 shell"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/shell/name_r.stl"
+spool = "black PLA+"
+use = "fit"
+step = "3 shell"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/shell/model.stl"
+spool = "black PLA+"
+use = "fit"
+step = "3 shell"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/shell/tag_r01.stl"
+spool = "black PLA+"
+use = "fit"
+step = "3 shell"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/shell/tag_p2.stl"
+spool = "black PLA+"
+use = "fit"
+step = "3 shell"
+swap_mm = 1.6
+swap_to = "orange PLA+"
+
+[[part]]
+stl = "cad/stl/shell/glacis_slash_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/glacis_slash_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/nose_bars_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/nose_bars_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/brow_strip_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/brow_strip_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lamp_1_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lamp_1_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lamp_2_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lamp_2_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lamp_3_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/lamp_3_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/hull_slash_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/hull_slash_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/hull_slash_thin_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/hull_slash_thin_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wing_slash_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wing_slash_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wing_slash_thin_l.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wing_slash_thin_r.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wing_tip_l.stl"
+spool = "red PETG"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/wing_tip_r.stl"
+spool = "red PETG"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/tail_light_l.stl"
+spool = "red PETG"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/tail_light_r.stl"
+spool = "red PETG"
+use = "fine"
+step = "3 shell"
+
+[[part]]
+stl = "cad/stl/shell/voice_box.stl"
+spool = "black PETG"
+use = "fast"
+step = "4 options"
+optional = true
+note = "only for the droid voice; measure the speaker first."
+
+[[part]]
+stl = "cad/stl/shell/eye_bezel.stl"
+spool = "black PETG"
+use = "fine"
+step = "4 options"
+optional = true
+note = "only with the OLED eye; measure the module first."
+
+[[part]]
+stl = "cad/stl/shell/eye_blank.stl"
+spool = "black PETG"
+use = "fine"
+step = "4 options"
+optional = true
+note = "only without the OLED eye."

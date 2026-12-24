@@ -43,7 +43,7 @@ Yellow cylinders are heat-set inserts, light grey discs are washers.
 
 ## Parts
 
-Printed parts, by spool. **White PETG** (the Rapid PETG, still on its way; black PETG prints the same parts): chassis, upper deck and lidar tower. **Black PETG**: posts, motor mounts, camera base and cradle, `fit_face`. **Orange PLA+**: wheels and `fit_shaft`. **Black TPU 95A**: tyres. 0.2 mm layers, 4 walls, 30 % gyroid (tyres: 3 walls, 15 %). No part needs supports in the orientation of the files in [`hardware/cad/stl`](../../hardware/cad/stl) except the **camera cradle**: turn supports on for its two ledges. Every part fits a 200 x 200 mm bed.
+Printed parts, by spool. **White PETG** (the Rapid PETG, still on its way; black PETG prints the same parts): chassis, upper deck and lidar tower. **Black PETG**: posts, motor mounts, camera base and cradle, `fit_face`. **Orange PLA+**: wheels and `fit_shaft`. **Black TPU 95A**: tyres. Print the ready OrcaSlicer files in [`hardware/print`](../../hardware/print/PRINT.md): the settings are inside. Only the **camera cradle** has supports, under its two ledges. Every part fits a 200 x 200 mm bed.
 
 | <img src="img/part-chassis.png" width="150"> | <img src="img/part-mount.png" width="150"> | <img src="img/part-post.png" width="150"> | <img src="img/part-upper.png" width="150"> |
 | :---: | :---: | :---: | :---: |
@@ -279,7 +279,7 @@ A white hull that falls towards the back, a black swept visor over the camera, a
 
 <p align="center"><img src="img/shell-exploded.png" width="80%"></p>
 
-**Print it** from the ready plates in [`hardware/print`](../../hardware/print/PLATES.md), one folder per spool. Every part lies as it prints, no shell part needs supports, 0.2 mm layers, 4 walls, a 3 mm brim. **White PETG**: hull, glacis, wings. **Black PETG**: visor, collar, tail, diffuser, skirts, and the two options. **Black TPU 95A**: splitter and whip (3 walls, 10 % gyroid). **Orange PLA+** and **red PETG**: the small inlays. Two options: an OLED eye in the glacis (with its bezel; without it, glue the `eye_blank` plate over the window) and a droid voice (speaker box, buzzer, amplifier).
+**Print it** from the ready OrcaSlicer files in [`hardware/print`](../../hardware/print/PRINT.md), one folder per spool, settings inside. Every part lies as it prints, no shell part needs supports. **White PETG**: hull, glacis, wings. **Black PETG**: visor, collar, tail, diffuser, skirts, and the two options. **Black TPU 95A**: splitter and whip. **Orange PLA+** and **red PETG**: the small inlays. Two options: an OLED eye in the glacis (with its bezel; without it, glue the `eye_blank` plate over the window) and a droid voice (speaker box, buzzer, amplifier).
 
 | <img src="img/part-shell-cap.png" width="150"> | <img src="img/part-shell-splitter.png" width="150"> | <img src="img/part-shell-glacis.png" width="150"> | <img src="img/part-shell-tail.png" width="150"> |
 | :---: | :---: | :---: | :---: |
@@ -302,7 +302,7 @@ A white hull that falls towards the back, a black swept visor over the camera, a
 | **1 x** speaker box |
 
 
-> **Warning.** **The hub caps, plates and tags change colour.** Slice their plate with a pause **at 1.6 mm** (after layer 8 with 0.2 mm layers). Print the start in black PLA+, swap to orange PLA+ at the pause. Both must be PLA+: PETG and PLA do not bond to each other.
+> **Warning.** **The hub caps, plates and tags change colour.** The file already pauses **at 1.6 mm** (after layer 8 of 0.2 mm). Print the start in black PLA+, swap to orange PLA+ at the pause. Both must be PLA+: PETG and PLA do not bond to each other.
 
 | Hardware | Count | Where |
 | --- | --- | --- |

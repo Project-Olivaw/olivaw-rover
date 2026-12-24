@@ -49,6 +49,9 @@ if [ "$QUICK" != "--quick" ]; then
   "$ROOT/hardware/cad/cad.sh" --check 2>&1 | grep -v -i warn
 fi
 
+step "Print files: every part of the CAD, today's STLs, the pauses"
+python3 "$ROOT/hardware/print/check.py"
+
 step "Repository rules: file length, no placeholders, no emojis"
 cd "$ROOT"
 long=$(git ls-files -- '*.rs' '*.py' '*.ts' '*.tsx' '*.sh' ':!:docs/manual/tools/kit_*' | grep -v -e 'rover-params/src/lib.rs' | xargs wc -l | awk '$2 != "total" && $1 > 330 {print}')

@@ -66,7 +66,7 @@ The eye and the droid voice. The eye bed has both `eye_blank` (no eye) and `eye_
 
 ## Notes
 
-- `chassis`: black PETG prints the same part if the white has not arrived.
+- `chassis`: black PETG prints the same part.
 - `astra_cradle`: the only part with supports: two ledges, 13 and 9 mm deep, start in the air.
 - `hub_cap_l`: both colours must be PLA+: PETG and PLA do not bond.
 - `wing_l`: watch its first 60 mm: the slicer has sometimes reported floating regions there, the layer check finds none.

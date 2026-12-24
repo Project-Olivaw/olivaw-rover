@@ -29,7 +29,7 @@ Checked against the project's hardware pool on 20 December 2026.
 | Part | Qty | Arrives | Notes |
 | --- | --- | --- | --- |
 | OVONIC 3S LiPo 2200 mAh 95C, XT60 | 2 | no date | One per rail. They are LiHV (3.8 V per cell nominal); charged as plain LiPo they stop at 12.6 V, inside the firmware's limits. Store them at about 11.4 V |
-| ELEGOO Rapid PETG white | 4 kg | 29 December 2026 | Chassis, upper deck, lidar tower |
+| ELEGOO Rapid PETG white | 4 kg | delivered 24 December 2026 | Chassis, upper deck, lidar tower |
 | ELEGOO PLA+ orange | 1 kg | 21 to 23 December 2026 | Wheels (the owned spool is enough for four) |
 | Taiss M2 to M5 countersunk screw kit, black | 1 | 30 December 2026 | Countersunk heads: check them against the counterbored holes before using them |
 | ELEGOO PLA+ white | 2 kg | 21 December 2026 | Spare: the Vector shell does not use it |
@@ -69,7 +69,7 @@ black for the brackets that hide inside.
 | --- | --- | --- | --- |
 | `fit_shaft` | 1 | PLA+ orange | **First.** Proves the D bore and the clamp screw |
 | `fit_face` | 1 | PETG black | **First.** Proves the motor face holes |
-| `chassis` | 1 | Rapid PETG white (in transit; PETG black prints the same part) | 196 x 152 mm, flat side down |
+| `chassis` | 1 | Rapid PETG white (PETG black prints the same part) | 196 x 152 mm, flat side down |
 | `motor_mount` | 4 | PETG black | Pads down |
 | `deck_post` | 4 | PETG black | Standing |
 | `deck_upper` | 1 | Rapid PETG white | Flat side down |

@@ -32,7 +32,7 @@ infill = "30%"
 spool = "white Rapid PETG"
 use = "fast"
 step = "2 frame"
-note = "black PETG prints the same part if the white has not arrived."
+note = "black PETG prints the same part."
 
 [[part]]
 stl = "cad/stl/deck_upper.stl"

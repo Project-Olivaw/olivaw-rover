@@ -76,7 +76,7 @@ BLOCKS = [
         ["Put it on the floor, drive one metre", "the odometry frame reports about 1000 mm; guide 05 makes it exact"],
         ["Compute switch on", "the Jetson boots; the health frame shows the compute pack voltage"]]),
     ("table", ["If", "Then"], [
-        ["a wheel spins up alone and the robot releases the motors", "that encoder counts backwards: flip its sign (guide 04). The firmware caught it"],
+        ["a wheel spins up alone and the robot stops the motors", "that encoder counts backwards: flip its sign (guide 04). The firmware caught it"],
         ["the board resets when the motors start", "the 1000 uF capacitor at the drivers is missing, or the small converter is set below 5 V"],
         ["no boot messages with the rear right wheel in one position", "the rear right encoder holds GPIO15 low at reset: harmless, turn the wheel a little (see the pin map)"],
         ["the robot turns less than the app asks", "normal for skid steer before calibration: guide 05"]]),

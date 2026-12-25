@@ -79,6 +79,7 @@ dependencies = [
  "rover-odometry",
  "rover-params",
  "rover-proto",
+ "serde_json",
 ]
 
 [[package]]

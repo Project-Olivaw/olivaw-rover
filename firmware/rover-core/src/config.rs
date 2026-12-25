@@ -45,6 +45,16 @@ pub struct CoreConfig {
     pub encoder_mismatch_mm_s: f32,
     /// How long that difference must last, milliseconds.
     pub encoder_mismatch_ms: u32,
+    /// Least share of the asked speeds when a side runs out of voltage.
+    pub min_speed_share: f32,
+    /// Geometric track, metres: what the slip rule turns wheel speeds into a yaw rate with.
+    pub track_m: f32,
+    /// A robot that turns at all turns at least at the wheels' yaw rate over this.
+    pub slip_track_factor_max: f32,
+    /// Distance of the gyro from what the wheels can mean that counts as slip, rad/s.
+    pub slip_yaw_rad_s: f32,
+    /// How far the faster rim must roll while it lasts, mm.
+    pub slip_mm: f32,
 }
 
 impl CoreConfig {
@@ -92,6 +102,11 @@ impl CoreConfig {
             overcurrent_ms: p::OVERCURRENT_MS,
             encoder_mismatch_mm_s: p::ENCODER_MISMATCH_MM_S,
             encoder_mismatch_ms: p::ENCODER_MISMATCH_MS,
+            min_speed_share: p::MIN_SPEED_SHARE,
+            track_m: p::TRACK_M,
+            slip_track_factor_max: p::SLIP_TRACK_FACTOR_MAX,
+            slip_yaw_rad_s: p::SLIP_YAW_RAD_S,
+            slip_mm: p::SLIP_MM,
         }
     }
 }

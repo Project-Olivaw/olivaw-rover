@@ -50,6 +50,16 @@ pub const ENCODER_MISMATCH_MM_S: f32 = 150.0;
 pub const ENCODER_MISMATCH_MS: u32 = 1000;
 /// Speed cap without a gyro.
 pub const IMU_FAULT_SPEED_CAP_PERMILLE: u16 = 300;
+/// Least share of both targets when a side runs out of voltage.
+pub const MIN_SPEED_SHARE: f32 = 0.5;
+/// Geometric track, never calibrated: what the slip rule compares with.
+pub const TRACK_M: f32 = 0.188;
+/// Largest effective track over the geometric one.
+pub const SLIP_TRACK_FACTOR_MAX: f32 = 2.0;
+/// Yaw gap between the gyro and the wheels that counts as slip.
+pub const SLIP_YAW_RAD_S: f32 = 0.3;
+/// How far the rims must roll while the gap lasts.
+pub const SLIP_MM: f32 = 450.0;
 /// Feed-forward, per-mille per mm/s (sim/control.py).
 pub const PI_KFF: f32 = 1.8650969893581486;
 /// Proportional gain, per-mille per mm/s.

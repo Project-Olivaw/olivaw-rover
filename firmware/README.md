@@ -13,7 +13,7 @@ cd rover-fw && . ~/export-esp.sh && cargo build --release
 | `rover-encoder` | host, chip | Quadrature table, counter wrap, windowed speed (derivation 06) |
 | `rover-odometry` | host, chip | Skid-steer dead reckoning (derivation 01) |
 | `rover-ekf` | host, chip | Six-state EKF (derivation 02) |
-| `rover-control` | host, chip | Feed-forward and PI wheel-speed loop (derivation 04) |
+| `rover-control` | host, chip | Feed-forward and PI wheel-speed loop, one share for both sides on a low pack (derivation 04) |
 | `rover-deskew` | host, chip | Scan deskew (derivation 05) |
 | `rover-bts7960` | host, chip | The driver over `embedded-hal` traits: drive, coast, brake |
 | `rover-proto` | host, chip | Odometry and health frames (docs/protocol.md) |

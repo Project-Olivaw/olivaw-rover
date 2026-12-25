@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from . import control, deskew, proto, quadrature, replay
+from . import control, deskew, holding, proto, quadrature, replay
 from .ekf import Ekf, EkfConfig
 from .model import Truth, drive
 from .odometry import Calibration, Odometry
@@ -94,6 +94,33 @@ def pi_fixture(p: Params) -> dict:
     return dict(gains=g.as_dict(), dt=p.tick_s, limit_permille=1000.0, rows=rows)
 
 
+def share_fixture(p: Params) -> dict:
+    """Both sides on a pack at 10.5 V: a curve, a straight run, a turn on the spot, a curve in reverse."""
+    c = p.raw["control"]
+    volts = 10.5 / p.raw["motor"]["rated_voltage_v"]
+    sides = [control.SpeedPi(control.design(p), p.tick_s) for _ in range(2)]
+    motors = [control.Motor(p.motor_gain_m_s * 1000.0 * volts, p.motor_tau_s, 80.0, load) for load in (0.95, 0.9)]
+    rows = []
+    for k in range(240):
+        targets = ((400.0, 500.0), (500.0, 500.0), (-500.0, 500.0), (-500.0, -300.0))[k // 60]
+        share = control.speed_share(targets, sides, c["min_speed_share"])
+        measured = [round(m.speed, 3) for m in motors]
+        duty = [pi.step(float(np.float32(t) * np.float32(share)), v) for pi, t, v in zip(sides, targets, measured, strict=True)]
+        for m, u in zip(motors, duty, strict=True):
+            m.step(u, p.tick_s)
+        rows.append([*targets, *measured, _r(share, 5), _r(duty[0], 3), _r(duty[1], 3)])
+    return dict(dt=p.tick_s, limit_permille=1000.0, floor=c["min_speed_share"], rows=rows)
+
+
+def slip_fixture(p: Params) -> dict:
+    c = p.raw["control"]
+    cases = [(-200, 200, 0.0), (300, 300, 0.5), (300, 300, -0.5), (300, 300, 0.0), (-200, 200, 1.4), (-200, 200, 2.5),
+             (200, -200, -1.4), (200, -200, 0.4), (100, 350, 0.0), (0, 0, 0.1)]
+    most = c["slip_track_factor_max"]
+    return dict(track_m=p.track_m, factor_max=most,
+                cases=[[le, ri, w, _r(holding.yaw_gap(le, ri, w, p.track_m, most), 6)] for le, ri, w in cases])
+
+
 def deskew_fixture() -> dict:
     cases = []
     for v, w, start in ((0.5, 0.0, 0), (0.0, 1.0, 0), (0.4, -0.8, 0), (0.0, 0.0, 0), (0.4, 0.8, 300 * 64)):
@@ -116,7 +143,8 @@ def proto_fixture() -> dict:
 
 def build(p: Params) -> dict[str, dict]:
     return {"quadrature": quadrature_fixture(p), "odometry": odometry_fixture(p), "ekf": ekf_fixture(p),
-            "pi": pi_fixture(p), "deskew": deskew_fixture(), "proto": proto_fixture()}
+            "pi": pi_fixture(p), "share": share_fixture(p), "slip": slip_fixture(p),
+            "deskew": deskew_fixture(), "proto": proto_fixture()}
 
 
 def write(p: Params) -> list[str]:

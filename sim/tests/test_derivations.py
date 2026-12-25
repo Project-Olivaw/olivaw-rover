@@ -4,7 +4,7 @@ import math
 import numpy as np
 import pytest
 
-from rover_sim import calibration, control, deskew, quadrature
+from rover_sim import calibration, control, deskew, holding, quadrature
 from rover_sim.ekf import B, Ekf, EkfConfig, V, W, X
 from rover_sim.odometry import Calibration, Odometry
 
@@ -58,6 +58,25 @@ def test_04_pi_gains(p):
     assert g.ref_alpha == pytest.approx(0.2212, abs=1e-4)
 
 
+def test_04_speed_share(p):
+    sides = [control.SpeedPi(control.design(p), p.tick_s) for _ in range(2)]
+    sides[0].correction, sides[1].correction = np.float32(60), np.float32(100)
+    assert control.speed_share((400.0, 500.0), sides, 0.5) == pytest.approx(0.96510, abs=1e-5)
+    assert control.speed_share((-400.0, -500.0), sides, 0.5) == 1.0, "a correction that helps leaves room"
+    assert control.speed_share((0.0, 0.0), sides, 0.5) == 1.0
+    sides[1].correction = np.float32(900)
+    assert control.speed_share((400.0, 500.0), sides, 0.5) == 0.5
+    # 10.5 V, no load: the right side is short, the curve keeps its shape
+    sides = [control.SpeedPi(control.design(p), p.tick_s) for _ in range(2)]
+    motors = [control.Motor(p.motor_gain_m_s * 1000.0 * 10.5 / 12.0, p.motor_tau_s) for _ in range(2)]
+    for _ in range(150):
+        share = control.speed_share((400.0, 500.0), sides, 0.5)
+        for t, pi, m in zip((400.0, 500.0), sides, motors, strict=True):
+            m.step(pi.step(t * share, m.speed), p.tick_s)
+    assert share == pytest.approx(0.9383, abs=1e-3)
+    assert [m.speed for m in motors] == pytest.approx([375.3, 469.15], abs=0.5)
+
+
 def test_05_deskew_points():
     assert deskew.deskew_point(0, 8000, 0.5, 0.0, 0.1) == (0, 7800)
     assert deskew.deskew_point(90 * 64, 4000, 0.5, 0.0, 0.1) == (5897, 4003)
@@ -72,3 +91,22 @@ def test_06_quadrature_resolution(p):
     assert speed * 1000 == pytest.approx(1.526, abs=1e-3)              # one count per 80 ms window
     assert quadrature.counter_delta(16380, 5, 16384) == 9
     assert quadrature.decode([0, 2, 3, 1, 0]) == (4, 0)
+
+
+def test_07_creep_on_a_slope(p):
+    assert holding.motor_damping_nm_s(p) == pytest.approx(0.043897, abs=1e-6)
+    assert holding.friction_holds_deg(p, 2.033, 0.03) == pytest.approx(8.65, abs=0.01)
+    for deg, mm_s in ((5, 0.0), (10, 4.2), (15, 19.7), (20, 34.8), (30, 63.5)):
+        assert holding.creep_mm_s(p, 2.033, deg, 0.03) == pytest.approx(mm_s, abs=0.05)
+    assert holding.creep_mm_s(p, 2.033, 15, 0.0) == pytest.approx(47.0, abs=0.05)
+
+
+def test_07_yaw_gap(p):
+    c = p.raw["control"]
+
+    def gap(left, right, gyro):
+        return holding.yaw_gap(left, right, gyro, p.track_m, c["slip_track_factor_max"])
+    assert gap(-200, 200, 0.0) == pytest.approx(1.0638, abs=1e-4)
+    assert gap(300, 300, 0.5) == pytest.approx(0.5)
+    assert gap(-200, 200, 2.1277 / 1.5867) == 0.0, "an honest skid-steer turn"
+    assert gap(200, -200, -2.1277 / 1.5867) == 0.0

@@ -39,7 +39,7 @@ publishes scans with the Jetson switched off; the hub can run on a laptop instea
 | Piece | State |
 | --- | --- |
 | Odometry model, EKF, calibration, PI loop, deskew | Derived, simulated, and implemented twice (Python reference, Rust firmware) with shared fixtures |
-| Firmware for the ESP32 | Compiles for the chip; 46 host tests including the safety contract. Never flashed |
+| Firmware for the ESP32 | Compiles for the chip; 61 host tests including the safety contract. Never flashed |
 | Chassis, decks, lidar tower, camera mount, wheels | CAD in code, checks pass. Never printed |
 | Wiring | Diagram and pin map generated and rule-checked. Never wired |
 | Assembly manual, tutorial video | Written and drawn from the CAD, with placeholders where footage is missing |

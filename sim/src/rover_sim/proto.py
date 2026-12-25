@@ -11,7 +11,7 @@ HEALTH_LEN = 16
 # odometry flags
 FUSED, MOVING, AT_REST = 1, 2, 4
 # fault bits (health frame)
-STALL, OVERCURRENT, ENCODER_FAULT, IMU_FAULT, COMPUTE_BATTERY_LOW = 1, 2, 4, 8, 16
+STALL, OVERCURRENT, ENCODER_FAULT, IMU_FAULT, COMPUTE_BATTERY_LOW, SLIP = 1, 2, 4, 8, 16, 32
 
 
 def encode_odom(flags: int, t_ms: int, x_mm: int, y_mm: int, heading_e4rad: int, v_mm_s: int, omega_mrad_s: int) -> bytes:

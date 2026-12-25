@@ -45,15 +45,17 @@ class SpeedPi:
         self.kff, self.kp, self.ki = F(g.kff_permille_per_mm_s), F(g.kp_permille_per_mm_s), F(g.ki_permille_per_mm)
         self.alpha = F(g.ref_alpha)
         self.dt, self.limit, self.integral, self.model = F(dt), F(limit_permille), F(0), F(0)
+        self.correction = F(0)          # what the last tick added to the feed-forward
 
     def reset(self) -> None:
-        self.integral, self.model = F(0), F(0)
+        self.integral, self.model, self.correction = F(0), F(0), F(0)
 
     def step(self, target_mm_s: float, measured_mm_s: float) -> float:
         target, measured = F(target_mm_s), F(measured_mm_s)
         self.model = self.model + (target - self.model) * self.alpha
         err = self.model - measured
-        unsat = self.kff * target + self.kp * err + self.integral
+        self.correction = self.kp * err + self.integral
+        unsat = self.kff * target + self.correction
         out = min(max(unsat, -self.limit), self.limit)
         pushing_out = (unsat > self.limit and err > 0) or (unsat < -self.limit and err < 0)
         if not pushing_out:
@@ -61,6 +63,17 @@ class SpeedPi:
         if target == 0 and abs(float(measured)) < 1.0:
             self.integral = F(0)        # at rest: no creeping on a stale integral
         return float(out)
+
+
+def speed_share(targets_mm_s, sides, floor: float) -> float:
+    """The share of both targets that the weaker side can still give: feed-forward plus its last
+    correction just fits the duty limit. One share for both keeps the shape of the path."""
+    share = F(1)
+    for target, pi in zip(targets_mm_s, sides, strict=True):
+        need = pi.kff * abs(F(target))
+        if need > 0:
+            share = min(share, (pi.limit - np.copysign(F(1), F(target)) * pi.correction) / need)
+    return float(max(share, F(floor)))
 
 
 class Motor:

@@ -21,6 +21,10 @@ pub struct Plant {
     pub dead_encoder: [bool; 4],
     pub gyro: bool,
     pub gyro_bias_rad_s: f32,
+    /// How much of the turn of its wheels the robot follows: 1 on a floor, 0 wedged between chairs.
+    pub yaw_follows: f32,
+    /// A turn that the wheels know nothing of, rad/s: a corner caught on a post.
+    pub yaw_forced_rad_s: f32,
     /// Motor strength relative to the model the gains were designed for.
     pub load: f32,
     pub extra_current_ma: [u16; 2],
@@ -43,6 +47,8 @@ impl Plant {
             dead_encoder: [false; 4],
             gyro: true,
             gyro_bias_rad_s: 0.004,
+            yaw_follows: 1.0,
+            yaw_forced_rad_s: 0.0,
             load: 0.85,
             extra_current_ma: [0; 2],
             last: None,
@@ -54,13 +60,13 @@ impl Plant {
         self.travel_counts.map(|c| ((c as i64) % limit) as i16)
     }
 
-    /// True yaw rate of an ideal differential drive with the effective track.
+    /// True yaw rate: a differential drive with the effective track, as far as the floor lets it.
     fn yaw_rate(&self) -> f32 {
         let (l, r) = (
             (self.speed_mm_s[0] + self.speed_mm_s[1]) / 2.0,
             (self.speed_mm_s[2] + self.speed_mm_s[3]) / 2.0,
         );
-        (r - l) / 1000.0 / p::TRACK_EFF_M
+        (r - l) / 1000.0 / p::TRACK_EFF_M * self.yaw_follows + self.yaw_forced_rad_s
     }
 
     /// One 20 ms period: the core decides, then the wheels respond.

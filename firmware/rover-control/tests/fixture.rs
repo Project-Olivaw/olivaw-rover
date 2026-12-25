@@ -1,7 +1,7 @@
 //! The controller against fixtures/pi.json and docs/derivations/04-wheel-speed-pi.md.
 #![allow(clippy::unwrap_used, clippy::float_cmp, missing_docs)]
 
-use rover_control::{PiGains, SpeedPi};
+use rover_control::{PiGains, SpeedPi, speed_share};
 use rover_params as p;
 use serde_json::Value;
 
@@ -64,4 +64,44 @@ fn saturation_does_not_charge_the_integral() {
     assert_eq!(pi.step(500.0, 100.0), 300.0);
     pi.reset();
     assert_eq!((pi.step(0.0, 0.0), pi.integral()), (0.0, 0.0));
+}
+
+#[test]
+fn a_flat_pack_slows_both_sides_together_as_in_the_reference() {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/share.json");
+    let fx: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let dt = fx["dt"].as_f64().unwrap() as f32;
+    let floor = fx["floor"].as_f64().unwrap() as f32;
+    assert_eq!(floor, p::MIN_SPEED_SHARE);
+    let mut sides = [SpeedPi::new(GAINS, dt, 1000.0); 2];
+    let rows = fx["rows"].as_array().unwrap();
+    for (k, row) in rows.iter().enumerate() {
+        let v: Vec<f32> = (0..7).map(|i| row[i].as_f64().unwrap() as f32).collect();
+        let share = speed_share([v[0], v[1]], &sides, floor);
+        assert!((share - v[4]).abs() < 1e-3, "tick {k}: {share} vs {}", v[4]);
+        for i in 0..2 {
+            let got = sides[i].step(v[i] * share, v[2 + i]);
+            assert!((got - v[5 + i]).abs() < 0.5, "tick {k}: {got} vs {}", v[5 + i]);
+        }
+        if k % 60 == 59 {
+            assert!(share < 0.95, "10.5 V is not enough for 500 mm/s");
+            let (asked, got) = (v[0] / v[1], v[2] / v[3]);
+            assert!((asked - got).abs() < 0.01, "the path bent: {got} for {asked}");
+        }
+    }
+}
+
+#[test]
+fn derivation_04_speed_share() {
+    // corrections of 60 and 100 per-mille: an error of 0 against the model leaves the integral alone
+    let mut sides = [SpeedPi::new(GAINS, 0.02, 1000.0); 2];
+    for (pi, want) in sides.iter_mut().zip([60.0f32, 100.0]) {
+        // target 0, measured -x: model 0, so e = x and the correction is kp x on the first tick
+        pi.step(0.0, -want / p::PI_KP);
+    }
+    let share = speed_share([400.0, 500.0], &sides, 0.5);
+    assert!((share - 0.96510).abs() < 1e-4, "{share}");
+    assert_eq!(speed_share([-400.0, -500.0], &sides, 0.5), 1.0);
+    assert_eq!(speed_share([0.0, 0.0], &sides, 0.5), 1.0);
+    assert_eq!(speed_share([400.0, 500.0], &sides, 0.99), 0.99);
 }

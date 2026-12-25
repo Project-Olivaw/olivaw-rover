@@ -27,6 +27,7 @@ pub struct SpeedPi {
     limit: f32,
     integral: f32,
     model: f32,
+    correction: f32,
 }
 
 impl SpeedPi {
@@ -39,6 +40,7 @@ impl SpeedPi {
             limit: limit_permille,
             integral: 0.0,
             model: 0.0,
+            correction: 0.0,
         }
     }
 
@@ -51,6 +53,7 @@ impl SpeedPi {
     pub fn reset(&mut self) {
         self.integral = 0.0;
         self.model = 0.0;
+        self.correction = 0.0;
     }
 
     /// The integral term, per-mille.
@@ -63,7 +66,8 @@ impl SpeedPi {
     pub fn step(&mut self, target_mm_s: f32, measured_mm_s: f32) -> f32 {
         self.model += (target_mm_s - self.model) * self.g.ref_alpha;
         let err = self.model - measured_mm_s;
-        let unsat = self.g.kff * target_mm_s + self.g.kp * err + self.integral;
+        self.correction = self.g.kp * err + self.integral;
+        let unsat = self.g.kff * target_mm_s + self.correction;
         let out = unsat.clamp(-self.limit, self.limit);
         let pushing_out = (unsat > self.limit && err > 0.0) || (unsat < -self.limit && err < 0.0);
         if !pushing_out {
@@ -74,4 +78,19 @@ impl SpeedPi {
         }
         out
     }
+}
+
+/// The share of both sides' targets that the weaker side can still give, between `floor` and 1:
+/// its feed-forward plus the correction of its last tick just fits the duty limit. When the battery
+/// is too low for the speed, both sides slow down together and the robot stays on its path.
+#[must_use]
+pub fn speed_share(target_mm_s: [f32; 2], sides: &[SpeedPi; 2], floor: f32) -> f32 {
+    let mut share = 1.0f32;
+    for (target, pi) in target_mm_s.into_iter().zip(sides) {
+        let need = pi.g.kff * target.abs();
+        if need > 0.0 {
+            share = share.min((pi.limit - target.signum() * pi.correction) / need);
+        }
+    }
+    share.max(floor)
 }

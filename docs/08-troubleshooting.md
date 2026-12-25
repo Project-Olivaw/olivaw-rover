@@ -17,9 +17,12 @@ replace the guess with what was found.
 
 | Symptom | Likely cause | Do |
 | --- | --- | --- |
-| Motors released, `faults=0x04` right after the first command | An encoder counts backwards | [04](04-encoder-and-motor-bring-up.md), step 1 |
+| Motors stop, `faults=0x04` right after the first command | An encoder counts backwards | [04](04-encoder-and-motor-bring-up.md), step 1 |
 | `faults=0x01` on the floor but not in the air | Stall thresholds too tight for this floor, or the deadband is larger than assumed | Raise the command; then measure `motor.deadband_permille` and the stall thresholds in `[control]` |
 | `faults=0x02` when starting | Current-sense scale wrong (10 kOhm on the board and no 1.1 kOhm added: the ADC saturates) | [02](02-power-and-wiring.md), "Current sense" |
+| `faults=0x20` while it is stuck | The wheels turned and the gyro saw no such turn | Free it, then Clear |
+| `faults=0x20` or `0x04` in a curve over a sill or a ramp's edge | Only some wheels carry the robot there and it does not follow them. Seen in simulation, mostly in slow and tight curves | Cross edges straight; then [04](04-encoder-and-motor-bring-up.md), step 6 |
+| The wheels are hard to turn by hand | Expected once it has driven: a robot that stands holds its motors shorted | Press reset, or switch the motor pack off |
 | Crawls at 30 percent, `faults=0x08` | The IMU did not answer | Wiring of SDA 21 and SCL 22, 3.3 V, the address (AD0 low is 0x68) |
 | Drives, then stops and will not restart, battery flag | Motor pack under 9.9 V for two seconds | Charge. It recovers by itself above 10.2 V |
 | Wheels hum and do not turn at low commands | Below the deadband | Expected under about 8 percent duty; the PI's integral gets it moving within a fraction of a second |

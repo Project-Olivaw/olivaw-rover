@@ -71,4 +71,4 @@ Which wire of the motor's cable is A and which is B, and whether the outputs are
 pull-up, is not in any document found for this motor (`[measure]`). A swapped pair counts backwards.
 `docs/04-encoder-and-motor-bring-up.md` finds out with the wheels off the ground, and
 `ENCODER_SIGN` in `firmware/rover-fw/src/config.rs` records it. Until then the firmware's fault
-monitor releases the motors if a wheel turns against its command (`docs/safety.md`).
+monitor stops the robot if a wheel turns against its command (`docs/safety.md`).

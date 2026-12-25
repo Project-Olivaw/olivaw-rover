@@ -18,7 +18,7 @@ default, `[shell] fitted = false` in `hardware/params.toml`). The bare robot:
 Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)), roadmap project P2.
 
 **Status: designed and simulated. Not built yet.** The CAD passes its checks and has never been
-printed. The firmware compiles for the ESP32, its 46 host tests pass, and it has never been
+printed. The firmware compiles for the ESP32, its 61 host tests pass, and it has never been
 flashed. Every odometry result below comes from a simulator whose slip was assumed. Sizes of bought
 parts are from seller pages and are marked `[measure]`.
 
@@ -28,6 +28,8 @@ parts are from seller pages and are marked `[measure]`.
 | --- | --- | --- |
 | Does calibration remove the systematic odometry error? | 4.09 m to 0.22 m on the UMBmark square | [docs/05](docs/05-odometry-calibration.md) |
 | Does fusing the gyro help on a closed 4 x 4 m square? | Closure 6.5 cm against 43.5 cm with encoders alone | [docs/06](docs/06-the-square-test.md) |
+| Does it stay where it stops on a slope? | Up to about 8.7 degrees. On 15 degrees with the link dead it creeps at 19 mm/s instead of rolling away | [docs/safety.md](docs/safety.md) |
+| Does it notice wheels that slip? | If the gyro contradicts them, within about 450 mm of rim travel. Not when all four spin straight ahead | [docs/04](docs/04-encoder-and-motor-bring-up.md) |
 | Does the wheel speed follow its target? | No overshoot, no steady-state error on a motor 20 percent weaker than modelled | [docs/04](docs/04-encoder-and-motor-bring-up.md) |
 
 ![Square test, simulation](docs/images/square-test.png)

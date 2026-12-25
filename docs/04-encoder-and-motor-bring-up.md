@@ -4,7 +4,9 @@ Written before the hardware exists. Wheels **off the ground** for the whole page
 a box. Keep the serial console open (`cargo run --release` leaves it open).
 
 The firmware starts with the drivers released and treats a wheel that turns the wrong way as a
-fault, so a wiring mistake here ends in "motors released", not in a runaway. That behaviour is
+fault, so a wiring mistake here ends in stopped motors, not in a runaway. After the first command a
+robot that stands holds its wheels (the motors are shorted): to turn them by hand again, press reset.
+The fault is
 tested on the host (`an_encoder_wired_backwards_cannot_run_away`) and on nothing else.
 
 ## 1. Encoders by hand
@@ -46,14 +48,15 @@ forward.
 | See | Means | Do |
 | --- | --- | --- |
 | Both wheels of each side turn forward, speeds near the command | Good | Go on |
-| A side turns backward, then `control: faults ... 0x04` and the motors release | That side's motor leads are swapped at the driver (the encoder says "backwards") | Swap M+ and M- of that driver, send Clear from the app |
+| A side turns backward, then `control: faults ... 0x04` and the motors stop | That side's motor leads are swapped at the driver (the encoder says "backwards") | Swap M+ and M- of that driver, send Clear from the app |
 | One wheel of a side turns backward against the other | That one motor is wired in reverse on the shared driver | Swap that motor's two leads |
 | A side does not move, then fault `0x01` | Stall detection: no motion for 0.6 s under command | Driver power, enable line (GPIO23), PWM wires |
 | Fault `0x02` | Over-current: more than 4 A on a side for 0.2 s | A blocked wheel or a short; also check the sense resistor of [02](02-power-and-wiring.md) |
 | Fault `0x04` with all wheels turning forward | Front and rear wheel of a side differ by more than 150 mm/s for a second | A loose wheel on its shaft, or one dead encoder |
 
-Fault bits: 1 stall, 2 over-current, 4 encoder, 8 IMU, 16 compute battery low. The first three
-latch until Clear.
+Fault bits: 1 stall, 2 over-current, 4 encoder, 8 IMU, 16 compute battery low, 32 slip (the gyro
+contradicts the wheels: expected if you command a turn with the wheels in the air). The first three and
+slip latch until Clear.
 
 ## 4. Step test: the motor's real numbers
 
@@ -75,11 +78,27 @@ simulation the loop does that on a motor 20 percent weaker than modelled.
 
 | Do | Expect |
 | --- | --- |
-| Drive, then switch Bluetooth off on the phone | The wheels ramp to zero at once (link lost), drivers released |
+| Drive, then switch Bluetooth off on the phone | The wheels ramp to zero at once (link lost) and then resist a turn by hand |
 | Drive from the hub's API only, then stop sending | Stop within 0.5 s plus the ramp |
 | Press the emergency stop while driving | The wheels brake (both motor terminals shorted), and no command moves them until Clear |
-| Hold both wheels of one side while driving slowly | Fault `0x01` (stall) within about a second, all motors released |
+| Hold both wheels of one side while driving slowly | Fault `0x01` (stall) within about a second, all motors stop |
 | Hold one wheel only | Fault `0x04` (the two wheels of a side disagree) after about a second |
 
-These are the tests of `firmware/rover-core/tests/safety.rs`, repeated on hardware. Do not skip them
+| Command a turn at 400 with the wheels in the air | Fault `0x20` (slip) after two to three seconds: the wheels claim a turn and the gyro sees none |
+
+These are the tests of `firmware/rover-core/tests/`, repeated on hardware. Do not skip them
 because the host tests pass.
+
+## 6. On a board: does it hold?
+
+The simulation rests on a guessed friction and the seller's motor. A board, some books and a phone's
+level replace both:
+
+1. Press reset, so that the motors are released. Tilt the board until the robot starts to roll. That
+   angle is the friction ([derivation 07](derivations/07-holding-and-slip.md) expects 8.7 degrees). Catch it.
+2. Set the board to 15 degrees. Drive up a little, switch the phone's Bluetooth off, and time the creep
+   over 100 mm. Expected: about 19 mm/s, so 5 s. Much faster means the motors brake less than the
+   seller's line says, and the table in [safety.md](safety.md) must change.
+3. Drive curves over a door sill, a carpet's edge and the foot of the board. Fault `0x20` there is a
+   false alarm: raise `control.slip_mm`. Fault `0x04` there means the front and rear wheel of a side
+   really ran apart: look at `control.encoder_mismatch_mm_s`.

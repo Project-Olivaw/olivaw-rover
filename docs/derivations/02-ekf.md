@@ -106,4 +106,6 @@ are `[measure]`: the square test (`docs/06-the-square-test.md`) repeats this che
 - Heading is still dead reckoning. The gyro's scale error (calibrated to about 0.1 percent in
   simulation) and bias drift between stops accumulate. Only the map (scan matching in the hub) can
   remove that; this filter's job is to hand the scan matcher a good first guess.
-- No accelerometer, no wheel-slip detection, no roll or pitch: the floor is assumed flat.
+- No accelerometer, no roll or pitch: the floor is assumed flat.
+- Wheels that spin are believed. The fault rule of page 07 stops the robot when the gyro contradicts
+  the wheels. Four wheels spinning straight ahead contradict nothing here, and the pose runs on.

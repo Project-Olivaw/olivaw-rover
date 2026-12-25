@@ -49,11 +49,11 @@ fn the_watchdog_stops_the_robot_500_ms_after_the_last_command() {
     let tick = rover.run(400, None);
     assert_eq!(
         tick.actuation,
-        Actuation::Coast,
-        "ramped to zero and released within 0.9 s of the last command"
+        Actuation::Brake,
+        "ramped to zero and held within 0.9 s of the last command"
     );
     let tick = rover.run(1000, None);
-    assert_eq!(tick.actuation, Actuation::Coast);
+    assert_eq!(tick.actuation, Actuation::Brake);
     assert!(tick.health.wheel_mm_s.iter().all(|w| w.abs() <= 2));
 }
 
@@ -63,7 +63,7 @@ fn a_lost_link_does_not_wait_for_the_watchdog() {
     rover.run(1000, Some((600, 600)));
     rover.core.link_lost();
     let tick = rover.run(400, None);
-    assert_eq!(tick.actuation, Actuation::Coast);
+    assert_eq!(tick.actuation, Actuation::Brake);
 }
 
 #[test]
@@ -84,19 +84,19 @@ fn the_emergency_stop_brakes_at_once_and_latches() {
 }
 
 #[test]
-fn a_stalled_side_releases_the_motors_until_clear() {
+fn a_stalled_side_stops_the_robot_until_clear() {
     let mut rover = Plant::new();
     rover.blocked = [true, true, false, false];
     let cfg = CoreConfig::from_params();
     let tick = rover.run(cfg.stall_ms - 40, Some((500, 500)));
     assert!(is_drive(tick.actuation), "a stall must persist before it counts");
     let tick = rover.run(400, Some((500, 500)));
-    assert_eq!(tick.actuation, Actuation::Coast);
+    assert_eq!(tick.actuation, Actuation::Brake);
     assert_eq!(tick.health.faults & faults::STALL, faults::STALL);
     let tick = rover.run(1000, Some((500, 500)));
     assert_eq!(
         tick.actuation,
-        Actuation::Coast,
+        Actuation::Brake,
         "latched: commands do not bring it back"
     );
     rover.blocked = [false; 4];
@@ -138,7 +138,7 @@ fn a_dead_encoder_is_noticed() {
     let mut rover = Plant::new();
     rover.dead_encoder = [false, false, false, true];
     let tick = rover.run(3000, Some((700, 700)));
-    assert_eq!(tick.actuation, Actuation::Coast);
+    assert_eq!(tick.actuation, Actuation::Brake);
     assert_eq!(tick.health.faults & faults::ENCODER_FAULT, faults::ENCODER_FAULT);
 }
 
@@ -149,7 +149,7 @@ fn an_encoder_wired_backwards_cannot_run_away() {
     cfg.encoder_sign = [1, 1, -1, -1];
     let mut rover = Plant::with(cfg);
     let tick = rover.run(cfg.stall_ms + 400, Some((400, 400)));
-    assert_eq!(tick.actuation, Actuation::Coast);
+    assert_eq!(tick.actuation, Actuation::Brake);
     assert_eq!(tick.health.faults & faults::ENCODER_FAULT, faults::ENCODER_FAULT);
     assert!(tick.raw.counts[2] < 0 && tick.raw.counts[0] > 0);
 }
@@ -192,7 +192,7 @@ fn a_critical_battery_stops_driving_and_recovers_by_itself() {
     rover.run(1000, Some((600, 600)));
     rover.core.set_inhibited(true);
     let tick = rover.run(1500, Some((600, 600)));
-    assert_eq!(tick.actuation, Actuation::Coast);
+    assert_eq!(tick.actuation, Actuation::Brake);
     rover.core.set_inhibited(false);
     assert!(is_drive(rover.run(200, Some((600, 600))).actuation));
 }

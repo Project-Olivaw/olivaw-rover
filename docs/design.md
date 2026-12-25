@@ -69,5 +69,7 @@ page: nothing has been.
 ## What was left out on purpose
 
 - A magnetometer (the GY-91 has one): indoors, next to four motors, it would do harm.
-- Wheel-slip detection from the accelerometer: no evidence yet that it is needed.
+- Wheel-slip detection from the accelerometer. The gyro shows a slip that turns the robot, or keeps it
+  from turning (derivation 07). Four wheels spinning straight against a wall stay unseen, and the
+  simulation in `olivaw-twin` has the odometry running on. The accelerometer could see it; not built yet.
 - A cable to the Jetson, ROS, and any navigation: later steps of the roadmap.

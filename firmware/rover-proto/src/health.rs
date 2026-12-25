@@ -14,8 +14,10 @@ pub mod faults {
     pub const IMU_FAULT: u8 = 8;
     /// The compute battery is below its warning level.
     pub const COMPUTE_BATTERY_LOW: u8 = 16;
-    /// The faults that release the motors until a Clear command.
-    pub const LATCHING: u8 = STALL | OVERCURRENT | ENCODER_FAULT;
+    /// The wheels turn and the robot does not follow, says the gyro (latched until Clear).
+    pub const SLIP: u8 = 32;
+    /// The faults that stop the robot until a Clear command.
+    pub const LATCHING: u8 = STALL | OVERCURRENT | ENCODER_FAULT | SLIP;
 }
 
 /// Encoded length of [`HealthFrame`].

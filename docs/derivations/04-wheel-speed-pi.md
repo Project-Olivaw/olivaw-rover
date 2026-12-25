@@ -52,13 +52,44 @@ The output is clamped to $\pm 1000$. While it is clamped and the error pushes fu
 integral is not updated (conditional integration). At a target of zero with the wheel stopped the
 integral is cleared, so a stale integral cannot make the robot creep.
 
+## When the battery cannot give the speed
+
+500 mm/s needs $500/K = 932.5$ per-mille of 12 V, without any load. A 3S pack is between 12.6 V and
+the 9.9 V where the robot refuses to drive, and the floor takes its part, so at full stick a side
+runs out of duty in normal use. If only the outer wheels of a curve run out, the inner ones still
+get what they ask for and the curve opens. In the simulation of `olivaw-twin`, asking for 400 and
+500 mm/s, the curvature was 0.66 of the asked one at 12.6 V and 0.02 at 10.5 V: a straight line.
+
+So both targets are multiplied by the same share $\sigma \le 1$. The path stays, the robot is only
+slower on it. $\sigma$ needs no voltage reading. The controller knows what each side needs beyond the
+feed-forward, its correction $c = k_p e + I$ of the last tick, and asks that the sum just fits:
+
+$$k_\text{ff}\,\sigma\,|v^*_i| + c_i\,\operatorname{sign} v^*_i \le 1000 \quad\Rightarrow\quad
+\sigma = \min_i \frac{1000 - c_i \operatorname{sign} v^*_i}{k_\text{ff}\,|v^*_i|}, \qquad \sigma_\text{min} \le \sigma \le 1$$
+
+The side that is short then sits exactly at full duty and is not clamped, so its integral keeps
+working. With $v_\infty$ the speed it really reaches at full duty, $\dot I = k_i(\sigma v^* - v_\infty)$ and
+$\sigma v^* = (1000 - I)/k_\text{ff}$: first order, with the rate $k_i/k_\text{ff} = 8.33$ 1/s. That is the
+$\tau_c = 0.12$ s of the loop itself, so nothing new has to be tuned.
+
+$\sigma_\text{min} = 0.5$ stops the integral from charging without end while a wheel is blocked: below it the
+output is clamped as before. The stall rule looks at the speed that was asked for, not at the shrunk one.
+
 ## Worked numbers
 
 First tick of a step from rest to 300 mm/s, measured speed 0:
 
 $$v_m = 0.2212 \cdot 300 = 66.36, \quad u = 1.8651 \cdot 300 + 1.2434 \cdot 66.36 + 0 = 559.53 + 82.51 = 642.0, \quad I = 15.542 \cdot 66.36 \cdot 0.02 = 20.63$$
 
-`test_04_pi_gains` and `derivation_04_gains` assert the gains; the Rust controller reproduces a 120
+The share, with targets of 400 and 500 mm/s and corrections of 60 and 100 per-mille:
+left $(1000 - 60)/(1.8651 \cdot 400) = 1.2600$, right $(1000 - 100)/(1.8651 \cdot 500) = 0.96510$, so
+$\sigma = 0.96510$ and the targets become 386.0 and 482.5 mm/s: still 4 to 5.
+
+Where it settles at 10.5 V without load: $K = 0.53617 \cdot 10.5/12 = 0.46915$, so the right side gives
+469.15 mm/s, $\sigma = 0.9383$ and the left side gets 375.3 mm/s.
+
+`test_04_speed_share` and `derivation_04_speed_share` assert these; `fixtures/share.json` pins both
+languages to one closed-loop trace at 10.5 V. `test_04_pi_gains` and `derivation_04_gains` assert the gains; the Rust controller reproduces a 120
 tick closed-loop trace from `fixtures/pi.json`.
 
 ## In simulation

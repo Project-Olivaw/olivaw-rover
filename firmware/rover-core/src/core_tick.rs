@@ -1,6 +1,6 @@
-use crate::{CoreConfig, FaultMonitor};
+use crate::{CoreConfig, FaultMonitor, Seen, yaw_gap};
 use olivaw_drive::{DriveCommand, DriveConfig, DriveController, DriveOutput};
-use rover_control::SpeedPi;
+use rover_control::{SpeedPi, speed_share};
 use rover_ekf::Ekf;
 use rover_encoder::{WheelSpeed, counter_delta};
 use rover_odometry::{Odometry, Twist};
@@ -23,9 +23,11 @@ pub struct Inputs {
 /// What to do with the motor driver.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Actuation {
-    /// Bridges off: the wheels turn freely. The state at boot, after the watchdog and after a fault.
+    /// Bridges off: the wheels turn freely. From boot to the first command, and after an
+    /// over-current, when a closed switch could be part of the short circuit.
     Coast,
-    /// Bridges on, zero duty: the motors are shorted. The E-stop.
+    /// Bridges on, zero duty: the motors are shorted and brake with their own back-EMF, without the
+    /// pack and without the encoders. The E-stop, and every other way of standing still.
     Brake,
     /// Signed duty per side, per-mille.
     Drive(DriveCommand),
@@ -61,6 +63,7 @@ pub struct Core {
     gyro_yaw_rad: f32,
     imu_missing_ticks: u32,
     user_cap_permille: u16,
+    engaged: bool,
 }
 
 impl Core {
@@ -92,11 +95,13 @@ impl Core {
             gyro_yaw_rad: 0.0,
             imu_missing_ticks: 0,
             user_cap_permille: cfg.max_duty_permille,
+            engaged: false,
         }
     }
 
     /// A drive command arrived (per-mille of the maximum speed per side).
     pub fn feed(&mut self, cmd: DriveCommand, now_ms: u32) {
+        self.engaged = true;
         self.drive.feed(cmd, now_ms);
     }
 
@@ -107,6 +112,7 @@ impl Core {
 
     /// Latch the emergency stop.
     pub fn estop(&mut self) {
+        self.engaged = true;
         self.drive.estop();
     }
 
@@ -157,33 +163,49 @@ impl Core {
             self.user_cap_permille
         };
         self.drive.set_max_duty(cap);
+        let stopped = if self.engaged {
+            Actuation::Brake
+        } else {
+            Actuation::Coast
+        };
         let mut target_mm_s = [0.0f32; 2];
         let mut actuation = match self.drive.tick(input.now_ms) {
             DriveOutput::Brake => Actuation::Brake,
             DriveOutput::Drive(cmd)
                 if cmd == DriveCommand::default() && (self.drive.is_stale() || wheels.at_rest) =>
             {
-                Actuation::Coast
+                stopped
             }
             DriveOutput::Drive(cmd) => {
                 target_mm_s = [cmd.left, cmd.right].map(|c| f32::from(c) / 1000.0 * cfg.max_speed_mm_s);
-                Actuation::Drive(DriveCommand {
-                    left: libm::roundf(self.pi[0].step(target_mm_s[0], wheels.side_mm_s[0])) as i16,
-                    right: libm::roundf(self.pi[1].step(target_mm_s[1], wheels.side_mm_s[1])) as i16,
-                })
+                let share = speed_share(target_mm_s, &self.pi, cfg.min_speed_share);
+                let [left, right] = [0, 1].map(|i| {
+                    let duty = self.pi[i].step(target_mm_s[i] * share, wheels.side_mm_s[i]);
+                    libm::roundf(duty) as i16
+                });
+                Actuation::Drive(DriveCommand { left, right })
             }
         };
-        let driving = matches!(actuation, Actuation::Drive(_));
         let latched = self.faults.tick(
             &cfg,
-            driving,
-            target_mm_s,
-            wheels.side_mm_s,
-            wheels.wheel_mm_s,
-            input.current_ma,
+            &Seen {
+                driving: matches!(actuation, Actuation::Drive(_)) && self.faults.latched() == 0,
+                target_mm_s,
+                side_mm_s: wheels.side_mm_s,
+                wheel_mm_s: wheels.wheel_mm_s,
+                current_ma: input.current_ma,
+                yaw_gap_rad_s: input
+                    .gyro_z_rad_s
+                    .map_or(0.0, |_| yaw_gap(&cfg, wheels.side_mm_s, self.ekf.state().w_rad_s)),
+            },
         );
-        if latched != 0 && actuation != Actuation::Brake {
-            actuation = Actuation::Coast;
+        if latched != 0 && !self.drive.is_estopped() {
+            // a motor wire on the battery's plus is a short through a closed low side: open them
+            actuation = if latched & faults::OVERCURRENT == 0 {
+                stopped
+            } else {
+                Actuation::Coast
+            };
         }
         if !matches!(actuation, Actuation::Drive(_)) {
             self.pi.iter_mut().for_each(SpeedPi::reset);

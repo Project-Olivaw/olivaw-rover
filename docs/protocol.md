@@ -47,7 +47,7 @@ held by the PI loop. On the car it was duty.
 | Offset | Type | Field |
 | --- | --- | --- |
 | 0 | u8 | Version, 1 |
-| 1 | u8 | Faults: 1 stall, 2 over-current, 4 encoder, 8 IMU, 16 compute battery low |
+| 1 | u8 | Faults: 1 stall, 2 over-current, 4 encoder, 8 IMU, 16 compute battery low, 32 slip |
 | 2 | u16 | Compute pack, millivolts (0: divider not wired) |
 | 4 | u16 x 2 | Current of the left and right driver, milliamperes |
 | 8 | i16 x 4 | Wheel speeds, mm/s: front left, rear left, front right, rear right |

@@ -1,10 +1,27 @@
 use crate::CoreConfig;
 use rover_proto::faults;
 
-/// Watches for the conditions that release the motors until a Clear: a stalled side, too much
-/// current, two wheels of one side that disagree, and a side that runs against its command (an
-/// encoder wired backwards turns the speed loop into positive feedback). Each must persist for its
-/// own time, so a bump or a start-up surge does not trip it.
+/// What the monitor judges, once a tick. `side` is left, right; `wheel` is FL, RL, FR, RR.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Seen {
+    /// False while the motors are released or braked: a stall cannot be judged then.
+    pub driving: bool,
+    /// The speeds that were asked for, before a low battery shrinks them, mm/s.
+    pub target_mm_s: [f32; 2],
+    /// Measured speed per side, mm/s.
+    pub side_mm_s: [f32; 2],
+    /// Measured speed per wheel, mm/s.
+    pub wheel_mm_s: [f32; 4],
+    /// Current per side, milliamperes.
+    pub current_ma: [u16; 2],
+    /// [`yaw_gap`](crate::yaw_gap), rad/s. Zero without a gyro.
+    pub yaw_gap_rad_s: f32,
+}
+
+/// Watches for the conditions that stop the robot until a Clear: a stalled side, too much current,
+/// two wheels of one side that disagree, a side that runs against its command (an encoder wired
+/// backwards turns the speed loop into positive feedback), and wheels that the gyro contradicts.
+/// Each must persist, so a bump or a start-up surge does not trip it.
 #[derive(Debug, Clone, Copy)]
 pub struct FaultMonitor {
     latched: u8,
@@ -12,6 +29,7 @@ pub struct FaultMonitor {
     current_ticks: [u32; 2],
     mismatch_ticks: [u32; 2],
     wrong_way_ticks: [u32; 2],
+    slip_mm: f32,
     stall_limit: u32,
     current_limit: u32,
     mismatch_limit: u32,
@@ -34,24 +52,36 @@ impl FaultMonitor {
             current_ticks: [0; 2],
             mismatch_ticks: [0; 2],
             wrong_way_ticks: [0; 2],
+            slip_mm: 0.0,
             stall_limit: ticks(cfg.stall_ms),
             current_limit: ticks(cfg.overcurrent_ms),
             mismatch_limit: ticks(cfg.encoder_mismatch_ms),
         }
     }
 
-    /// One tick. `target_mm_s` and `side_mm_s` are per side (left, right), `wheel_mm_s` per wheel
-    /// (FL, RL, FR, RR). `driving` is false while the motors are released or braked: a stall cannot
-    /// be judged then. Returns the latched fault bits.
-    pub fn tick(
-        &mut self,
-        cfg: &CoreConfig,
-        driving: bool,
-        target_mm_s: [f32; 2],
-        side_mm_s: [f32; 2],
-        wheel_mm_s: [f32; 4],
-        current_ma: [u16; 2],
-    ) -> u8 {
+    /// One tick. Returns the latched fault bits.
+    pub fn tick(&mut self, cfg: &CoreConfig, seen: &Seen) -> u8 {
+        let Seen {
+            driving,
+            target_mm_s,
+            side_mm_s,
+            wheel_mm_s,
+            current_ma,
+            yaw_gap_rad_s,
+        } = *seen;
+        let slipping = driving
+            && target_mm_s.iter().any(|t| t.abs() > cfg.stall_cmd_mm_s)
+            && yaw_gap_rad_s > cfg.slip_yaw_rad_s;
+        // by the way the rims roll, not by time: a crossing of a ramp's edge is as long at any speed
+        self.slip_mm = if slipping {
+            let fastest = side_mm_s[0].abs().max(side_mm_s[1].abs());
+            self.slip_mm + fastest * cfg.tick_ms as f32 / 1000.0
+        } else {
+            0.0
+        };
+        if self.slip_mm >= cfg.slip_mm {
+            self.latched |= faults::SLIP;
+        }
         for side in 0..2 {
             let stalled = driving
                 && target_mm_s[side].abs() > cfg.stall_cmd_mm_s
@@ -94,6 +124,7 @@ impl FaultMonitor {
         self.current_ticks = [0; 2];
         self.mismatch_ticks = [0; 2];
         self.wrong_way_ticks = [0; 2];
+        self.slip_mm = 0.0;
     }
 }
 

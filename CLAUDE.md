@@ -19,7 +19,7 @@ sentence true everywhere: do not write "measured", "works" or "tested on the rob
 - Python (`sim/`) is the reference; the Rust crates must reproduce its fixtures.
 - Firmware: unsafe code is forbidden in library crates by the workspace lints, no `unwrap` outside tests, units in names,
   files around 300 lines. Every safety rule in `docs/safety.md` has a test in
-  `firmware/rover-core/tests/safety.rs`; add the test with the rule.
+  `firmware/rover-core/tests/` (`safety.rs`, `holding.rs`, `slip.rs`); add the test with the rule.
 - Never edit `olivaw-fw`, `lazaro` or any other repository from here. Their crates are path
   dependencies.
 - Files whose first line says "Olivaw makerkit file" belong to `olivaw-makerkit`; change them there.

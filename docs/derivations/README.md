@@ -11,6 +11,7 @@ computed by hand; the tests assert the same numbers, so a page and its code cann
 | [04](04-wheel-speed-pi.md) | The wheel-speed loop | `control.py` | `rover-control` | `test_04_pi_gains`, `rover-control/tests` |
 | [05](05-scan-deskew.md) | Lidar scan deskew with the estimated twist | `deskew.py` | `rover-deskew` | `test_05_deskew_points`, `rover-deskew/tests` |
 | [06](06-quadrature-and-speed.md) | Quadrature counting and speed resolution | `quadrature.py` | `rover-encoder` | `test_06_quadrature_resolution`, `rover-encoder/tests` |
+| [07](07-holding-and-slip.md) | What a shorted motor holds on a slope; wheels that turn without moving the robot | `holding.py` | `rover-core` | `test_07_creep_on_a_slope`, `test_07_yaw_gap`, `rover-core/tests/slip.rs` |
 
 Everything here is theory and simulation. No number on these pages was measured on the robot,
 because the robot is not built. Where a page uses a motor or sensor value, it is the seller's or the

@@ -1,7 +1,8 @@
 # Olivaw Rover firmware: ESP32-WROOM-32D + 2 x BTS7960 + 4 quadrature encoders + MPU-6500 + RPLIDAR C1.
 #
 # Two kinds of crates (the olivaw-fw / lazaro pattern):
-# - host-tested `no_std` libraries, members of this workspace, tested with stable Rust from here;
+# - host-tested `no_std` libraries, members of this workspace, tested with stable Rust from here,
+#   and `rover-sitl`, host only: the same control tick behind stdin and stdout, for a simulator;
 # - `rover-board` and the `rover-fw` binary, built only for `xtensa-esp32-none-elf` from inside
 #   `rover-fw/` (it carries `rust-toolchain.toml` and `.cargo/config.toml`).
 #
@@ -21,6 +22,7 @@ members = [
     "rover-proto",
     "rover-deskew",
     "rover-core",
+    "rover-sitl",
 ]
 exclude = ["rover-board", "rover-fw"]
 

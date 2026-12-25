@@ -1,0 +1,19 @@
+[package]
+name = "rover-sitl"
+description = "Software in the loop: the firmware's control tick as a host program a simulator drives over stdin and stdout"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+olivaw-drive.workspace = true
+rover-params.workspace = true
+rover-odometry.workspace = true
+rover-core.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

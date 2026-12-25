@@ -18,13 +18,14 @@ cd rover-fw && . ~/export-esp.sh && cargo build --release
 | `rover-bts7960` | host, chip | The driver over `embedded-hal` traits: drive, coast, brake |
 | `rover-proto` | host, chip | Odometry and health frames (docs/protocol.md) |
 | `rover-core` | host, chip | One control tick: encoders, estimator, watchdog, faults, speed loops. The safety contract's tests live here |
+| `rover-sitl` | host | The control tick behind stdin and stdout, one JSON line each way, for the simulation in `olivaw-twin` |
 | `rover-board` | chip | Pins and peripherals of the ESP32 DevKit V1; refuses to build if it disagrees with the pin map |
 | `rover-fw` | chip | The binary: tasks for control, power, telemetry, BLE, lidar, Wi-Fi and MQTT |
 
 Reused by path, unchanged: `olivaw-drive`, `olivaw-proto`, `olivaw-battery`, `olivaw-lidar-pump`
 (from `olivaw-fw`) and `lazaro-imu` (from `lazaro`). Those repositories must sit next to this one.
 
-The host workspace is the nine library crates. `rover-board` and `rover-fw` are outside it because
+The host workspace is the nine library crates and `rover-sitl`. `rover-board` and `rover-fw` are outside it because
 they build only for `xtensa-esp32-none-elf`, with their own target directory.
 
 Crate set: esp-hal 1.2.2, esp-rtos 0.4.0, esp-radio 1.0.0-beta.1, trouble-host 0.7.0,

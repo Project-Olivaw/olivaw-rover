@@ -89,9 +89,9 @@ Two small prints prove the two fits everything hangs on. They take 15 minutes an
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YYY@{}}
 \toprule
 \thd{Do} & \thd{Guide} & \thd{You are ready when} \\ \midrule
-Build the carrier board and the two dividers & \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/02-power-and-wiring.md}{02 Power and wiring} & the multimeter shows 5.0 V after the small converter and under 3.3 V on both divider taps \\
-Flash the firmware & \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/03-flash.md}{03 Flash} & the console prints \code{ble: advertising as OLIVAW-ROVER} and no \code{imu: not found} line \\
-Turn each wheel by hand, then run each side & \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/04-encoder-and-motor-bring-up.md}{04 Encoder and motor bring-up} & all four counts go up when rolling forward and each side follows a speed command \\
+Build the carrier board and the two dividers & \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/docs/02-power-and-wiring.md}{02 Power and wiring} & the multimeter shows 5.0 V after the small converter and under 3.3 V on both divider taps \\
+Flash the firmware & \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/docs/03-flash.md}{03 Flash} & the console prints \code{ble: advertising as OLIVAW-ROVER} and no \code{imu: not found} line \\
+Turn each wheel by hand, then run each side & \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/docs/04-encoder-and-motor-bring-up.md}{04 Encoder and motor bring-up} & all four counts go up when rolling forward and each side follows a speed command \\
 \bottomrule
 \end{tabularx}}
 
@@ -155,7 +155,7 @@ Build this four times. The four are identical: the right-hand ones are the same 
 
 \buildstep{D1}{Upper deck onto the posts}{}{\need{4}{\screwpic{8}{Scr8}}{M3\,×\,8}}{d1}{Lower the upper deck onto the four posts, camera at the front. Four M3\,×\,8 from above. Right when: nothing on the lower deck touches the upper one (the drivers come close: 4 mm).}{9.0cm}
 
-\textbf{D2  Wiring.} Follow the two diagrams. Power first, with the packs unplugged, then the signals. The full procedure with what to measure at each stage is in \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/02-power-and-wiring.md}{02 Power and wiring}.
+\textbf{D2  Wiring.} Follow the two diagrams. Power first, with the packs unplugged, then the signals. The full procedure with what to measure at each stage is in \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/docs/02-power-and-wiring.md}{02 Power and wiring}.
 
 Power: two packs, two rails, one ground. The picture shows one rail of each kind on the bench; the small converter for the ESP32 and the lidar, the dividers and the other three motors are in the full diagram, \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/hardware/schematics/01-power.png}{\code{hardware/schematics/01-power.png}}.
 
@@ -194,7 +194,7 @@ With the motor switch on, the lidar (fed by the small converter on that rail) tu
 
 \begin{center}\includegraphics[width=0.80\linewidth]{fig-lidar}\end{center}
 
-Next: \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/05-odometry-calibration.md}{05 Odometry calibration} and \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/06-the-square-test.md}{06 The square test}. What the simulator predicts for them:
+Next: \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/docs/05-odometry-calibration.md}{05 Odometry calibration} and \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/docs/06-the-square-test.md}{06 The square test}. What the simulator predicts for them:
 
 \begin{center}
 \begin{minipage}[b]{0.480\linewidth}\centering\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{sim-umbmark}\par\vspace{2pt}{\small\bfseries Calibration, simulated}\end{minipage}\hfill\begin{minipage}[b]{0.480\linewidth}\centering\includegraphics[width=\linewidth,height=5.2cm,keepaspectratio]{sim-square-test}\par\vspace{2pt}{\small\bfseries Square test, simulated}\end{minipage}
@@ -204,7 +204,7 @@ Next: \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/05-odomet
 
 \begin{center}\includegraphics[width=0.80\linewidth]{hero-shell-color}\end{center}
 
-A white hull that falls towards the back, a black swept visor over the camera, a sharp glacis on a flexible splitter, pitched wings with black skirts, turbine hub caps. It bolts onto the finished robot; nothing of A to D is printed again. \textbf{Build and bring up the bare robot first} and identify its motors (\href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/04-encoder-and-motor-bring-up.md}{04 Encoder and motor bring-up}), then fit the shell. The design, its checks and what is still open: \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/design/2026-12-redesign-d.md}{\code{docs/design/2026-12-redesign-d.md}}.
+A white hull that falls towards the back, a black swept visor over the camera, a sharp glacis on a flexible splitter, pitched wings with black skirts, turbine hub caps. It bolts onto the finished robot; nothing of A to D is printed again. \textbf{Build and bring up the bare robot first} and identify its motors (\href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/docs/04-encoder-and-motor-bring-up.md}{04 Encoder and motor bring-up}), then fit the shell. The design, its checks and what is still open: \href{https://github.com/Project-Olivaw/olivaw-rover/blob/master/docs/design/2026-12-redesign-d.md}{\code{docs/design/2026-12-redesign-d.md}}.
 
 \begin{center}\includegraphics[width=0.80\linewidth]{shell-exploded}\end{center}
 

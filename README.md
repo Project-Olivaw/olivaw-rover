@@ -94,6 +94,19 @@ The car's drive protocol, telemetry, lidar pump, battery monitor and safety-test
 (`olivaw-fw`), Lázaro's IMU driver, the hub and the phone app unchanged. The rover adds an odometry
 frame and a health frame next to the car's ([protocol](docs/protocol.md)).
 
+## Licence and credit
+
+You may build it, change it, share it and sell it, under the [CERN Open Hardware Licence v2, permissive](LICENSE). In short, the licence itself decides:
+
+- **Keep the credit.** The [`NOTICE`](NOTICE) stays with copies and with changed versions, and you add a line that says what you changed and when.
+- **Products too.** Whoever gets a product made from this must be able to find that notice: on the product's page, in its manual or on the box.
+
+The line to copy:
+
+> Based on Olivaw Rover by Juan Manuel Young Hoyos, Project Olivaw: https://github.com/Project-Olivaw/olivaw-rover
+
+If you post a video or a remix, please put the line where people see it.
+
 ## Author
 
-Juan Manuel Young Hoyos · [@Youngermaster](https://github.com/Youngermaster) · MIT licence
+Juan Manuel Young Hoyos · [@Youngermaster](https://github.com/Youngermaster)
